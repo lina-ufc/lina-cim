@@ -22,7 +22,7 @@ Index and reading order: [`README.md`](README.md).
 | --- | --- | --- | --- |
 | 01 — workspace-setup | `[██████████]` | 5/5 | Done 2026-12-08 |
 | 02 — component-docs-export | `[██████████]` | 2/2 | Done 2026-12-08 |
-| 03 — site-skeleton | `[░░░░░░░░░░]` | — | Not written |
+| 03 — site-skeleton | `[░░░░░░░░░░]` | 0/3 | Written 2026-12-08; not started |
 | 04 — exercise-generator-spike | `[░░░░░░░░░░]` | — | Not written |
 | 05 — interactive-diagrams | `[░░░░░░░░░░]` | — | Not written |
 | 06 — content-approach-data | `[░░░░░░░░░░]` | — | Not written |
@@ -55,6 +55,16 @@ carcara: branch `plan/02-component-docs-export` from `master` (`5731aa7`), fast-
 
 Verification 2026-12-08: pytest 445 passed, 1 skipped; build 32 built, 0 failed (rebuild discarded); `export_component_docs.py --check` exit 0; final branch review: ready to merge. Ledger: [`records/02-component-docs-export-ledger.md`](records/02-component-docs-export-ledger.md).
 
+## Plan 03 — site-skeleton
+
+`[░░░░░░░░░░]` 0% — 0 of 3 tasks.
+
+lina-cim: branch `plan/03-site-skeleton` from `main`, not created yet.
+
+- [ ] **Task 1**: Astro + Starlight scaffold, i18n, base URL, stub tree
+- [ ] **Task 2**: Locale drift check
+- [ ] **Task 3**: LInA theme
+
 ## Inherited state
 
 - Base `51658fa` (master). Plugin at 0.5.0-beta.4. 32 components build on macOS (coreclr) and
@@ -84,6 +94,7 @@ Verification 2026-12-08: pytest 445 passed, 1 skipped; build 32 built, 0 failed 
 
 ## Changelog
 
+- 2026-12-08: plan 03 written; owner executes it in a new session.
 - 2026-12-08: plan 02 executed (subagent-driven); carcara branch awaits merge OK.
 - 2026-12-08: plan 02 written.
 - 2026-12-08: plan 01 complete; carcara `plan/01-workspace-setup` fast-forwarded into `master`.

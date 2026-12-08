@@ -4,7 +4,7 @@ Implements [`../../specs/2026-12-08-cim-site-design.md`](../../specs/2026-12-08-
 (approved 2026-12-08; §8.1 revised the same day to two repos, one session). Progress:
 [`progress.md`](progress.md). Execution logs: `records/`.
 
-**One plan at a time.** Plans 01–02 are written. Each next plan is written when the previous one is
+**One plan at a time.** Plans 01–03 are written. Each next plan is written when the previous one is
 executed, tested and marked done in `progress.md`. A plan written early would freeze guesses about
 code that does not exist yet.
 
@@ -14,7 +14,7 @@ code that does not exist yet.
 | --- | --- | --- | --- |
 | 01 | [workspace-setup](01-workspace-setup.md): land pending plugin work; create `~/Developer/lina-cim` with the workspace layout and `carcara` attached; move the CIM spec, plans and notes from `carcara`; workflow rules in `carcara` | both | Done |
 | 02 | [component-docs-export](02-component-docs-export.md): `carcara/tools/export_component_docs.py` → `components.json` (32 components, PT/EN); PT descriptions in bundles | carcara | Done |
-| 03 | site-skeleton: Astro + Starlight, `pt-br`/`en` i18n, LInA token theme, locale-drift CI check, base-URL config | lina-cim | Not written |
+| 03 | [site-skeleton](03-site-skeleton.md): Astro + Starlight, `pt-br`/`en` i18n, LInA token theme, locale-drift CI check, base-URL config | lina-cim | Written |
 | 04 | exercise-generator-spike: build ex01 `.gh` (starter + solved) via `rhinocode` from a block list; go/no-go + fallback recorded | carcara | Not written |
 | 05 | interactive-diagrams: table explorer, schema picker, rows→data tree, false-origin slider, hub map (synthetic data) | lina-cim | Not written |
 | 06 | content-approach-data: draft /approach and /data pages PT + EN (owner reviews) | lina-cim | Not written |
