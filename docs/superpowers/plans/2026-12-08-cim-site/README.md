@@ -1,0 +1,27 @@
+# CIM site + Carcará exercises — plan set
+
+Implements [`../../specs/2026-12-08-cim-site-design.md`](../../specs/2026-12-08-cim-site-design.md)
+(approved 2026-12-08; §8.1 revised the same day to two repos, one session). Progress:
+[`progress.md`](progress.md). Execution logs: `records/`.
+
+**One plan at a time.** Only plan 01 is written. Each next plan is written when the previous one is
+executed, tested and marked done in `progress.md`. A plan written early would freeze guesses about
+code that does not exist yet.
+
+## Reading order and status
+
+| # | Plan | Repo | Status |
+| --- | --- | --- | --- |
+| 01 | [workspace-setup](01-workspace-setup.md): land pending plugin work; create `~/Developer/lina-cim` with the workspace layout and `carcara` attached; move the CIM spec, plans and notes from `carcara`; workflow rules in `carcara` | both | Written |
+| 02 | component-docs-export: `carcara/tools/export_component_docs.py` → `components.json` (32 components, PT/EN); PT descriptions in bundles | carcara | Not written. Written when 01 completes |
+| 03 | site-skeleton: Astro + Starlight, `pt-br`/`en` i18n, LInA token theme, locale-drift CI check, base-URL config | lina-cim | Not written |
+| 04 | exercise-generator-spike: build ex01 `.gh` (starter + solved) via `rhinocode` from a block list; go/no-go + fallback recorded | carcara | Not written |
+| 05 | interactive-diagrams: table explorer, schema picker, rows→data tree, false-origin slider, hub map (synthetic data) | lina-cim | Not written |
+| 06 | content-approach-data: draft /approach and /data pages PT + EN (owner reviews) | lina-cim | Not written |
+| 07 | carcara-reference-and-setup: generated component pages, install (Win/mac), /setup A remote + B local | lina-cim | Not written |
+| 08 | exercises-ex00-ex05: block library + ex00–ex05 PT/EN starter + solved (carcara); exercise pages pointing to them (lina-cim) | both | Not written |
+| 09 | release: create `lina-ufc/lina-cim`, GitHub Pages, CC BY 4.0, links in `.gh` panels (owner-approved step) | lina-cim | Not written |
+
+Order notes: 02 and 03 are independent. 04 must precede 08 because the spike decides whether
+exercises are generated or hand-built. 05 → 06 because the pages embed the diagrams. After the MVP:
+/cases, /platforms detail pages, ex06–ex11, and Pyodide / rhino3dm growth get their own plans.
