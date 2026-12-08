@@ -173,7 +173,7 @@ palette.
 
 ## 8. Calls made after the builder check (owner may override)
 
-- **Sources.** Render: `~/Downloads/Carcará.png` (owner's own work). Diagram:
+- **Sources.** Render: `src/assets/render-fortaleza.png` (from `~/Downloads/Carcará.png`, owner's own work, OK to publish). Diagram:
   Drive `Shared drives/LInA_PESQUISA/CARCARA/ARQUIVOS DE SISTEMA/CIM_rev01.ai`, which is PDF-compatible.
   The mockup already has a hand redraw as inline SVG, so the plan reuses that and needs no `.ai` export.
 - **`/carcara/` moves to `/tools/carcara/` without redirects.** Today it is a stub in both locales and nothing is
