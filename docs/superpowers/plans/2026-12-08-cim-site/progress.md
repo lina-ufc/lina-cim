@@ -16,12 +16,12 @@ Index and reading order: [`README.md`](README.md).
 
 ## Summary
 
-`[█░░░░░░░░░]` 11% — 1 of 9 plans.
+`[██░░░░░░░░]` 22% — 2 of 9 plans.
 
 | Plan | Progress | Tasks | Status |
 | --- | --- | --- | --- |
 | 01 — workspace-setup | `[██████████]` | 5/5 | Done 2026-12-08 |
-| 02 — component-docs-export | `[░░░░░░░░░░]` | 0/2 | Written 2026-12-08; not started |
+| 02 — component-docs-export | `[██████████]` | 2/2 | Done 2026-12-08; merge awaits owner |
 | 03 — site-skeleton | `[░░░░░░░░░░]` | — | Not written |
 | 04 — exercise-generator-spike | `[░░░░░░░░░░]` | — | Not written |
 | 05 — interactive-diagrams | `[░░░░░░░░░░]` | — | Not written |
@@ -46,12 +46,14 @@ Verification run 2026-12-08: carcara pytest 434 passed, 1 skipped; build 32 buil
 
 ## Plan 02 — component-docs-export
 
-`[░░░░░░░░░░]` 0% — 0 of 2 tasks.
+`[██████████]` 100% — 2 of 2 tasks.
 
-carcara: branch `plan/02-component-docs-export` from `master` (`5731aa7`), not created yet.
+carcara: branch `plan/02-component-docs-export` from `master` (`5731aa7`), not merged.
 
-- [ ] **Task 1**: Exporter, committed `components.json`, drift test
-- [ ] **Task 2**: Portuguese descriptions in all 32 bundles
+- [x] **Task 1**: Exporter, committed `components.json`, drift test — carcara `482300c`, `6260106`; review clean after 1 fix round
+- [x] **Task 2**: Portuguese descriptions in all 32 bundles — carcara `00ea0e1`; review clean
+
+Verification 2026-12-08: pytest 445 passed, 1 skipped; build 32 built, 0 failed (rebuild discarded); `export_component_docs.py --check` exit 0; final branch review: ready to merge. Ledger: [`records/02-component-docs-export-ledger.md`](records/02-component-docs-export-ledger.md).
 
 ## Inherited state
 
@@ -72,14 +74,17 @@ carcara: branch `plan/02-component-docs-export` from `master` (`5731aa7`), not c
 ## Open owner actions
 
 1. ~~Go-ahead to commit the pending work; fresh-session check; merge OK~~ — done 2026-12-08.
-2. Confirm the Prefeitura/ETUFOR source terms allow CC BY redistribution. Blocks only the public
+2. OK the merge of `plan/02-component-docs-export` into carcara `master`.
+3. Before plan 07 publishes: fix `CRC_ConnectionString` EN/PT text "plain-text password" (code encodes it), and review the PT wording nits in the plan 02 ledger.
+4. Confirm the Prefeitura/ETUFOR source terms allow CC BY redistribution. Blocks only the public
    data download (plan 09); nothing else.
-3. Smoke-test one rebuilt component on Windows. Does not block; needed before the next plugin
+5. Smoke-test one rebuilt component on Windows. Does not block; needed before the next plugin
    release.
-4. Review drafted pages as they land (plan 06 onward). Drafts are flagged `rascunho — revisar`.
+6. Review drafted pages as they land (plan 06 onward). Drafts are flagged `rascunho — revisar`.
 
 ## Changelog
 
+- 2026-12-08: plan 02 executed (subagent-driven); carcara branch awaits merge OK.
 - 2026-12-08: plan 02 written.
 - 2026-12-08: plan 01 complete; carcara `plan/01-workspace-setup` fast-forwarded into `master`.
 - 2026-12-08: plan 01 Tasks 1–4 executed; Task 5 waits on the owner's fresh-session check and merge OK.

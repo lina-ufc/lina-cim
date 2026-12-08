@@ -13,7 +13,7 @@ code that does not exist yet.
 | # | Plan | Repo | Status |
 | --- | --- | --- | --- |
 | 01 | [workspace-setup](01-workspace-setup.md): land pending plugin work; create `~/Developer/lina-cim` with the workspace layout and `carcara` attached; move the CIM spec, plans and notes from `carcara`; workflow rules in `carcara` | both | Done |
-| 02 | [component-docs-export](02-component-docs-export.md): `carcara/tools/export_component_docs.py` → `components.json` (32 components, PT/EN); PT descriptions in bundles | carcara | Written |
+| 02 | [component-docs-export](02-component-docs-export.md): `carcara/tools/export_component_docs.py` → `components.json` (32 components, PT/EN); PT descriptions in bundles | carcara | Done (merge pending) |
 | 03 | site-skeleton: Astro + Starlight, `pt-br`/`en` i18n, LInA token theme, locale-drift CI check, base-URL config | lina-cim | Not written |
 | 04 | exercise-generator-spike: build ex01 `.gh` (starter + solved) via `rhinocode` from a block list; go/no-go + fallback recorded | carcara | Not written |
 | 05 | interactive-diagrams: table explorer, schema picker, rows→data tree, false-origin slider, hub map (synthetic data) | lina-cim | Not written |
