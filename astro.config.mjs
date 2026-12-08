@@ -1,0 +1,42 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import { readFileSync } from 'node:fs';
+
+const { site, base } = JSON.parse(readFileSync(new URL('./site.json', import.meta.url), 'utf8'));
+
+const section = (directory, pt, en) => ({
+	label: pt,
+	translations: { en },
+	items: [{ autogenerate: { directory } }],
+});
+const page = (slug, pt, en) => ({ label: pt, translations: { en }, slug });
+
+// https://astro.build/config
+export default defineConfig({
+	site,
+	base,
+	redirects: { '/': `${base}/pt-br/` },
+	integrations: [
+		starlight({
+			title: { 'pt-BR': 'Modelagem da Informação da Cidade', en: 'City Information Modeling' },
+			defaultLocale: 'pt-br',
+			locales: {
+				'pt-br': { label: 'Português', lang: 'pt-BR' },
+				en: { label: 'English', lang: 'en' },
+			},
+			sidebar: [
+				section('approach', 'Abordagem', 'Approach'),
+				section('data', 'Dados', 'Data'),
+				section('platforms', 'Plataformas', 'Platforms'),
+				section('cases', 'Casos', 'Cases'),
+				section('carcara', 'Carcará', 'Carcará'),
+				section('setup', 'Banco de dados', 'Database setup'),
+				section('exercises', 'Exercícios', 'Exercises'),
+				page('glossary', 'Glossário', 'Glossary'),
+				page('references', 'Referências', 'References'),
+				page('credits', 'Créditos', 'Credits'),
+			],
+		}),
+	],
+});

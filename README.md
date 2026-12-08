@@ -12,6 +12,13 @@ Portuguese first, English second.
 | `docs/guidelines/` | Working rules: plan workflow, progress format, delegation |
 | `../carcara` | Sibling repo: plugin, exercises, course database tooling |
 
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
 Working rules for people and agents: [`CLAUDE.md`](CLAUDE.md).
 
 Content is licensed [CC BY 4.0](LICENSE).

@@ -133,7 +133,7 @@ Non-negotiable points:
 
 - **Mission:** bilingual site (PT default, EN second) teaching City Information Modeling as a data-centred process, with the Carcará plugin as one platform and its exercises.
 - **Stack:** Astro + Starlight (plan 03); Python 3.11 conda env `carcara` for tooling; PostgreSQL 16 + PostGIS database `carcara_curso`.
-- **Entry points:** `npm run dev` (plan 03). Exercises live in `../carcara/exercises/` (plan 04).
-- **Verification gate:** `npm run build` once plan 03 lands; until then the Markdown link check in plan 01 Task 3.
+- **Entry points:** `npm run dev`. Exercises live in `../carcara/exercises/` (plan 04).
+- **Verification gate:** `npm test && npm run build`.
 - **Environment:** VPN for the lab DB host; credentials only in `~/.pgpass` / `~/.pg_service.conf`; Rhino 8 + `rhinocode` for exercise work.
 - **Known constraints:** content licensed CC BY 4.0; no credentials or `.gh` files with a live `CString` committed; source-data download stays off the site until the data licence is confirmed.
