@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIM · home v4</title>
+<style>
+@font-face{font-family:Outfit;font-weight:300;src:url('/files/Outfit-Light.ttf')}
+@font-face{font-family:Outfit;font-weight:400;src:url('/files/Outfit-Regular.ttf')}
+@font-face{font-family:Outfit;font-weight:500;src:url('/files/Outfit-Medium.ttf')}
+@font-face{font-family:Outfit;font-weight:800;src:url('/files/Outfit-ExtraBold.ttf')}
+@font-face{font-family:'JetBrains Mono';font-weight:400;src:url('/files/JetBrainsMono-Regular.ttf')}
+:root{
+  /* dirty CMYK, sampled from the Fortaleza render and CIM_rev01 diagram */
+  --ferro:#D60E4E;          /* magenta (M + 20% Y): primary accent */
+  --ferro-fundo:#A10B3C;    /* magenta, pressed / on-magenta plane */
+  --damasco:#E39C0D;        /* yellow (Y + 30% M) */
+  --laranja:#DD6C25;        /* render ramp, between M and Y */
+  --turquesa:#16B3D1;       /* cyan (C + 20% Y), diagram flows */
+  --turquesa-fundo:#078E98; /* deep cyan, text-safe */
+  --turquesa-tinta:#0B3F44;
+  --umbro:#373535;          /* ink gray (diagram servidor) */
+  --creme:#F2ECE4;          /* page paper */
+  --nata:#E5D9CC;           /* render floor: panels */
+  --areia:#BDB4AA;          /* light gray on dark */
+  --fio:#DDD3C7; --fio-forte:#B9AFA4; --muted:#737476;
+  --sans:Outfit, ui-sans-serif, system-ui, sans-serif; --mono:'JetBrains Mono', ui-monospace, monospace;
+  --wrap:1240px; --gap:clamp(3.5rem,8vw,6.5rem);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--creme);color:var(--umbro);font-family:var(--sans);font-size:16px;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.14em;fill:currentColor}
+.ico .d2,.duo .d2{opacity:1;fill:var(--damasco)}
+.duo,.big-ico{display:block}.duo .ico,.big-ico .ico{width:100%;height:100%}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.02em}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ferro);display:flex;align-items:center;gap:.6rem}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--ferro)}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:10;background:transparent;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.top.solid{background:color-mix(in srgb,var(--creme) 90%,transparent);backdrop-filter:blur(10px);border-color:var(--fio)}
+.top .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2rem;height:68px}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand-mark{width:38px;height:38px;border-radius:9px;background:var(--ferro);display:grid;place-items:center;color:var(--creme);font-weight:800;font-size:.8rem;letter-spacing:.04em}
+.brand-name{font-weight:800;font-size:1.02rem;line-height:1.1;letter-spacing:-.01em}
+.brand-name small{display:block;font-weight:400;font-size:.72rem;color:var(--muted);letter-spacing:.02em}
+.nav{display:flex;gap:1.6rem;justify-self:center;font-weight:500;font-size:.95rem}
+.nav a{position:relative;padding:.4rem 0;display:flex;align-items:center;gap:.3rem}
+.nav a:hover{color:var(--ferro)}
+.nav .caret{font-size:.6rem;opacity:.6}
+.tools{display:flex;align-items:center;gap:.8rem}
+.lang{display:flex;border:1px solid var(--fio-forte);border-radius:999px;padding:3px;font-size:.78rem;font-weight:500}
+.lang span{padding:.18rem .65rem;border-radius:999px}
+.lang .on{background:var(--umbro);color:var(--creme)}
+.iconbtn{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--fio-forte);font-size:1.15rem}
+
+/* hero */
+.hero{position:relative;min-height:100dvh;background:radial-gradient(ellipse 52% 50% at 80% 20%, var(--nata) 50%, color-mix(in srgb,var(--nata) 0%,transparent) 100%), url('/files/render-fortaleza.png') left 0 bottom calc(var(--py,0) * -1px)/94% auto no-repeat, var(--nata);display:grid}
+@media (min-aspect-ratio:2/1){.hero{background-size:auto,cover,auto}}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);align-items:start;padding-top:clamp(5.5rem,11vh,7.5rem)}
+.hero h1{font-size:clamp(2.3rem,3.9vw,3.5rem);margin:.9rem 0 1rem}
+.hero .lede{max-width:44ch;margin-bottom:1.5rem}
+.hero .copy{grid-column:2;transform:translateY(calc(var(--ty,0) * 1px));opacity:var(--op,1);will-change:transform}
+.hero .credit{position:absolute;right:clamp(1.25rem,4vw,2.5rem);bottom:1.4rem;display:flex;gap:1rem;align-items:center;font-family:var(--mono);font-size:.7rem;color:var(--muted);background:color-mix(in srgb,var(--nata) 80%,transparent);padding:.45rem .8rem;border-radius:999px}
+.ramp{width:120px;height:8px;border-radius:999px;background:linear-gradient(90deg,#D60E4E,#D64A34,#DD6C25,#E39C0D,#C0A519,#7E9D40,#3A9572,#078E98)}
+h1{font-size:clamp(2.4rem,4.6vw,4.1rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:1.1rem 0 1.3rem}
+h1 .pill{display:inline-grid;place-items:center;height:.78em;width:1.5em;border-radius:999px;vertical-align:-.04em;margin:0 .06em;font-size:1em}
+h1 .pill .ico{width:.5em;height:.5em}
+.pill-db{background:var(--damasco);color:var(--ferro)}
+.pill-city{background:var(--turquesa);color:var(--turquesa-tinta)}
+h1 em{font-style:normal;color:var(--ferro)}
+.lede{font-size:1.15rem;color:var(--umbro);max-width:34ch;margin:0 0 2rem;font-weight:300}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--ferro);color:var(--creme);padding:.95rem 1.5rem;border-radius:12px;font-weight:500;transition:transform .15s, background .15s;min-height:48px}
+.btn:hover{background:var(--ferro-fundo)} .btn:active{transform:translateY(1px)}
+.link{display:inline-flex;align-items:center;gap:.45rem;font-weight:500;border-bottom:1.5px solid var(--fio-forte);padding-bottom:2px}
+.link:hover{border-color:var(--ferro);color:var(--ferro)}
+.render{position:relative;border-radius:28px;overflow:hidden;background:var(--umbro);aspect-ratio:4/3.1;box-shadow:0 30px 60px -30px rgba(55,53,53,.45)}
+.render svg{width:100%;height:100%;display:block}
+.render .tag{position:absolute;left:18px;bottom:18px;background:var(--creme);border-radius:12px;padding:.65rem .85rem;font-family:var(--mono);font-size:.72rem;line-height:1.5;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
+.render .tag b{color:var(--ferro);font-weight:400}
+.render .note{position:absolute;right:16px;top:14px;color:var(--areia);font-family:var(--mono);font-size:.68rem;opacity:.85}
+
+/* argument */
+.argument{padding:var(--gap) 0;border-top:1px solid var(--fio)}
+.argument .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(2rem,5vw,5rem)}
+.big{font-size:clamp(1.9rem,3.3vw,2.85rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:1rem 0 1.2rem}
+.big em{font-style:normal;color:var(--ferro)}
+.body{color:var(--muted);max-width:58ch;font-weight:300;font-size:1.06rem}
+.traits{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--fio-forte)}
+.trait{padding:1.6rem 1.4rem 1.6rem 0;border-bottom:1px solid var(--fio)}
+.trait:nth-child(odd){border-right:1px solid var(--fio);}
+.trait:nth-child(even){padding-left:1.4rem}
+.trait .duo{width:42px;height:42px;color:var(--ferro);margin-bottom:.8rem}
+.trait h3{margin:0 0 .3rem;font-size:1.05rem;letter-spacing:-.01em}
+.trait p{margin:0;color:var(--muted);font-size:.93rem;font-weight:300}
+
+/* tools bento */
+.toolsec{padding:var(--gap) 0;background:var(--nata);border-top:1px solid var(--fio);border-bottom:1px solid var(--fio)}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.4rem}
+.sechead h2{font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.03em;line-height:1.05;margin:.8rem 0 0;font-weight:800}
+.sechead p{max-width:42ch;color:var(--muted);margin:0;font-weight:300}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(150px,auto);gap:18px}
+.tile{border-radius:24px;padding:1.8rem;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.tile:hover{transform:translateY(-3px)}
+.t-carcara{grid-column:span 7;grid-row:span 2;background:var(--umbro);color:var(--creme);display:flex;flex-direction:column}
+.t-reach{grid-column:span 5;background:var(--damasco)}
+.t-next{grid-column:span 5;border:1.5px dashed var(--fio-forte);background:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0}
+.chip{font-family:var(--mono);font-size:.7rem;padding:.22rem .6rem;border-radius:999px;border:1px solid currentColor;opacity:.85}
+.state{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.dot{width:8px;height:8px;border-radius:999px;background:var(--turquesa);box-shadow:0 0 0 0 rgba(22,179,209,.6);animation:pulse 2.4s infinite}
+.dot.dev{background:var(--ferro);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(22,179,209,0)}100%{box-shadow:0 0 0 0 rgba(22,179,209,0)}}
+.t-carcara h3{font-size:clamp(2.2rem,4vw,3.4rem);letter-spacing:-.04em;margin:1.2rem 0 .4rem;font-weight:800;line-height:1}
+.t-carcara p{color:var(--areia);max-width:40ch;font-weight:300;margin:0}
+.t-carcara .grid32{margin-top:auto;padding-top:2rem;display:grid;grid-template-columns:repeat(16,1fr);gap:6px}
+.t-carcara .grid32 i{aspect-ratio:1;border-radius:5px;background:rgba(250,245,198,.08);border:1px solid rgba(250,245,198,.14)}
+.t-carcara .grid32 i.q{background:var(--ferro);border-color:var(--ferro)}
+.t-carcara .grid32 i.u{background:var(--turquesa);border-color:transparent}
+.t-carcara .grid32 i.v{background:var(--laranja);border-color:transparent}
+.t-carcara .grid32 i.m{background:var(--damasco);border-color:transparent}
+.legend32{display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:.8rem;font-family:var(--mono);font-size:.68rem;color:var(--areia)}
+.legend32 span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:.4rem;vertical-align:-1px;background:var(--c)}
+.t-carcara .big-ico{position:absolute;right:-30px;top:-30px;width:210px;height:210px;color:rgba(250,245,198,.07)}
+.t-carcara .foot{display:flex;justify-content:space-between;align-items:center;margin-top:1.4rem}
+.t-carcara .btn{background:var(--creme);color:var(--umbro)}
+.t-carcara .btn:hover{background:var(--damasco)}
+.t-reach .duo{width:46px;height:46px;color:var(--ferro)} .t-reach .duo .d2{fill:var(--creme)}
+.t-reach h3,.t-next h3{margin:.9rem 0 .3rem;font-size:1.45rem;letter-spacing:-.02em}
+.t-reach p,.t-next p{margin:0;font-weight:300;font-size:.95rem}
+.t-next{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start;color:var(--muted)}
+.t-next .duo{width:44px;height:44px;color:var(--muted)} .t-next .duo .d2{fill:var(--fio)}
+.t-next h3{color:var(--umbro);margin-top:0}
+
+/* framework diagram */
+.frame{padding:var(--gap) 0}
+.frame .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.frame .legend{margin-top:1.6rem;display:grid;gap:.65rem;font-size:.9rem;color:var(--muted)}
+.frame .legend div{display:flex;align-items:center;gap:.7rem}
+.diagram{background:var(--nata);border:1px solid var(--fio);border-radius:28px;padding:clamp(1rem,2.5vw,2rem)}
+.diagram svg{width:100%;height:auto;display:block}
+.flow{stroke-dasharray:6 7;animation:flow 1.6s linear infinite}
+.flow-c{stroke-dasharray:2 0}
+@keyframes flow{to{stroke-dashoffset:-26}}
+.diagram .flow{stroke-dasharray:none;animation:none}
+.diagram .flow-anim{stroke-dasharray:4 10;animation:flow 1.2s linear infinite;stroke:var(--creme);stroke-width:1.2;opacity:.9}
+.node{cursor:pointer}
+.node circle{transition:fill .2s}
+.node:hover circle.c{fill:var(--damasco)}
+
+/* cases */
+.cases{padding:var(--gap) 0;background:var(--umbro);color:var(--creme)}
+.cases .sechead p{color:var(--areia)}
+.cases .eyebrow{color:var(--damasco)} .cases .eyebrow::before{background:var(--damasco)}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:1rem}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:46px;height:1px;background:rgba(250,245,198,.25)}
+.case{padding-right:1.6rem;position:relative}
+.case .yr{font-size:clamp(2rem,3.2vw,2.8rem);font-weight:800;letter-spacing:-.04em;color:var(--damasco);line-height:1}
+.case .mk{width:13px;height:13px;border-radius:999px;background:var(--creme);margin:1.25rem 0 1.3rem;border:3px solid var(--umbro);box-shadow:0 0 0 1px var(--creme)}
+.case.now .mk{background:var(--ferro);box-shadow:0 0 0 1px var(--ferro);animation:pulse2 2.4s infinite}
+@keyframes pulse2{70%{box-shadow:0 0 0 10px rgba(214,14,78,0)}}
+.case h3{margin:0 0 .4rem;font-size:1.12rem;letter-spacing:-.01em}
+.case p{margin:0 0 .9rem;color:var(--areia);font-weight:300;font-size:.92rem}
+.case .chip{color:var(--turquesa)}
+
+/* paths */
+.paths{padding:var(--gap) 0}
+.paths .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.path{border-radius:24px;padding:2rem;display:flex;flex-direction:column;gap:1.2rem}
+.p-stu{grid-column:span 7;background:var(--ferro);color:var(--creme)}
+.p-res{grid-column:span 5;background:var(--nata);border:1px solid var(--fio)}
+.path .duo{width:48px;height:48px}
+.p-stu .duo{color:var(--creme)} .p-stu .duo .d2{fill:var(--ferro-fundo)}
+.p-res .duo{color:var(--turquesa-fundo)} .p-res .duo .d2{fill:var(--turquesa)}
+.path h3{font-size:1.7rem;letter-spacing:-.03em;margin:0;line-height:1.1}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:.1rem}
+.steps li{display:grid;grid-template-columns:2.2rem 1fr auto;align-items:center;padding:.75rem 0;border-top:1px solid rgba(250,245,198,.22)}
+.p-res .steps li{border-top-color:var(--fio)}
+.steps .n{font-family:var(--mono);font-size:.75rem;opacity:.75}
+.steps .arr{opacity:.6}
+
+/* footer */
+footer{background:var(--umbro);color:var(--creme);padding:4rem 0 2rem}
+footer .wrap{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:2rem}
+footer img{height:54px;display:block;margin-bottom:1.2rem}
+footer .about{color:var(--damasco);font-weight:300;max-width:36ch;font-size:.95rem}
+footer h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--damasco);margin:0 0 1rem;font-weight:400}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;font-size:.95rem}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(250,245,198,.2);margin-top:2.5rem;padding-top:1.4rem;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--damasco)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);animation:rv .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rv{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (max-width:860px){
+  .nav{display:none}
+  .hero{background-size:180% auto;background-position:left bottom;min-height:auto;padding-bottom:62vw}
+  .hero .wrap{grid-template-columns:1fr}.hero .copy{grid-column:1}
+  .hero .credit{left:1rem;right:auto}
+  .hero .wrap,.argument .wrap,.frame .wrap,footer .wrap{grid-template-columns:1fr}
+  .bento>*,.paths .wrap>*{grid-column:1/-1}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:2rem}.timeline::before{display:none}
+  .traits{grid-template-columns:1fr}.trait:nth-child(odd){border-right:0}.trait:nth-child(even){padding-left:0}
+  .sechead{flex-direction:column;align-items:start}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><span class="brand-mark">CIM</span>
+    <span class="brand-name">Modelagem da Informação da Cidade<small>City Information Modeling</small></span></a>
+  <nav class="nav">
+    <a href="#">Abordagem</a>
+    <a href="#">Ferramentas <span class="caret">&#9660;</span></a>
+    <a href="#">Casos</a>
+    <a href="#">Aprender <span class="caret">&#9660;</span></a>
+    <a href="#">Sobre</a>
+  </nav>
+  <div class="tools">
+    <span class="iconbtn" title="Buscar">{{regular/magnifying-glass}}</span>
+    <div class="lang"><span class="on">PT</span><span>EN</span></div>
+    <span class="iconbtn" title="GitHub">{{regular/github-logo}}</span>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <div class="eyebrow rv">Abordagem · Ferramentas · Exercícios</div>
+    <h1 class="rv" style="animation-delay:.08s">Modelagem da <span class="pill pill-db">{{bold/database}}</span> <em>Informação</em> da <span class="pill pill-city">{{bold/buildings}}</span> Cidade</h1>
+    <p class="lede rv" style="animation-delay:.16s">Um processo organizado em torno de dados urbanos: um banco no centro, ferramentas em volta.</p>
+    <div class="cta-row rv" style="animation-delay:.24s">
+      <a class="btn" href="#">Comece aqui <span>&rarr;</span></a>
+      <a class="link" href="#">{{regular/books}} Pesquisador(a)? Leia o argumento</a>
+    </div>
+  </div>
+</div>
+<div class="credit"><span>Fortaleza · modelo 3D gerado com Carcará</span><span class="ramp"></span><span>cor: [atributo]</span></div>
+</section>
+
+<section class="argument"><div class="wrap">
+  <div>
+    <div class="eyebrow">O que é CIM</div>
+    <p class="big">Um edifício <em>não é</em> uma cidade pequena.</p>
+    <p class="body">A diferença está na escala da complexidade. Por isso a modelagem da cidade precisa de uma ontologia própria e aberta, e não de BIM ampliado. CIM é uma plataforma incremental que integra ferramentas existentes em torno de um banco de dados espacial compartilhado.</p>
+  </div>
+  <div class="traits">
+    <div class="trait"><span class="duo">{{duotone/database}}</span><h3>Centrado em dados</h3><p>Um banco PostGIS é a fonte comum. Toda ferramenta lê e grava nele.</p></div>
+    <div class="trait"><span class="duo">{{duotone/stack}}</span><h3>Incremental</h3><p>Novas ferramentas entram sem refazer as anteriores.</p></div>
+    <div class="trait"><span class="duo">{{duotone/cube}}</span><h3>Paramétrico</h3><p>Grasshopper e notebooks exploram cenários sobre os mesmos dados.</p></div>
+    <div class="trait"><span class="duo">{{duotone/monitor}}</span><h3>Reprodutível</h3><p>Exercícios em Windows e macOS, com banco remoto ou local.</p></div>
+  </div>
+</div></section>
+
+<section class="toolsec"><div class="wrap">
+  <div class="sechead">
+    <div><div class="eyebrow">Ferramentas</div><h2>Uma base genérica,<br>ferramentas específicas em cima.</h2></div>
+    <p>Plugins, definições, notebooks e plataformas desenvolvidos no LInA, todos sobre o mesmo banco de dados urbano.</p>
+  </div>
+  <div class="bento">
+    <a class="tile t-carcara" href="#">
+      <span class="big-ico">{{thin/cube}}</span>
+      <span class="state"><i class="dot"></i>disponível</span>
+      <h3>Carcará</h3>
+      <p>O conjunto mais genérico: consulta, visualiza e grava dados PostGIS direto no canvas do Grasshopper.</p>
+      <div class="chips"><span class="chip">plugin Grasshopper</span><span class="chip">Rhino 8</span><span class="chip">Windows + macOS</span></div>
+      <div class="grid32" id="g32"></div>
+      <div class="legend32"><span style="--c:var(--damasco)">01 Modelagem</span><span style="--c:var(--ferro)">02 Consultas</span><span style="--c:var(--turquesa)">03 Utilidades</span><span style="--c:var(--laranja)">04 Dataviz</span><span style="opacity:.8">32 componentes</span></div>
+      <div class="foot"><span class="mono" style="color:var(--areia)">referência · instalação · exercícios</span><span class="btn">Conhecer &rarr;</span></div>
+    </a>
+    <a class="tile t-reach" href="#">
+      <span class="state"><i class="dot dev"></i>em desenvolvimento</span>
+      <div style="margin-top:1rem"><span class="duo">{{duotone/target}}</span></div>
+      <h3>[nome] · Alcançabilidade</h3>
+      <p>Indicador de alcançabilidade urbana, a partir do artigo de 2022.</p>
+      <div class="chips"><span class="chip">definições GH</span><span class="chip">Python</span></div>
+    </a>
+    <div class="tile t-next">
+      <span class="duo">{{duotone/flask}}</span>
+      <div><h3>Próximas ferramentas</h3><p>Cada nova ferramenta responde a uma questão urbana e entra no mesmo banco. O mapa abaixo ganha um nó.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="frame"><div class="wrap">
+  <div>
+    <div class="eyebrow">Como as peças se conectam</div>
+    <h2 class="big" style="font-size:clamp(1.7rem,2.8vw,2.3rem)">O banco no centro, as ferramentas em volta.</h2>
+    <p class="body">Redesenho do esquema do autor. Cada nó abre a página da ferramenta.</p>
+    <div class="legend">
+      <div><svg width="22" height="22"><polygon points="11,1 20,6 20,16 11,21 2,16 2,6" fill="#373535"/></svg>servidor</div>
+      <div><svg width="22" height="22"><circle cx="11" cy="11" r="9" fill="#F7F7F7" stroke="#373535" stroke-width="2"/></svg>ferramentas computacionais</div>
+      <div><svg width="22" height="22"><circle cx="11" cy="11" r="9" fill="none" stroke="#16B3D1" stroke-width="1.6"/></svg>aplicações em segundo plano</div>
+      <div><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#16B3D1" stroke-width="2"/></svg>fluxo contínuo</div>
+      <div><svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="#EC2B7C" stroke-width="2" stroke-dasharray="4 3"/></svg>fluxo descontínuo</div>
+    </div>
+  </div>
+  <div class="diagram">
+    <svg viewBox="0 0 800 560" font-family="Outfit, sans-serif">
+      <defs>
+        <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#CFC9C2" stroke-width="3"/></pattern>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#16B3D1" stroke-width="1.8"/></marker>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#EC2B7C" stroke-width="1.8"/></marker>
+        <path id="arcp" d="M470,170 A150,150 0 0 1 760,170"/>
+      </defs>
+      <circle cx="615" cy="170" r="160" fill="url(#hatch)" stroke="#9B9B9B"/>
+      <text font-size="15" letter-spacing="3" fill="#737476"><textPath href="#arcp" startOffset="50%" text-anchor="middle">MODELADOR ALGORÍTMICO</textPath></text>
+      <g stroke="#16B3D1" stroke-width="2" fill="none">
+        <line class="flow" x1="70" y1="170" x2="112" y2="170" marker-start="url(#ah)"/>
+        <line class="flow" x1="168" y1="170" x2="208" y2="170" marker-end="url(#ah)"/>
+        <line class="flow" x1="292" y1="170" x2="330" y2="170" marker-start="url(#ah)"/>
+        <line class="flow" x1="386" y1="170" x2="476" y2="170" marker-end="url(#ah)"/>
+        <line class="flow" x1="564" y1="170" x2="630" y2="170" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="flow" d="M232,208 C230,250 180,250 178,292" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path class="flow" d="M268,208 C270,250 320,250 322,292" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      </g>
+      <g stroke="#EC2B7C" stroke-width="2" stroke-dasharray="5 5" fill="none">
+        <line x1="178" y1="380" x2="178" y2="436" marker-end="url(#ar)"/>
+        <line x1="322" y1="380" x2="322" y2="436" marker-end="url(#ar)"/>
+        <path d="M660,215 C655,300 600,330 600,436" marker-end="url(#ar)"/>
+        <line x1="680" y1="215" x2="680" y2="476" marker-end="url(#ar)"/>
+        <path d="M700,215 C705,300 760,330 760,436" marker-end="url(#ar)"/>
+      </g>
+      <g class="node"><polygon points="40,135 72,152 72,188 40,205 8,188 8,152" fill="#373535"/><text x="40" y="176" text-anchor="middle" fill="#FFFFFF" font-size="17" font-weight="500">BD</text></g>
+      <g><circle cx="140" cy="170" r="28" fill="#FFFFFF" stroke="#16B3D1" stroke-width="1.6"/><text x="140" y="175" text-anchor="middle" fill="#16B3D1" font-size="14">VPN</text></g>
+      <g class="node"><circle class="c" cx="250" cy="170" r="42" fill="#F7F7F7" stroke="#373535" stroke-width="2.5"/><text x="250" y="176" text-anchor="middle" font-size="17" fill="#373535">SGBD</text><text x="250" y="232" text-anchor="middle" font-size="10" fill="#737476" font-family="JetBrains Mono, monospace">PostgreSQL+PostGIS</text></g>
+      <g><circle cx="358" cy="170" r="28" fill="#FFFFFF" stroke="#16B3D1" stroke-width="1.6"/><text x="358" y="175" text-anchor="middle" fill="#16B3D1" font-size="14">DPC</text></g>
+      <g class="node"><circle class="c" cx="520" cy="170" r="42" fill="#F7F7F7" stroke="#373535" stroke-width="2.5"/><text x="520" y="176" text-anchor="middle" font-size="17" fill="#373535">IVP</text></g>
+      <g class="node"><circle class="c" cx="680" cy="170" r="42" fill="#F7F7F7" stroke="#373535" stroke-width="2.5"/><text x="680" y="176" text-anchor="middle" font-size="17" fill="#373535">CAD</text></g>
+      <rect x="470" y="252" width="100" height="24" rx="12" fill="#EC2B7C"/><text x="520" y="268" text-anchor="middle" font-size="11" fill="#FFFFFF" font-family="JetBrains Mono, monospace">Carcará</text>
+      <g class="node"><circle class="c" cx="178" cy="336" r="42" fill="#F7F7F7" stroke="#373535" stroke-width="2.5"/><text x="178" y="342" text-anchor="middle" font-size="17" fill="#373535">SIG</text></g>
+      <g class="node"><circle class="c" cx="322" cy="336" r="42" fill="#F7F7F7" stroke="#373535" stroke-width="2.5"/><text x="322" y="342" text-anchor="middle" font-size="17" fill="#373535">SAP</text></g>
+      <g font-size="14" text-anchor="middle" fill="#FFFFFF">
+        <rect x="128" y="440" width="100" height="30" rx="8" fill="#737476"/><text x="178" y="460">mapas</text>
+        <rect x="272" y="440" width="100" height="30" rx="8" fill="#737476"/><text x="322" y="460">gráficos</text>
+        <rect x="550" y="440" width="100" height="30" rx="8" fill="#737476"/><text x="600" y="460">gráficos</text>
+        <rect x="710" y="440" width="84" height="30" rx="8" fill="#737476"/><text x="752" y="460">mapas</text>
+        <rect x="630" y="480" width="100" height="30" rx="8" fill="#737476"/><text x="680" y="500">3D</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<section class="cases"><div class="wrap">
+  <div class="sechead">
+    <div><div class="eyebrow">Casos</div><h2>Fortaleza como laboratório.</h2></div>
+    <p>Cada caso parte do mesmo banco e mostra uma ferramenta respondendo a uma questão de planejamento.</p>
+  </div>
+  <div class="timeline">
+    <div class="case"><div class="yr">2017</div><div class="mk"></div><h3>Primeiro modelo de Fortaleza</h3><p>Base de dados municipal e modelo 3D da cidade.</p><span class="chip">Carcará</span></div>
+    <div class="case"><div class="yr">2020</div><div class="mk"></div><h3>Assentamentos informais</h3><p>Dados para informar o planejamento em áreas informais.</p><span class="chip">Carcará</span></div>
+    <div class="case"><div class="yr">2022</div><div class="mk"></div><h3>Alcançabilidade</h3><p>Indicador de acesso urbano. SIGraDi 2022.</p><span class="chip">[nome]</span></div>
+    <div class="case now"><div class="yr">2025</div><div class="mk"></div><h3>Cenários de zoneamento</h3><p>Em curso. SIGraDi 2025.</p><span class="chip">Carcará</span></div>
+  </div>
+</div></section>
+
+<section class="paths"><div class="wrap">
+  <div class="path p-stu">
+    <span class="duo">{{duotone/graduation-cap}}</span>
+    <h3>Sou estudante</h3>
+    <ol class="steps">
+      <li><span class="n">01</span>Conceitos: por que a cidade precisa de um modelo<span class="arr">&rarr;</span></li>
+      <li><span class="n">02</span>Dados: tabelas, chaves e listas do Grasshopper<span class="arr">&rarr;</span></li>
+      <li><span class="n">03</span>Banco de dados: remoto (LInA) ou local<span class="arr">&rarr;</span></li>
+      <li><span class="n">04</span>Exercícios passo a passo<span class="arr">&rarr;</span></li>
+    </ol>
+  </div>
+  <div class="path p-res">
+    <span class="duo">{{duotone/magnifying-glass}}</span>
+    <h3>Sou pesquisador(a)</h3>
+    <ol class="steps">
+      <li><span class="n">01</span>O argumento<span class="arr">&rarr;</span></li>
+      <li><span class="n">02</span>O framework<span class="arr">&rarr;</span></li>
+      <li><span class="n">03</span>Evidências: casos e artigos<span class="arr">&rarr;</span></li>
+      <li><span class="n">04</span>Ferramentas reproduzíveis<span class="arr">&rarr;</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><img src="/files/lina-horizontal-creme.svg" alt="LInA"><p class="about">Desenvolvido pelo LInA, Universidade Federal do Ceará. As ferramentas e este site são produzidos e mantidos pelo laboratório.</p></div>
+  <div><h4>Aprender</h4><ul><li>Abordagem</li><li>Dados</li><li>Exercícios</li><li>Glossário</li></ul></div>
+  <div><h4>Ferramentas</h4><ul><li>Carcará</li><li>[nome] Alcançabilidade</li><li>Banco de dados</li></ul></div>
+  <div><h4>Sobre</h4><ul><li>Equipe</li><li>Publicações</li><li>Créditos</li><li>GitHub</li></ul></div>
+  <div class="legal"><span>Conteúdo CC BY 4.0</span><span>PT · EN</span></div>
+</div></footer>
+
+<script>
+// 32-component grid, coloured by subcategory (counts from COMPONENTS.md: 6 / 9 / 7 / 10)
+(function(){const g=document.getElementById('g32');const s=[['m',6],['q',9],['u',7],['v',10]];let d=0;
+ s.forEach(([c,n])=>{for(let i=0;i<n;i++){const e=document.createElement('i');e.className=c;e.style.animation=`rv .5s ${0.4+d*0.025}s both`;g.appendChild(e);d++}});})();
+addEventListener('scroll',()=>document.querySelector('.top').classList.toggle('solid',scrollY>40));
+// Parallax: the render scrolls at 55% speed, the title drifts up and fades a little.
+(function(){const h=document.querySelector('.hero');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let t=false;const go=()=>{const y=Math.min(scrollY,innerHeight);h.style.setProperty('--py',(y*0.45).toFixed(1));
+ h.style.setProperty('--ty',(-y*0.25).toFixed(1));h.style.setProperty('--op',(1-y/innerHeight*0.9).toFixed(3));t=false};
+ addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(go)}},{passive:true});go();})();
+</script>
+</body>
+</html>
