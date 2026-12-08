@@ -1,0 +1,19 @@
+# Claude Code local state
+.claude/settings.local.json
+.claude/.headroom*
+
+# Site build
+node_modules/
+dist/
+.astro/
+
+# Generated knowledge graph
+graphify-out/
+
+# OS / tooling
+.DS_Store
+__pycache__/
+.env
+
+# Grasshopper definitions can embed a live CString (credentials)
+*.gh
