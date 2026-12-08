@@ -38,7 +38,7 @@
 2. **A rebuilt `.ghuser` gets committed without a real component change.** Every rebuild rewrites all
    32 (`Guid.NewGuid()`). Task 1 commits them once, deliberately, as the macOS-built set verified in
    Rhino. Pinned by Task 1 Step 2.
-3. **A machine path leaks into a committed file** (`/Users/eugenio/...`). Pinned by the grep in
+3. **A machine path leaks into a committed file** (`/Users/<name>/...`). Pinned by the grep in
    Task 5 Step 2.
 4. **Hook text and CLAUDE.md drift apart.** Each fact is stated once in CLAUDE.md, and the hook only
    restates the overrides. Pinned by Task 4 Step 3.

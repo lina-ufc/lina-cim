@@ -20,7 +20,7 @@ Index and reading order: [`README.md`](README.md).
 
 | Plan | Progress | Tasks | Status |
 | --- | --- | --- | --- |
-| 01 — workspace-setup | `[░░░░░░░░░░]` | 0/5 | Written 2026-12-08, not started |
+| 01 — workspace-setup | `[████████░░]` | 4/5 | Tasks 1–4 done 2026-12-08; Task 5 awaits owner (fresh session, merge) |
 | 02 — component-docs-export | `[░░░░░░░░░░]` | — | Not written. Written when 01 completes |
 | 03 — site-skeleton | `[░░░░░░░░░░]` | — | Not written |
 | 04 — exercise-generator-spike | `[░░░░░░░░░░]` | — | Not written |
@@ -32,17 +32,17 @@ Index and reading order: [`README.md`](README.md).
 
 ## Plan 01 — workspace-setup
 
-`[░░░░░░░░░░]` 0% — 0 of 5 tasks.
+`[████████░░]` 80% — 4 of 5 tasks.
 
-Branch `plan/01-workspace-setup` in carcara, base `51658fa`; lina-cim `main` (new repo).
+carcara: branch `plan/01-workspace-setup`, base `51658fa` (not merged). lina-cim: `main` (new repo, local only).
 
-- [ ] **Task 1**: Land pending plugin + course-DB work in carcara
-- [ ] **Task 2**: Create `~/Developer/lina-cim` with the workspace layout and carcara attached
-- [ ] **Task 3**: Move the CIM spec, plan set and notes to lina-cim
-- [ ] **Task 4**: Working rules + plan layout in carcara; archive `implementation-plans/`
-- [ ] **Task 5**: Verify the pair works from a fresh session
+- [x] **Task 1**: Land pending plugin + course-DB work in carcara — carcara `0a7802a`, `4b89bd0`, `0799264`
+- [x] **Task 2**: Create `~/Developer/lina-cim` with the workspace layout and carcara attached — lina-cim `8c27820`
+- [x] **Task 3**: Move the CIM spec, plan set and notes to lina-cim — lina-cim `a283ba2` (no carcara commit: the moved files were never tracked there)
+- [x] **Task 4**: Working rules + plan layout in carcara; archive `implementation-plans/` — carcara `5731aa7`
+- [ ] **Task 5**: Verify the pair works from a fresh session — Steps 1–2 done; Step 3 (fresh session) and Step 4 (merge) need the owner
 
-Verification run: none yet.
+Verification run 2026-12-08: carcara pytest 434 passed, 1 skipped; build 32 built, 0 failed; link check clean in lina-cim, carcara unchanged from base (16 pre-existing breaks in `specs/legacy/* copy.md`). Ledger: [`records/01-workspace-setup-ledger.md`](records/01-workspace-setup-ledger.md).
 
 ## Inherited state
 
@@ -62,7 +62,7 @@ Verification run: none yet.
 
 ## Open owner actions
 
-1. Go-ahead to commit the pending work (plan 01 Task 1). Blocks plan 01.
+1. ~~Go-ahead to commit the pending work~~ — given 2026-12-08. Now: open a fresh session in `~/Developer/lina-cim` (plan 01 Task 5 Step 3), then OK the merge of `plan/01-workspace-setup` into carcara `master`.
 2. Confirm the Prefeitura/ETUFOR source terms allow CC BY redistribution. Blocks only the public
    data download (plan 09); nothing else.
 3. Smoke-test one rebuilt component on Windows. Does not block; needed before the next plugin
@@ -70,6 +70,8 @@ Verification run: none yet.
 4. Review drafted pages as they land (plan 06 onward). Drafts are flagged `rascunho — revisar`.
 
 ## Changelog
+
+- 2026-12-08: plan 01 Tasks 1–4 executed; Task 5 waits on the owner's fresh-session check and merge OK.
 
 - 2026-12-08: owner ruling: two repos, one session; exercises + course DB stay in carcara, lina-cim points to them. Spec §8.1 and plan 01 revised.
 - 2026-12-08: plan set created; plan 01 written. Spec approved by owner.
