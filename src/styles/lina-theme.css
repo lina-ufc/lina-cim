@@ -4,6 +4,7 @@
 ::backdrop,
 :root[data-theme='light'],
 [data-theme='light'] ::backdrop {
+	color-scheme: light;
 	/* page and panels */
 	--sl-color-black: var(--surface-page);
 	--sl-color-bg: var(--surface-page);
