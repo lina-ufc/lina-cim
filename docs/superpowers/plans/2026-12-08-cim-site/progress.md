@@ -16,13 +16,13 @@ Index and reading order: [`README.md`](README.md).
 
 ## Summary
 
-`[██░░░░░░░░]` 22% — 2 of 9 plans.
+`[███░░░░░░░]` 33% — 3 of 9 plans.
 
 | Plan | Progress | Tasks | Status |
 | --- | --- | --- | --- |
 | 01 — workspace-setup | `[██████████]` | 5/5 | Done 2026-12-08 |
 | 02 — component-docs-export | `[██████████]` | 2/2 | Done 2026-12-08 |
-| 03 — site-skeleton | `[░░░░░░░░░░]` | 0/3 | Written 2026-12-08; not started |
+| 03 — site-skeleton | `[██████████]` | 3/3 | Done 2026-12-08; merge awaits owner OK |
 | 04 — exercise-generator-spike | `[░░░░░░░░░░]` | — | Not written |
 | 05 — interactive-diagrams | `[░░░░░░░░░░]` | — | Not written |
 | 06 — content-approach-data | `[░░░░░░░░░░]` | — | Not written |
@@ -57,13 +57,15 @@ Verification 2026-12-08: pytest 445 passed, 1 skipped; build 32 built, 0 failed 
 
 ## Plan 03 — site-skeleton
 
-`[░░░░░░░░░░]` 0% — 0 of 3 tasks.
+`[██████████]` 100% — 3 of 3 tasks.
 
-lina-cim: branch `plan/03-site-skeleton` from `main`, not created yet.
+lina-cim: branch `plan/03-site-skeleton` from `main` (`85b00fb`), not merged (owner OK pending). astro 7.4.14, @astrojs/starlight 0.43.2.
 
-- [ ] **Task 1**: Astro + Starlight scaffold, i18n, base URL, stub tree
-- [ ] **Task 2**: Locale drift check
-- [ ] **Task 3**: LInA theme
+- [x] **Task 1**: Astro + Starlight scaffold, i18n, base URL, stub tree — `a8f6176`; review clean
+- [x] **Task 2**: Locale drift check — `83c9228`; review clean (test script is `node --test "scripts/*.test.mjs"`: Node 26 rejects a directory argument)
+- [x] **Task 3**: LInA theme — `f30d6cf`, final-review minors `a7af5fa`; review clean
+
+Verification 2026-12-08: `npm test` 6/6; `npm run build` exit 0, `locales in sync: 11 pages`; dist base grep empty; browser check pt-br home + en/data: creme bg, umbro text, nata sidebar, ferro accent, Outfit, LInA logo, no theme toggle; OS dark preference still light. Screenshots: [`records/03-screens/`](records/03-screens/). Final branch review: ready to merge. Deferred to plan 06: Aside/Badge/Expressive Code hues unthemed; `.md` vs `.mdx` across locales counts as missing. Ledger: [`records/03-site-skeleton-ledger.md`](records/03-site-skeleton-ledger.md).
 
 ## Inherited state
 
@@ -90,10 +92,12 @@ lina-cim: branch `plan/03-site-skeleton` from `main`, not created yet.
    data download (plan 09); nothing else.
 5. Smoke-test one rebuilt component on Windows. Does not block; needed before the next plugin
    release.
-6. Review drafted pages as they land (plan 06 onward). Drafts are flagged `rascunho — revisar`.
+6. OK the plan 03 merge after looking at `records/03-screens/`. Windows run of `npm test` unverified (plan 09 CI).
+7. Review drafted pages as they land (plan 06 onward). Drafts are flagged `rascunho — revisar`.
 
 ## Changelog
 
+- 2026-12-08: plan 03 executed (subagent-driven); lina-cim branch awaits merge OK.
 - 2026-12-08: plan 03 written; owner executes it in a new session.
 - 2026-12-08: plan 02 executed (subagent-driven); carcara branch awaits merge OK.
 - 2026-12-08: plan 02 written.
