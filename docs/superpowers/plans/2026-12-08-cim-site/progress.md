@@ -21,7 +21,7 @@ Index and reading order: [`README.md`](README.md).
 | Plan | Progress | Tasks | Status |
 | --- | --- | --- | --- |
 | 01 — workspace-setup | `[██████████]` | 5/5 | Done 2026-12-08 |
-| 02 — component-docs-export | `[░░░░░░░░░░]` | — | Next: to be written |
+| 02 — component-docs-export | `[░░░░░░░░░░]` | 0/2 | Written 2026-12-08; not started |
 | 03 — site-skeleton | `[░░░░░░░░░░]` | — | Not written |
 | 04 — exercise-generator-spike | `[░░░░░░░░░░]` | — | Not written |
 | 05 — interactive-diagrams | `[░░░░░░░░░░]` | — | Not written |
@@ -43,6 +43,15 @@ carcara: `plan/01-workspace-setup` fast-forwarded into `master` at `5731aa7`. li
 - [x] **Task 5**: Verify the pair works from a fresh session — carcara `master` = `5731aa7` (ff merge)
 
 Verification run 2026-12-08: carcara pytest 434 passed, 1 skipped; build 32 built, 0 failed; link check clean in lina-cim, carcara unchanged from base (16 pre-existing breaks in `specs/legacy/* copy.md`). Ledger: [`records/01-workspace-setup-ledger.md`](records/01-workspace-setup-ledger.md).
+
+## Plan 02 — component-docs-export
+
+`[░░░░░░░░░░]` 0% — 0 of 2 tasks.
+
+carcara: branch `plan/02-component-docs-export` from `master` (`5731aa7`), not created yet.
+
+- [ ] **Task 1**: Exporter, committed `components.json`, drift test
+- [ ] **Task 2**: Portuguese descriptions in all 32 bundles
 
 ## Inherited state
 
@@ -71,6 +80,7 @@ Verification run 2026-12-08: carcara pytest 434 passed, 1 skipped; build 32 buil
 
 ## Changelog
 
+- 2026-12-08: plan 02 written.
 - 2026-12-08: plan 01 complete; carcara `plan/01-workspace-setup` fast-forwarded into `master`.
 - 2026-12-08: plan 01 Tasks 1–4 executed; Task 5 waits on the owner's fresh-session check and merge OK.
 
