@@ -25,3 +25,10 @@
 - Task 4: complete (carcara 5731aa7; pytest 434 passed, 1 skipped; build 32/0; rebuild discarded).
 - Task 5: Step 2 clean in both repos (the plan's own example path was genericised).
   Step 3 needs a fresh session opened by the owner. Step 4 (merge) needs the owner's OK.
+- Task 5: Step 3 run from a session moved into lina-cim (it started in carcara): `../carcara/CLAUDE.md`
+  read with no prompt; pytest from `../carcara` 434 passed, 1 skipped. The lina-cim SessionStart hook
+  is configured (startup|resume|clear) and was shown to print in Task 2, but it did not fire in this
+  session because the session started in carcara. Cost if wrong: next lina-cim session shows no banner;
+  visible at once.
+- Task 5: Step 4: owner OK; carcara `master` fast-forwarded 51658fa..5731aa7 (local, not pushed).
+- Task 5: complete. Plan 01 done.
