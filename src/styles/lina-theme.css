@@ -1,0 +1,41 @@
+/* Maps Starlight's variables onto LInA tokens. Light and dark selectors share one rule, so the
+   LInA light palette shows whatever the visitor's OS prefers. Values are LInA tokens only. */
+:root,
+::backdrop,
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+	/* page and panels */
+	--sl-color-black: var(--surface-page);
+	--sl-color-bg: var(--surface-page);
+	--sl-color-gray-7: var(--surface-panel);
+	--sl-color-gray-6: var(--surface-panel);
+	--sl-color-bg-nav: var(--surface-panel);
+	--sl-color-bg-sidebar: var(--surface-panel);
+	--sl-color-bg-inline-code: var(--surface-panel);
+
+	/* hairlines */
+	--sl-color-gray-5: var(--border-hairline);
+	--sl-color-gray-4: var(--border-control);
+	--sl-color-hairline: var(--border-hairline);
+	--sl-color-hairline-light: var(--border-hairline);
+	--sl-color-hairline-shade: var(--border-hairline);
+
+	/* text */
+	--sl-color-white: var(--text-body);
+	--sl-color-gray-1: var(--text-body);
+	--sl-color-gray-2: var(--text-body);
+	--sl-color-gray-3: var(--text-muted);
+	--sl-color-text: var(--text-body);
+	--sl-color-text-invert: var(--text-on-accent);
+
+	/* accent */
+	--sl-color-accent: var(--accent-color);
+	--sl-color-text-accent: var(--accent-color);
+	--sl-color-bg-accent: var(--accent-color);
+	--sl-color-accent-low: var(--surface-warm);
+	--sl-color-accent-high: var(--ferro-fundo);
+
+	/* fonts */
+	--sl-font: var(--font-sans);
+	--sl-font-mono: var(--font-mono);
+}

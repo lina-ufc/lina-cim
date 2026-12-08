@@ -20,6 +20,18 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: { 'pt-BR': 'Modelagem da Informação da Cidade', en: 'City Information Modeling' },
+			logo: { src: './src/assets/lina-horizontal-ferro.svg', alt: 'LInA' },
+			customCss: [
+				...['colors', 'typography', 'spacing', 'radius', 'elevation', 'motion'].map(
+					(t) => `./src/styles/lina/${t}.css`,
+				),
+				'./src/styles/lina/fonts.css',
+				'./src/styles/lina-theme.css',
+			],
+			components: {
+				ThemeSelect: './src/components/ThemeSelect.astro',
+				ThemeProvider: './src/components/ThemeProvider.astro',
+			},
 			defaultLocale: 'pt-br',
 			locales: {
 				'pt-br': { label: 'Português', lang: 'pt-BR' },
