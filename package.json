@@ -4,9 +4,11 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/check-locales.mjs && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "check:locales": "node scripts/check-locales.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
