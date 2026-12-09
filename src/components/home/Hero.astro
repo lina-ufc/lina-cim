@@ -71,7 +71,11 @@ const delay = (s: number) => `animation-delay:${s}s`;
 
 <style>
 	.cim-hero {
-		position: relative; overflow: hidden; display: grid; min-height: 100dvh; background: var(--cim-panel);
+		position: relative; overflow: hidden; display: grid; background: var(--cim-panel);
+		/* The render is width-driven, so on short windows the hero grows past the viewport: it keeps the copy block
+		   (padding + ~178px + 3 title lines) plus 30px above the rooftops (0.327 of the width below the render top, render
+		   top = height + 9vh - 0.487 of the width). */
+		min-height: max(100dvh, calc(clamp(5.5rem, 11vh, 7.5rem) + 178px + 3.06 * clamp(2.3rem, 3.9vw, 3.5rem) + 30px + 32.7vw - 9vh));
 		/* full bleed, pulled up under the fixed header and the content panel's padding */
 		margin: calc(-1 * (var(--sl-nav-height) + 1.5rem)) calc(50% - 50vw) -1.5rem;
 	}
@@ -81,11 +85,6 @@ const delay = (s: number) => `animation-delay:${s}s`;
 	.halo {
 		position: absolute; inset: 0; pointer-events: none;
 		background: radial-gradient(ellipse 52% 50% at 80% 20%, var(--cim-panel) 50%, color-mix(in srgb, var(--cim-panel) 0%, transparent) 100%);
-	}
-	@media (min-aspect-ratio: 2/1) {
-		.render { width: 100%; height: 100%; }
-		.render :global(picture) { display: block; height: 100%; }
-		.render :global(img) { height: 100%; object-fit: cover; object-position: left bottom; }
 	}
 	.cim-wrap {
 		position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
