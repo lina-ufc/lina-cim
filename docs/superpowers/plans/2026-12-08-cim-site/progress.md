@@ -29,7 +29,7 @@ Index and reading order: [`README.md`](README.md).
 | 08 — exercises-ex00-ex05 | `[░░░░░░░░░░]` | — | Not written |
 | 09 — release | `[░░░░░░░░░░]` | — | Not written |
 | 10 — site-layout | `[██████████]` | 5/5 | Done 2026-12-09; merge pending |
-| 11 — carcara-essay | `[█░░░░░░░░░]` | 1/6 | In progress |
+| 11 — carcara-essay | `[█████░░░░░]` | 3/6 | In progress; owner review on the site |
 
 ## Plan 01 — workspace-setup
 
@@ -113,16 +113,16 @@ lina-cim: branch `plan/10-site-layout` from `main` (`aa01cfc`). Amended 2026-12-
 
 ## Plan 11 — carcara-essay
 
-`[█░░░░░░░░░]` 16% — 1 of 6 tasks.
+`[█████░░░░░]` 50% — 3 of 6 tasks.
 
 Prerequisite done: carcara `766031e` (merge of `77c4eeb`): one `translate_expr`, one `connect`, one quoting helper, shared `viz/_axes.py`; 455 passed, 1 skipped. Deferred items: carcara `docs/improvements.md`.
 
-- [x] **Task 1**: Draft chapter 1 (PT) — humanizer pass; ARS quick review (Major, 0 critical, 3 major, 13 minor: `records/ars-review-ch1.md`) applied
-- [ ] **Task 2**: Draft chapters 2 and 3 (PT)
-- [ ] **Task 3**: Owner review of the PT text
-- [ ] **Task 4**: EN version
-- [ ] **Task 5**: Diagrams (after the diagram rulebook)
-- [ ] **Task 6**: Essay pages under `/tools/carcara/ensaio/`
+- [x] **Task 1**: Draft chapter 1 (PT) — humanizer pass; ARS quick review (`records/ars-review-ch1.md`) applied
+- [x] **Task 2**: Draft chapters 2 and 3 (PT) — fact sheet `records/carcara-essay-facts-ch2-3.md`; humanizer pass; ARS quick reviews (`records/ars-review-ch2.md`, `ars-review-ch3.md`) applied
+- [x] **Task 3**: Pages (PT) — `/tools/carcara/ensaio/` three chapters, EN stubs, front-page link; drafts converted by `scripts/essay-draft-to-mdx.mjs`; `npm test` 17/17, build green, browser 375 / 860 / 1280 px
+- [ ] **Task 4**: Owner review on the site
+- [ ] **Task 5**: EN version
+- [ ] **Task 6**: Diagrams (after the diagram rulebook)
 
 ## Open owner actions
 
@@ -138,6 +138,7 @@ Prerequisite done: carcara `766031e` (merge of `77c4eeb`): one `translate_expr`,
 
 ## Changelog
 
+- 2026-12-09: plan 11 Tasks 2–3 done — all three PT chapters on the local site for owner review.
 - 2026-12-09: plan 11 carcara-essay written and started (owner: content before exercises); carcara library refactor merged as prerequisite.
 - 2026-12-09: plan 07 done — Tasks 1–5; final review and merge pending.
 - 2026-12-09: owner chose an essay layout (long-form + concept panels) for /approach (layout spec §10.5); plan 06 builds it, 05 sizes diagrams for it.

@@ -43,18 +43,14 @@ Moreira (2018, p. 68, 74).
 
 <Panel eyebrow="Fluxo" title="Do banco ao canvas" alt="canvas → componente → biblioteca crc_modules → PostgreSQL/PostGIS → linhas + WKT → biblioteca → listas e geometria no canvas; seta de volta para a escrita.">
 
-O componente monta uma consulta SQL e a envia ao banco. O PostGIS responde com linhas de dados e
-com geometria escrita como texto, no formato WKT (well-known text). O Carcará transforma essa resposta
-em listas e em geometria do Grasshopper. Para gravar, o caminho é o mesmo, no sentido inverso.
+O componente monta uma consulta SQL e a envia ao banco. O PostGIS responde com linhas de dados e com geometria escrita como texto, no formato WKT (well-known text). O Carcará transforma essa resposta em listas e em geometria do Grasshopper. Para gravar, o caminho é o mesmo, no sentido inverso.
 
 </Panel>
 
 ## Um componente é a face de uma biblioteca
 
-O Carcará tem 32 componentes em Python, em quatro grupos na barra do Grasshopper: 01.Modeling (6),
-02.Queries (9), 03.Utilities (7) e 04.Dataviz (10). A barra mostra ainda um 33º item, `CRC_SRID`, uma
-lista de valores nativa do Grasshopper para escolher o sistema de coordenadas. Cada componente Python
-é um script curto: lê as entradas, converte os tipos, chama uma função da biblioteca `crc_modules`,
+O Carcará tem 32 componentes, escritos em Python, em quatro grupos na barra do Grasshopper: 01.Modeling (6),
+02.Queries (9), 03.Utilities (7) e 04.Dataviz (10). Cada componente é um script curto: lê as entradas, converte os tipos, chama uma função da biblioteca `crc_modules`,
 escreve as saídas e informa o que aconteceu.
 
 <Note>
@@ -86,9 +82,7 @@ limpeza está na lista de melhorias do plugin.
 
 <Panel eyebrow="Estrutura" title="Anatomia de um componente" alt="entradas → coerção de tipos → função da biblioteca → saídas + report; ao lado, a pasta com as três peças e a seta de build até o `.ghuser`.">
 
-Cada componente é uma pasta com três peças: `metadata.json` descreve nome, grupo, entradas e
-saídas; `code.py` é o script; o ícone identifica o componente na barra. Um passo de build transforma a
-pasta no arquivo `.ghuser` que o Grasshopper carrega.
+Cada componente é uma pasta com três peças: `metadata.json` descreve nome, grupo, entradas e saídas; `code.py` é o script; o ícone identifica o componente na barra. Um passo de build transforma a pasta no arquivo `.ghuser` que o Grasshopper carrega.
 
 </Panel>
 
@@ -122,10 +116,7 @@ texto no `report`. As exceções são três componentes de modelagem e de exibi�
 
 <Panel eyebrow="Exemplo" title="Listar os esquemas de um banco" alt="ConnectionString → fio CString → QuerySchemaNames (+ toggle) → schemas / report / queries.">
 
-Um banco PostgreSQL organiza as tabelas em esquemas, como pastas. `CRC_QuerySchemaNames` recebe
-só `CString` e `CToggle`. Ligado o interruptor, devolve a lista de esquemas na saída `schemas`, uma
-linha como "OK – 12 schemas" no `report` e, na saída `queries`, o SQL exato que enviou ao banco. Quem
-quer entender o que o componente faz pode ler a consulta ali mesmo.
+Um banco PostgreSQL organiza as tabelas em esquemas, como pastas. `CRC_QuerySchemaNames` recebe só `CString` e `CToggle`. Ligado o interruptor, devolve a lista de esquemas na saída `schemas`, uma linha como "OK – 12 schemas" no `report` e, na saída `queries`, o SQL exato que enviou ao banco. Quem quer entender o que o componente faz pode ler a consulta ali mesmo.
 
 </Panel>
 

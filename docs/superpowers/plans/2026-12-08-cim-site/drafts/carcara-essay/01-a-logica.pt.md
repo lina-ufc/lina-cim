@@ -51,10 +51,8 @@ biblioteca → listas e geometria no canvas; seta de volta para a escrita.
 
 ## Um componente é a face de uma biblioteca
 
-O Carcará tem 32 componentes em Python, em quatro grupos na barra do Grasshopper: 01.Modeling (6),
-02.Queries (9), 03.Utilities (7) e 04.Dataviz (10). A barra mostra ainda um 33º item, `CRC_SRID`, uma
-lista de valores nativa do Grasshopper para escolher o sistema de coordenadas. Cada componente Python
-é um script curto: lê as entradas, converte os tipos, chama uma função da biblioteca `crc_modules`,
+O Carcará tem 32 componentes, escritos em Python, em quatro grupos na barra do Grasshopper: 01.Modeling (6),
+02.Queries (9), 03.Utilities (7) e 04.Dataviz (10). Cada componente é um script curto: lê as entradas, converte os tipos, chama uma função da biblioteca `crc_modules`,
 escreve as saídas e informa o que aconteceu.
 
 > nota: Contagens lidas de `components.json`, gerado a partir do plugin. [fonte: carcara

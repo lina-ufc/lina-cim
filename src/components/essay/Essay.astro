@@ -36,9 +36,9 @@ if (n < 0) throw new Error(`Unknown essay chapter "${chapter}"`);
 		display: grid; grid-template-columns: minmax(0, 68ch) minmax(0, 16rem); column-gap: 3rem; justify-content: center;
 		line-height: 1.75; margin-bottom: 3rem;
 	}
-	.body > :global(:where(p, h2, h3, ul, ol, pre, blockquote)) { grid-column: 1; margin-block: 0 1rem; }
-	.body > :global(:where(h2)) { margin-top: 2.5rem; font-size: 1.6rem; line-height: 1.2; }
-	.body > :global(:where(h3)) { margin-top: 1.8rem; font-size: 1.2rem; }
+	.body > :global(*) { grid-column: 1; margin-block: 0 1rem; }
+	.body :global(h2) { margin-top: 2.5rem; font-size: 1.6rem; line-height: 1.2; }
+	.body :global(h3) { margin-top: 1.8rem; font-size: 1.2rem; }
 	@media (max-width: 860px) { .body { display: block; max-width: 68ch; margin-inline: auto; } }
 </style>
 
