@@ -195,10 +195,8 @@ O plugin mantém uma lista de melhorias adiadas, com o motivo de cada adiamento.
 32 scripts os mesmos quatro auxiliares de leitura de entradas e pô-los num módulo comum; afinar os
 scripts dos gráficos e dos exportadores, levando para a biblioteca a reorganização das árvores de
 dados; e escrever o contrato entre os exportadores de SVG e o componente que monta o arquivo. A lista
-registra também um erro conhecido: uma origem falsa negativa, possível em coordenadas geográficas
-(latitude e longitude) no Brasil, gera um SQL inválido. Com coordenadas UTM, como as do curso, isso
-não acontece. E registra os pontos em que a documentação interna ainda descreve uma versão anterior
-do código. São os pontos de entrada mais diretos para quem quer contribuir.
+registra também os pontos em que a documentação interna ainda descreve uma versão anterior do
+código. São os pontos de entrada mais diretos para quem quer contribuir.
 
 > nota: [fonte: carcara docs/improvements.md]
 

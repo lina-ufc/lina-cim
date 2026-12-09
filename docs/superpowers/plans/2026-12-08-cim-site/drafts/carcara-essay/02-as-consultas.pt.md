@@ -190,8 +190,7 @@ no filtro espacial, soma o ponto de volta. As duas contas acontecem dentro do SQ
 e quem as faz é o PostGIS, com toda a precisão do banco. Ao Rhino chegam só números pequenos.
 
 Por isso `Cx` e `Cy` entram como texto e nunca são convertidos em número pelo Carcará. A biblioteca só
-confere que o texto tem a forma de um número, dígitos com casas decimais opcionais (um valor negativo ainda gera um erro, registrado na
-lista de melhorias do plugin), e o coloca como
+confere que o texto tem a forma de um número, um sinal de menos opcional e dígitos com casas decimais opcionais, e o coloca como
 está dentro da consulta. A conferência também impede que um texto qualquer entre no SQL por essas
 entradas. Os componentes que convertem entre WKT e geometria do Grasshopper
 (`CRC_WKTtoGrasshopperGeometry` e `CRC_GrasshopperGeometryToWKT`) não deslocam nada: o deslocamento mora
