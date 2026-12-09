@@ -49,7 +49,7 @@ pattern is borrowed. No Ladybug text, artwork or branding is reused.
 
 - Static output, GitHub Pages, one base URL from `site.json` (unchanged).
 - PT and EN have the same tree, and the locale check stays (unchanged).
-- Icons: Phosphor only, taken from `../lina-design-system/assets/icons/phosphor/` (MIT). No emoji.
+- Icons: Phosphor only, taken from `../lina-design-system/assets/icons/phosphor/` (MIT). No emoji. Exception (2026-12-09): Carcará's own logo and component icons, from carcara.
 - Fonts: Outfit and JetBrains Mono (already vendored in plan 03).
 - Windows and macOS both work for any script (unchanged).
 - Motion respects `prefers-reduced-motion`.

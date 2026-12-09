@@ -34,7 +34,6 @@ for (const i of [
 	'bold/buildings', 'bold/database', 'duotone/cube', 'duotone/database', 'duotone/flask',
 	'duotone/graduation-cap', 'duotone/magnifying-glass', 'duotone/monitor', 'duotone/stack',
 	'regular/books', 'regular/github-logo',
-	'thin/cube',
 ]) {
 	const [w, n] = i.split('/');
 	mkdirSync(path.join(root, 'src', 'icons', w), { recursive: true });

@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import Icon from '../Icon.astro';
+import Head from '../../assets/carcara/logo_carcara_mono.svg';
 import ApplicationsGrid from './ApplicationsGrid.astro';
 import { localeHref } from '../../lib/href.mjs';
 import { groupCounts } from '../../lib/carcara.mjs';
@@ -29,7 +30,7 @@ const squares = groups.flatMap((g, gi) => Array.from({ length: g.count }, () => 
 		</div>
 		<div class="bento">
 			<a class="tile carcara" href={href(tool.data.page!)}>
-				<Icon name="thin/cube" class="big-ico" />
+				<Head class="big-ico" aria-hidden="true" />
 				<span class="state">
 					<i class="dot"></i>{t(tool.data.status === 'available' ? 'cim.tools.available' : 'cim.tools.inDevelopment')}
 					{' '}· {t('cim.tools.platform')}
@@ -71,7 +72,7 @@ const squares = groups.flatMap((g, gi) => Array.from({ length: g.count }, () => 
 		background: var(--cim-ink); color: var(--cim-page); text-decoration: none; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 	}
 	.tile:hover { transform: translateY(-3px); }
-	.tile :global(.big-ico) { position: absolute; right: -30px; top: -30px; font-size: 210px; color: rgba(242, 236, 228, 0.07); }
+	.tile :global(.big-ico) { position: absolute; right: -30px; top: -30px; width: 210px; height: 210px; color: rgba(242, 236, 228, 0.07); }
 	.state {
 		display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-mono); font-size: 0.72rem;
 		text-transform: uppercase; letter-spacing: 0.06em;

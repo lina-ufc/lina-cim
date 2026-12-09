@@ -93,6 +93,8 @@
   "cim.footer.about.credits": "Créditos",
   "cim.footer.about.github": "GitHub",
   "cim.footer.license": "Conteúdo CC BY 4.0",
+  "cim.carcara.install": "Instalar",
+  "cim.carcara.setup": "Banco de dados",
   "cim.carcara.components": "Componentes",
   "cim.carcara.inputs": "Entradas",
   "cim.carcara.outputs": "Saídas",
