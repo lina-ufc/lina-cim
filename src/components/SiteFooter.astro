@@ -14,7 +14,7 @@ const about = href('about/');
 ---
 
 <div class="cim-footer">
-	<DefaultFooter />
+	{Astro.locals.starlightRoute.hasSidebar && <DefaultFooter />}
 	<footer class="band">
 		<div class="cols">
 			<div>
