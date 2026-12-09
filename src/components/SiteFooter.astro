@@ -1,0 +1,83 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import { getCollection } from 'astro:content';
+import logo from '../assets/lina-horizontal-creme.svg';
+import { localeHref, switchLocale } from '../lib/href.mjs';
+import site from '../../site.json';
+
+const t = Astro.locals.t;
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const base = import.meta.env.BASE_URL;
+const href = (path = '') => localeHref(base, locale, path);
+const tools = (await getCollection('tools')).sort((a, b) => a.data.order - b.data.order);
+const about = href('about/');
+---
+
+<div class="cim-footer">
+	<DefaultFooter />
+	<footer class="band">
+		<div class="cols">
+			<div>
+				<img src={logo.src} alt="LInA" height="54" />
+				<p class="about">{t('cim.footer.about')}</p>
+			</div>
+			<div>
+				<h4>{t('cim.footer.learn')}</h4>
+				<ul>
+					<li><a href={href('approach/')}>{t('cim.footer.learn.approach')}</a></li>
+					<li><a href={href('data/')}>{t('cim.footer.learn.data')}</a></li>
+					<li><a href={href('exercises/')}>{t('cim.footer.learn.exercises')}</a></li>
+					<li><a href={href('glossary/')}>{t('cim.footer.learn.glossary')}</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>{t('cim.footer.tools')}</h4>
+				<ul>
+					{tools.map(({ data }) => (
+						<li>{data.page ? <a href={href(data.page)}>{data.text[locale].name}</a> : data.text[locale].name}</li>
+					))}
+					<li><a href={href('setup/')}>{t('cim.footer.tools.database')}</a></li>
+				</ul>
+			</div>
+			<div>
+				<h4>{t('cim.footer.about.title')}</h4>
+				<ul>
+					<li><a href={about}>{t('cim.footer.about.team')}</a></li>
+					<li><a href={about}>{t('cim.footer.about.publications')}</a></li>
+					<li><a href={href('credits/')}>{t('cim.footer.about.credits')}</a></li>
+					<li><a href={site.repo}>{t('cim.footer.about.github')}</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="legal">
+			<span>{t('cim.footer.license')}</span>
+			<span>
+				<a href={switchLocale(Astro.url.pathname, base, 'pt-br')} hreflang="pt-br">PT</a> ·
+				<a href={switchLocale(Astro.url.pathname, base, 'en')} hreflang="en">EN</a>
+			</span>
+		</div>
+	</footer>
+</div>
+
+<style>
+	.band { background: var(--cim-ink); color: var(--cim-page); padding: 4rem clamp(1.25rem, 4vw, 2.5rem) 2rem; margin-top: 3rem; }
+	.cols, .legal { max-width: 1240px; margin: 0 auto; }
+	.cols { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)); gap: 2rem; }
+	img { display: block; margin-bottom: 1.2rem; }
+	.about { color: var(--cim-yellow); font-weight: 300; max-width: 36ch; font-size: 0.95rem; margin: 0; }
+	h4 {
+		font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+		color: var(--cim-yellow); margin: 0 0 1rem; font-weight: 400;
+	}
+	ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; font-size: 0.95rem; }
+	a { color: inherit; text-decoration: none; }
+	a:hover { color: var(--cim-yellow); }
+	.legal {
+		border-top: 1px solid rgba(242, 236, 228, 0.2); margin-top: 2.5rem; padding-top: 1.4rem;
+		display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--cim-yellow);
+	}
+	/* Without a sidebar the band runs edge to edge; with one it stays in the content column. */
+	:global(:root:not([data-has-sidebar])) .band { margin-inline: calc(50% - 50vw); margin-bottom: -1.5rem; }
+	:global(:root[data-has-sidebar]) .band { border-radius: 24px; }
+	@media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+</style>
