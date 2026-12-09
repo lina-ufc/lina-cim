@@ -44,3 +44,9 @@ test('en newer is fine', () => {
   const dates = new Map([['a.md', { pt: 1000, en: 1000 + 90 * D }]]);
   assert.deepEqual(cmp(['a.md'], ['a.md'], dates).lagging, []);
 });
+
+test('i18n key mismatch fails', async () => {
+  const { compareKeys } = await import('./check-locales.mjs');
+  assert.deepEqual(compareKeys({ a: '', b: '' }, { a: '' }), { missingInEn: ['b'], missingInPt: [] });
+  assert.deepEqual(compareKeys({ a: '' }, { a: '' }), { missingInEn: [], missingInPt: [] });
+});

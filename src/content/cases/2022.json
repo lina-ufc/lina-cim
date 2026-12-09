@@ -1,0 +1,15 @@
+{
+  "year": 2022,
+  "current": false,
+  "tool": "reachability",
+  "text": {
+    "pt-br": {
+      "title": "Alcançabilidade",
+      "line": "Indicador de acesso urbano. SIGraDi 2022."
+    },
+    "en": {
+      "title": "Reachability",
+      "line": "Urban access indicator. SIGraDi 2022."
+    }
+  }
+}

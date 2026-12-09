@@ -1,0 +1,15 @@
+{
+  "year": 2017,
+  "current": false,
+  "tool": "carcara",
+  "text": {
+    "pt-br": {
+      "title": "Primeiro modelo de Fortaleza",
+      "line": "Base de dados municipal e modelo 3D da cidade."
+    },
+    "en": {
+      "title": "First model of Fortaleza",
+      "line": "Municipal database and 3D city model."
+    }
+  }
+}

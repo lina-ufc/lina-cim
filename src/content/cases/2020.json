@@ -1,0 +1,15 @@
+{
+  "year": 2020,
+  "current": false,
+  "tool": "carcara",
+  "text": {
+    "pt-br": {
+      "title": "Assentamentos informais",
+      "line": "Dados para informar o planejamento em áreas informais."
+    },
+    "en": {
+      "title": "Informal settlements",
+      "line": "Data to inform planning in informal areas."
+    }
+  }
+}
