@@ -30,7 +30,7 @@ As dependências Python `psycopg2` e `shapely` são instaladas no primeiro uso, 
 
 ## Conferir
 
-Depois de reiniciar, a faixa do Grasshopper mostra a aba **Carcará** com quatro grupos: 01.Modeling, 02.Queries, 03.Utilities e 04.Dataviz. Veja os [componentes](../components/).
+Depois de reiniciar, a faixa do Grasshopper mostra a aba `Carcara` com quatro grupos: 01.Modeling, 02.Queries, 03.Utilities e 04.Dataviz. Veja os [componentes](../components/).
 
 ## Próximo
 

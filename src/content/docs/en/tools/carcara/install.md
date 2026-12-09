@@ -30,7 +30,7 @@ The Python dependencies `psycopg2` and `shapely` install on first use, through R
 
 ## Check
 
-After the restart, the Grasshopper ribbon shows a **Carcará** tab with four groups: 01.Modeling, 02.Queries, 03.Utilities and 04.Dataviz. See the [components](../components/).
+After the restart, the Grasshopper ribbon shows a `Carcara` tab with four groups: 01.Modeling, 02.Queries, 03.Utilities and 04.Dataviz. See the [components](../components/).
 
 ## Next
 
