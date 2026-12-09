@@ -35,16 +35,19 @@ carcara `CLAUDE.md`, `COMPONENTS.md`, `specs/sdk-components.md`, `docs/improveme
 
 ## Tasks
 
-- [ ] **Task 1 — Draft chapter 1 (PT).** `drafts/carcara-essay/01-a-logica.pt.md`. Humanizer pass, ARS
-  review, fixes. Gate: every factual claim traced to a source line in the draft's notes.
-- [ ] **Task 2 — Draft chapters 2 and 3 (PT).** Same gate.
-- [ ] **Task 3 — Owner review of the PT text.** Apply the owner's changes.
-- [ ] **Task 4 — EN version.** Translate after the PT text is signed off; humanizer pass on EN.
-- [ ] **Task 5 — Diagrams.** After the diagram rulebook exists (thesis grammar + Fable advice): one
-  inline SVG per panel, PT/EN labels.
-- [ ] **Task 6 — Pages.** Essay layout (§10.5) under `/tools/carcara/ensaio/`, three chapter pages per
-  locale, "Leia o ensaio" link on the front page. Gate: `npm test && npm run build`, browser check
-  at 375 / 860 / 1280 px.
+Order changed by the owner (2026-12-09): the owner reviews only the complete explanation, read on
+the site. So all three PT chapters go onto the local site before any review; EN and diagrams follow.
 
-Drafts live in `drafts/carcara-essay/` inside this plan set until Task 6 moves them into
+- [x] **Task 1 — Draft chapter 1 (PT).** Humanizer pass, ARS quick review, fixes applied.
+- [ ] **Task 2 — Draft chapters 2 and 3 (PT).** Same process and gate as Task 1.
+- [ ] **Task 3 — Pages (PT).** Essay layout (§10.5) under `/tools/carcara/ensaio/`, three chapter
+  pages in `pt-br`, "Leia o ensaio" link on the front page, panels show text with a diagram slot.
+  The `en` tree gets the same pages as stubs marked "tradução pendente" so the locale check passes.
+  Gate: `npm test && npm run build`, browser check at 375 / 860 / 1280 px.
+- [ ] **Task 4 — Owner review on the site.** Apply the owner's changes.
+- [ ] **Task 5 — EN version.** Translate after sign-off; humanizer pass on EN.
+- [ ] **Task 6 — Diagrams.** After the diagram rulebook (thesis grammar + Fable advice): one inline SVG
+  per panel, PT/EN labels.
+
+Drafts live in `drafts/carcara-essay/` inside this plan set until Task 3 moves them into
 `src/content/`.

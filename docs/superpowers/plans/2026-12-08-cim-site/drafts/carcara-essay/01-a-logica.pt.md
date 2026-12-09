@@ -29,7 +29,7 @@ de que precisam e devolvem a ele o que produzem. O Grasshopper não guarda a cid
 trabalha sobre ela e pode gravar o resultado de volta, onde um SIG como o QGIS o encontra.
 
 > nota: A ideia do banco como repositório central, com fluxo contínuo de informação entre aplicações,
-> vem de Sousa (2018, p. 74). [fonte: records/carcara-essay-sources.md §1.2]
+> vem de Moreira (2018, p. 74). [fonte: records/carcara-essay-sources.md §1.2]
 
 O PostgreSQL é livre, tem uma comunidade ativa e responde a SQL, a linguagem de consulta dos bancos
 relacionais. Com ela se pede só as linhas e colunas necessárias, sem carregar a cidade inteira. O
@@ -37,7 +37,7 @@ PostGIS executa as operações espaciais, como interseções e distâncias, dent
 dos dados. O Grasshopper é uma interface de programação visual: o processo aparece como um diagrama, e
 quem não domina uma linguagem de programação ainda consegue montá-lo e lê-lo.
 
-> nota: Sousa (2018, p. 68, 74). [fonte: sources §1.2]
+> nota: Moreira (2018, p. 68, 74). [fonte: sources §1.2]
 
 ::: painel
 eyebrow: Fluxo
@@ -206,7 +206,7 @@ Quem precisa de SQL livre tem `CRC_RunQuery`, `CRC_RunCommand` e `CRC_SQLCompose
 esqueleto já estava nos clusters do Grasshopper descritos na dissertação que deu origem ao plugin e é o
 assunto do próximo capítulo.
 
-> nota: Sousa (2018, p. 77). [fonte: sources §1.4]
+> nota: Moreira (2018, p. 77). [fonte: sources §1.4]
 
 ## O que isso muda para quem usa
 
@@ -226,9 +226,8 @@ geometria em WKT e a origem falsa.
   Addison-Wesley, 1995.
 - MESZAROS, G. *xUnit test patterns: refactoring test code*. Upper Saddle River: Addison-Wesley,
   2007.
-- SOUSA, C. E. M. de. *Modelando a percepção: o ambiente do patrimônio cultural edificado na regulação
-  da forma urbana*. Dissertação (Mestrado), Universidade Federal do Ceará, Fortaleza, 2018. [forma do
-  nome a decidir pelo autor]
+- MOREIRA, E. *Modelando a percepção: o ambiente do patrimônio cultural edificado na regulação
+  da forma urbana*. Dissertação (Mestrado), Universidade Federal do Ceará, Fortaleza, 2018.
 - [AUTORES a confirmar]. The use of visual programming interface for structuring a generic digital
   framework in a CIM workflow. In: SIGRADI, 2022. [verificar autoria, local, páginas e DOI na versão
   publicada; o manuscrito lido é a versão cega]
