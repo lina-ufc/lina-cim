@@ -1,0 +1,30 @@
+---
+import { getEntry } from 'astro:content';
+import { localeHref } from '../lib/href.mjs';
+
+const { id } = Astro.props as { id: string };
+const t = Astro.locals.t;
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const app = await getEntry('applications', id);
+if (!app) throw new Error(`Application "${id}" is not in the applications collection`);
+const { summary } = app.data.text[locale];
+const carcara = localeHref(import.meta.env.BASE_URL, locale, 'tools/carcara/');
+---
+
+<header class="front">
+	<p class="meta"><span class="status">{t(`cim.apps.status.${app.data.status}`)}</span></p>
+	<p class="summary">{summary}</p>
+	<p><a class="built" href={carcara}>{t('cim.apps.builtOn')} →</a></p>
+</header>
+
+<style>
+	.front { margin-bottom: 2rem; }
+	.meta { margin: 0 0 1rem; }
+	.status {
+		font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+		padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid var(--cim-magenta); color: var(--cim-magenta);
+	}
+	.summary { font-size: 1.15rem; font-weight: 300; max-width: 60ch; }
+	.built { color: var(--cim-magenta); font-weight: 500; text-decoration: none; }
+	.built:hover { color: var(--cim-magenta-deep); }
+</style>

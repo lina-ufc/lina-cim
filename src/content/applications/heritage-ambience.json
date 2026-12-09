@@ -1,0 +1,14 @@
+{
+  "order": 2,
+  "status": "in-development",
+  "text": {
+    "pt-br": {
+      "name": "Ambiência do patrimônio",
+      "summary": "Índices de visibilidade do bem tombado e de seu entorno, calculados em um modelo tridimensional da cidade para apoiar a delimitação de poligonais de entorno."
+    },
+    "en": {
+      "name": "Heritage ambience",
+      "summary": "Visibility indices of a listed building and its surroundings, computed on a three-dimensional city model to support the delimitation of buffer zones."
+    }
+  }
+}

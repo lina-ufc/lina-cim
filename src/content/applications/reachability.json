@@ -1,0 +1,14 @@
+{
+  "order": 1,
+  "status": "in-development",
+  "text": {
+    "pt-br": {
+      "name": "Alcançabilidade",
+      "summary": "Indicador de 0 a 1 que mede se o menor percurso entre lotes residenciais e pontos de interesse tem distância adequada."
+    },
+    "en": {
+      "name": "Reachability",
+      "summary": "Indicator from 0 to 1 that measures whether the shortest route between residential lots and points of interest is of an adequate distance."
+    }
+  }
+}

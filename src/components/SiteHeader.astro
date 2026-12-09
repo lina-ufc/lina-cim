@@ -12,6 +12,7 @@ const href = (path = '') => localeHref(base, locale, path);
 const tools = (await getCollection('tools'))
 	.filter((tool) => tool.data.page)
 	.sort((a, b) => a.data.order - b.data.order);
+const applications = (await getCollection('applications')).sort((a, b) => a.data.order - b.data.order);
 const langs = [['pt-br', 'PT'], ['en', 'EN']] as const;
 ---
 
@@ -32,7 +33,13 @@ const langs = [['pt-br', 'PT'], ['en', 'EN']] as const;
 					<a href={href('tools/')}>{t('cim.header.all')}</a>
 				</div>
 			</details>
-			<a href={href('cases/')}>{t('cim.header.cases')}</a>
+			<details class="dd">
+				<summary>{t('cim.header.applications')} <span aria-hidden="true">▾</span></summary>
+				<div class="panel">
+					{applications.map((app) => <a href={href(`applications/${app.id}/`)}>{app.data.text[locale].name}</a>)}
+					<a href={href('applications/')}>{t('cim.header.all')}</a>
+				</div>
+			</details>
 			<details class="dd">
 				<summary>{t('cim.header.learn')} <span aria-hidden="true">▾</span></summary>
 				<div class="panel">

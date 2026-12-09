@@ -42,7 +42,6 @@ export default defineConfig({
 				section('approach', 'Abordagem', 'Approach'),
 				section('data', 'Dados', 'Data'),
 				section('platforms', 'Plataformas', 'Platforms'),
-				section('cases', 'Casos', 'Cases'),
 				section('tools/carcara', 'Carcará', 'Carcará'),
 				section('setup', 'Banco de dados', 'Database setup'),
 				section('exercises', 'Exercícios', 'Exercises'),

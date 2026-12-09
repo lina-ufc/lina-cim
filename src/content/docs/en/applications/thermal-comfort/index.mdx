@@ -1,0 +1,33 @@
+---
+title: Thermal comfort
+template: splash
+---
+
+import ApplicationFront from '../../../../../components/ApplicationFront.astro';
+
+<ApplicationFront id="thermal-comfort" />
+
+:::caution[Draft — to review]
+Text drafted from the cited sources; not yet reviewed by the author.
+:::
+
+## Context
+
+Planning the shape of the city requires considering the local climate, but natural-ventilation simulations with computational fluid dynamics (CFD) are slow and demand technical knowledge that is not always part of an architect's or urban planner's training. Fortaleza lies in Bioclimatic Zone 8, where shading and natural ventilation are the corrective measures for hours of discomfort (ABNT, 2003). The research, from the 2021 thesis and the V!RUS paper, seeks to simplify this analysis at urban scale.
+
+## Theory
+
+Comfort is defined by Olgyay's bioclimatic chart (1963), which relates dry-bulb temperature and relative humidity and indicates the wind speed able to correct discomfort in the shade. Urban form is described by the Spacematrix method (Berghauser Pont and Haupt, 2009). The simplification uses artificial neural networks, which approximate the results of complex simulations from simple variables (Wilkinson et al., 2013; Tamke et al., 2018), and the trade-off between accuracy and speed (Chittka et al., 2009) justifies accepting fast, less accurate answers in the early stages.
+
+## Metrics
+
+The indicator is a percentage of the area in comfort. In each cell of an analysis grid at the intersection, Ladybug computes the percentage of hours in shade; it is then checked how many of those have comfortable temperature and humidity and how many of the uncomfortable ones are corrected by the wind speed simulated with CFD (Ansys CFX). The arithmetic mean over the cells is the intersection's indicator, which labels the neural networks' training set. Each intersection and its blocks are described by about 40 urban-form variables, among them FSI, GSI and N.
+
+## Tools
+
+The analysis uses Rhinoceros 3D with Grasshopper 3D and the Ladybug Tools plugin, Ansys CFX for CFD, and a PostgreSQL database with the CIM model of Fortaleza. Carcará components used and Grasshopper definitions: To be documented.
+
+## Publications
+
+- Passos Filho, J. A. A. (2021). Aprender, Simplificar, Acelerar: Machine Learning para a acessibilização de análises em escala urbana. Dissertação (Mestrado em Arquitetura e Urbanismo e Design), Universidade Federal do Ceará, Fortaleza.
+- [Passos Filho, J. A. A.; Cardoso, D. R. (2019). Machine Learning para a acessibilização de análises em escala urbana. V!RUS, São Carlos, n. 19.](http://www.nomads.usp.br/virus/_virus19/?sec=4&item=3&lang=pt)

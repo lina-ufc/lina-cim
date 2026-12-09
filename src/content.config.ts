@@ -1,10 +1,10 @@
-import { defineCollection, reference, z } from 'astro:content';
+import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 
-const loc = z.object({ name: z.string(), summary: z.string(), chips: z.array(z.string()) });
-const caseLoc = z.object({ title: z.string(), line: z.string() });
+const loc = z.object({ name: z.string(), summary: z.string() });
+const toolLoc = loc.extend({ chips: z.array(z.string()) });
 
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
@@ -19,16 +19,15 @@ export const collections = {
 			status: z.enum(['available', 'in-development']),
 			page: z.string().optional(),
 			paper: z.string().optional(),
-			text: z.object({ 'pt-br': loc, en: loc }),
+			text: z.object({ 'pt-br': toolLoc, en: toolLoc }),
 		}),
 	}),
-	cases: defineCollection({
-		loader: glob({ pattern: '**/*.json', base: './src/content/cases' }),
+	applications: defineCollection({
+		loader: glob({ pattern: '**/*.json', base: './src/content/applications' }),
 		schema: z.object({
-			year: z.number(),
-			current: z.boolean(),
-			tool: reference('tools'),
-			text: z.object({ 'pt-br': caseLoc, en: caseLoc }),
+			order: z.number(),
+			status: z.enum(['in-development']),
+			text: z.object({ 'pt-br': loc, en: loc }),
 		}),
 	}),
 };
