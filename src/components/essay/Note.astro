@@ -1,0 +1,11 @@
+---
+const t = Astro.locals.t;
+---
+
+<aside class="note" aria-label={t('cim.essay.note')}><slot /></aside>
+
+<style>
+	aside.note { grid-column: 2; align-self: start; margin: 0.2rem 0 0; font-size: 0.82rem; line-height: 1.5; color: var(--cim-gray); border-left: 2px solid var(--cim-magenta); padding-left: 0.8rem; }
+	aside.note :global(p) { margin: 0; }
+	@media (max-width: 860px) { aside.note { margin: 0 0 1rem; padding: 0.6rem 0.8rem; background: var(--cim-panel); } }
+</style>

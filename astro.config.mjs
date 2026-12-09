@@ -43,7 +43,15 @@ export default defineConfig({
 				section('approach', 'Abordagem', 'Approach'),
 				section('data', 'Dados', 'Data'),
 				section('platforms', 'Plataformas', 'Platforms'),
-				section('tools/carcara', 'Carcará', 'Carcará'),
+				{
+					label: 'Carcará',
+					items: [
+						'tools/carcara',
+						'tools/carcara/install',
+						'tools/carcara/components',
+						{ label: 'Ensaio', translations: { en: 'Essay' }, slug: 'tools/carcara/ensaio/a-logica' },
+					],
+				},
 				section('setup', 'Banco de dados', 'Database setup'),
 				section('exercises', 'Exercícios', 'Exercises'),
 				page('glossary', 'Glossário', 'Glossary'),

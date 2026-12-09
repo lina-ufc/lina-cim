@@ -1,0 +1,50 @@
+---
+import ChapterNav from './ChapterNav.astro';
+import { chapters } from './chapters.mjs';
+
+const { chapter, lede } = Astro.props as { chapter: string; lede?: string };
+const t = Astro.locals.t;
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const n = chapters.findIndex((c) => c.slug === chapter);
+if (n < 0) throw new Error(`Unknown essay chapter "${chapter}"`);
+---
+
+<article class="essay cim-band">
+	<div class="cim-wrap">
+		<p class="draft">{t('cim.essay.draft')}</p>
+		<ChapterNav chapter={chapter} where="Top" />
+		<header class="head">
+			<p class="cim-eyebrow">{t('cim.essay.chapter')} {n + 1}</p>
+			<p class="title" aria-hidden="true">{chapters[n].title[locale]}</p>
+			{lede && <p class="lede">{lede}</p>}
+		</header>
+		<div class="body"><slot /></div>
+		<ChapterNav chapter={chapter} where="Bottom" />
+	</div>
+</article>
+
+<style>
+	.essay { padding-block: clamp(1.5rem, 4vw, 3rem); }
+	.draft {
+		display: inline-block; margin: 0 0 1.5rem; padding: 0.2rem 0.65rem; border: 1px solid var(--cim-orange); color: var(--cim-orange);
+		border-radius: 999px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+	}
+	.head { max-width: 68ch; margin: 2.5rem auto 2rem; }
+	.title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0.8rem 0 1rem; }
+	.lede { font-size: 1.3rem; font-weight: 300; line-height: 1.45; color: var(--cim-gray); margin: 0; }
+	.body {
+		display: grid; grid-template-columns: minmax(0, 68ch) minmax(0, 16rem); column-gap: 3rem; justify-content: center;
+		line-height: 1.75; margin-bottom: 3rem;
+	}
+	.body > :global(:where(p, h2, h3, ul, ol, pre, blockquote)) { grid-column: 1; margin-block: 0 1rem; }
+	.body > :global(:where(h2)) { margin-top: 2.5rem; font-size: 1.6rem; line-height: 1.2; }
+	.body > :global(:where(h3)) { margin-top: 1.8rem; font-size: 1.2rem; }
+	@media (max-width: 860px) { .body { display: block; max-width: 68ch; margin-inline: auto; } }
+</style>
+
+<style is:global>
+	/* The visible chapter title is in the essay header; Starlight's h1 stays for headings and search. */
+	body:has(.essay) #_top {
+		position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+	}
+</style>

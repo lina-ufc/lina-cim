@@ -35,6 +35,7 @@ const apps = id === 'carcara' ? (await getCollection('applications')).sort((a, b
 	)}
 	{id === 'carcara' && (
 		<ul class="apps links">
+			<li><a class="link" href={href('tools/carcara/ensaio/a-logica/')}>{t('cim.carcara.essay')} →</a></li>
 			<li><a class="link" href={href('tools/carcara/install/')}>{t('cim.carcara.install')} →</a></li>
 			<li><a class="link" href={href('tools/carcara/components/')}>{t('cim.carcara.components')} →</a></li>
 			<li><a class="link" href={href('setup/')}>{t('cim.carcara.setup')} →</a></li>

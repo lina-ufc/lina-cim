@@ -106,5 +106,16 @@
   "cim.carcara.param": "Parameter",
   "cim.carcara.description": "Description",
   "cim.carcara.type": "Type",
-  "cim.carcara.access": "Access"
+  "cim.carcara.access": "Access",
+  "cim.essay.draft": "draft — under review",
+  "cim.essay.chapter": "Chapter",
+  "cim.essay.chapters": "Chapters",
+  "cim.essay.prev": "previous",
+  "cim.essay.next": "next",
+  "cim.essay.navTop": "Essay chapters (top)",
+  "cim.essay.navBottom": "Essay chapters (bottom)",
+  "cim.essay.note": "Note",
+  "cim.essay.publication": "Publication",
+  "cim.essay.placeholder": "diagram in preparation",
+  "cim.carcara.essay": "Read the essay"
 }

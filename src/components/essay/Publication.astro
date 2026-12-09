@@ -1,0 +1,14 @@
+---
+const t = Astro.locals.t;
+---
+
+<section class="pub">
+	<h2>{t('cim.essay.publication')}</h2>
+	<slot />
+</section>
+
+<style>
+	section.pub { grid-column: 1 / -1; max-width: 68ch; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--cim-control); font-size: 0.92rem; line-height: 1.6; }
+	h2 { font-size: 1.3rem; margin: 0 0 1rem; }
+	section.pub :global(li) { margin-bottom: 0.6rem; }
+</style>

@@ -106,5 +106,16 @@
   "cim.carcara.param": "Parâmetro",
   "cim.carcara.description": "Descrição",
   "cim.carcara.type": "Tipo",
-  "cim.carcara.access": "Acesso"
+  "cim.carcara.access": "Acesso",
+  "cim.essay.draft": "rascunho — revisar",
+  "cim.essay.chapter": "Capítulo",
+  "cim.essay.chapters": "Capítulos",
+  "cim.essay.prev": "anterior",
+  "cim.essay.next": "próximo",
+  "cim.essay.navTop": "Capítulos do ensaio (topo)",
+  "cim.essay.navBottom": "Capítulos do ensaio (fim)",
+  "cim.essay.note": "Nota",
+  "cim.essay.publication": "Publicação",
+  "cim.essay.placeholder": "diagrama em preparação",
+  "cim.carcara.essay": "Leia o ensaio"
 }
