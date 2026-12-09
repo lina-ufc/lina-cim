@@ -75,7 +75,8 @@ const delay = (s: number) => `animation-delay:${s}s`;
 		/* full bleed, pulled up under the fixed header and the content panel's padding */
 		margin: calc(-1 * (var(--sl-nav-height) + 1.5rem)) calc(50% - 50vw) -1.5rem;
 	}
-	.render { position: absolute; left: 0; bottom: 0; width: 94%; transform: translateY(calc(var(--py, 0) * 1px)); }
+	/* Anchored 9vh below the fold edge so the title block clears the rooftops at common viewport heights. */
+	.render { position: absolute; left: 0; bottom: -9vh; width: 94%; transform: translateY(calc(var(--py, 0) * 1px)); }
 	.render :global(img) { display: block; width: 100%; height: auto; }
 	.halo {
 		position: absolute; inset: 0; pointer-events: none;
@@ -128,9 +129,12 @@ const delay = (s: number) => `animation-delay:${s}s`;
 		.rv { animation: none; opacity: 1; transform: none; }
 	}
 	@media (max-width: 860px) {
-		.cim-hero { min-height: auto; padding-bottom: 62vw; }
-		.render { width: 180%; }
-		.cim-wrap { grid-template-columns: 1fr; }
+		/* Text first, render after it in normal flow: nothing overlaps. */
+		.cim-hero { min-height: auto; display: flex; flex-direction: column; }
+		.cim-wrap { order: 1; grid-template-columns: 1fr; padding-bottom: 2rem; }
+		.render { order: 2; position: static; width: 180%; height: auto; transform: none; }
+		.render :global(img) { height: auto; }
+		.halo { display: none; }
 		.copy { grid-column: 1; }
 		.credit { left: 1rem; right: auto; }
 	}
