@@ -260,113 +260,184 @@ git commit -m "feat(site): CIM header, footer, palette and the tools level"
 
 ---
 
-### Task 3: Home
+> **Amended 2026-12-09** after Tasks 1–2 ran: the owner replaced the cases timeline with
+> **applications** built on Carcará (spec §10). The original Tasks 3–4 are replaced by Tasks 3–5 below.
+> Task 1's `cases` collection and `reachability` tool entry, and Task 2's "Casos" nav item, are undone in
+> Task 3.
+
+### Task 3: Applications — data, pages, navigation
 
 **Files:**
-- Create: `src/components/home/Hero.astro`, `Argument.astro`, `ToolsBento.astro`,
-  `FrameworkDiagram.astro`, `CasesTimeline.astro`, `Paths.astro`, `Home.astro`
-- Modify: `src/content/docs/{pt-br,en}/index.mdx`, `astro.config.mjs` (`Hero` override)
+- Delete: `src/content/cases/*.json`, `src/content/tools/reachability.json`,
+  `src/content/docs/{pt-br,en}/cases/index.md`
+- Create: `src/content/applications/{reachability,heritage-ambience,thermal-comfort,spacematrix}.json`,
+  `src/components/ApplicationFront.astro`,
+  `src/content/docs/{pt-br,en}/applications/index.mdx` (stub until Task 5),
+  `src/content/docs/{pt-br,en}/applications/{reachability,heritage-ambience,thermal-comfort,spacematrix}/index.mdx`
+- Modify: `src/content.config.ts`, `src/content/i18n/{pt-BR,en}.json`, `src/components/SiteHeader.astro`,
+  `src/components/SiteFooter.astro`, `astro.config.mjs` (sidebar: drop `section('cases', …)`)
 
 **Interfaces:**
-- Consumes: Task 1 helpers, collections and strings; `Icon`, `--cim-*` tokens (Task 2);
-  `src/data/carcara-components.json` via `groupCounts`; `src/assets/render-fortaleza.png`.
-- Produces: `<ToolsBento />` and `<CasesTimeline />` with no props (locale from
-  `Astro.locals.starlightRoute.locale`), reused by Task 4. Every home section root carries
-  `class="not-content"`.
+- Consumes: `localeHref`, `Icon`, `--cim-*`, `tools` collection (Tasks 1–2).
+- Produces:
+  - Collection `applications` (`glob`, `**/*.json`), schema `{ order: number, status:
+    'in-development'|'exploration', publications: {citation: string, url?: string}[] (default []),
+    text: { 'pt-br': Loc, en: Loc } }`, `Loc = { name, summary, chips: string[] }`. An application's page
+    is always `applications/<id>/`.
+  - `<ApplicationFront id="<slug>" />`: name, status, summary, chips, a "Construída sobre Carcará / Built on
+    Carcará" link to `tools/carcara/`, and the publications list (citation, linked when `url` is set).
+  - i18n: `cim.cases.*` keys removed; `cim.header.cases` → `cim.header.applications`;
+    `cim.apps.*` for section heads, the five page-section titles (Contexto, Teoria, Métricas,
+    Ferramentas, Publicação), status labels and the "Próximas aplicações" row; key sets equal in both files.
+
+- [ ] **Step 1: Data and navigation**
+
+- Entries from spec §10.1, in that order (`order` 1–4). Names exactly: `Alcançabilidade` / `Reachability`,
+  `Ambiência do patrimônio` / `Heritage ambience`, `Conforto térmico` / `Thermal comfort`, `Spacematrix`.
+  Status `in-development` for the first three, `exploration` for Spacematrix (owner check). Chips name the
+  source only (`Artigo SIGraDi 2022`, `Dissertação 2018`, `Dissertação 2021`, `Exploração` and EN
+  equivalents). Publications: the citations of spec §10.1 in full (authors, year, title, venue), DOI URL for
+  reachability, the UFC repository URL for the heritage thesis (`records/10-zotero-sources.md`); none for
+  Spacematrix.
+- Header: "Casos" becomes "Aplicações ▾", a `<details>` dropdown of the four applications by `order`, then
+  "Todas" → `applications/`. Footer: the unnamed reachability line goes; the Ferramentas column lists
+  Carcará and Banco de dados, and a link "Aplicações" → `applications/` is added to it.
+- Delete the cases pages, collection files and the `cases` sidebar entry.
+
+- [ ] **Step 2: Application pages**
+
+Each `applications/<slug>/index.mdx`: `template: splash`, title = the name, body `<ApplicationFront
+id="<slug>" />` then a Starlight caution aside titled `Rascunho — revisar` / `Draft — to review`, then four
+`##` sections: Contexto, Teoria, Métricas, Ferramentas (EN: Context, Theory, Metrics, Tools). Draft 2–5
+sentences per section from `docs/superpowers/plans/2026-12-08-cim-site/records/10-zotero-sources.md` and
+the PDFs it names (under `/Users/eugenio/Library/CloudStorage/GoogleDrive-eugeniomoreira@gmail.com/My
+Drive/02-Biblioteca/14-ZOTERO/storage/`). Rules: no number, metric or claim that is not in a source; theory
+cites as (Author, year); Ferramentas says what exists today (Carcará components it uses where the source
+says so) and otherwise `A documentar.` / `To be documented.`; thermal comfort's theory cites what the thesis
+cites (the library has no comfort-theory items). EN is a translation of PT. Write the drafted text, with the
+source page for each claim, into the ledger for owner review.
+
+- [ ] **Step 3: Verify**
+
+Run: `npm test && npm run build`. Expected: pass, `locales in sync: 17 pages`, base grep empty, no
+`cases` route in `dist`. Then delete `text.en` from one application entry, run `npm run build`: expected a
+schema error naming it. Restore it.
+
+- [ ] **Step 4: Commit**
+
+```bash
+git add -A src astro.config.mjs
+git commit -m "feat(site): applications built on Carcará replace cases"
+```
+
+---
+
+### Task 4: Home
+
+**Files:**
+- Create: `src/components/home/Hero.astro`, `Argument.astro`, `ToolsBento.astro`, `ApplicationsGrid.astro`,
+  `FrameworkDiagram.astro`, `Paths.astro`, `Home.astro`
+- Modify: `src/content/docs/{pt-br,en}/index.mdx`, `astro.config.mjs` (`Hero` override),
+  `src/content/i18n/{pt-BR,en}.json`
+
+**Interfaces:**
+- Consumes: Tasks 1–3 helpers, collections, strings, `Icon`, tokens, `groupCounts`,
+  `src/assets/render-fortaleza.png`.
+- Produces: `<ToolsBento />` (Carcará tile + `<ApplicationsGrid />` + "Próximas aplicações" row) and
+  `<ApplicationsGrid />`, no props (locale from `Astro.locals.starlightRoute.locale`), reused by Task 5.
+  Every home section root carries `class="not-content"`.
 
 - [ ] **Step 1: Hero** (spec §6.4.1, mockup 230–242)
 
-Override registered in `astro.config.mjs`. Both `index.mdx` keep `template: splash` and get a
-`hero:` frontmatter object with `title` (the locale's site title) so Starlight renders the override
-and no page title. Render via `<Picture src={render} formats={['avif','webp']}
-fallbackFormat="jpg" widths={[800, 1400, 2000, 2499]} sizes="94vw" loading="eager"
-fetchpriority="high" alt=…>`. Full screen (`min-height: 100dvh`), pulled up under the fixed header,
-render 94% wide bottom-left, title block in the upper-right with the panel halo, icon pills
-(`bold/database`, `bold/buildings`), lede, "Comece aqui" → `exercises/`, researcher link →
-`approach/`, credit pill with the ramp and `cor: [atributo]`. Parallax script ported from mockup
-lines 395–400 (render 55% of scroll speed, title up at 25% and fading), disabled when
-`prefers-reduced-motion: reduce` or `(max-width: 859px)` matches. Below 860 px: not full screen,
-text above the render.
+Override registered in `astro.config.mjs`. Both `index.mdx` keep `template: splash` and get a `hero:`
+frontmatter object with `title` (the locale's site title) so Starlight renders the override and no page
+title. Render via `<Picture src={render} formats={['avif','webp']} fallbackFormat="jpg" widths={[800,
+1400, 2000, 2499]} sizes="94vw" loading="eager" fetchpriority="high" alt=…>`. Full screen
+(`min-height: 100dvh`), pulled up under the fixed header, render 94% wide bottom-left, title block in the
+upper-right with the panel halo, icon pills (`bold/database`, `bold/buildings`), lede, "Comece aqui" →
+`exercises/`, researcher link → `approach/`, credit pill with the ramp. `cim.hero.creditColor` becomes PT
+`cor: distância à praça pública mais próxima`, EN `colour: distance to the nearest public square` (owner,
+spec §9.1). An empty title part (EN `cim.hero.titleB`) renders nothing, not a stray space. Parallax
+script ported from mockup lines 395–400 (render 55% of scroll speed, title up at 25% and fading),
+disabled when `prefers-reduced-motion: reduce` or `(max-width: 859px)` matches. Below 860 px: not full
+screen, text above the render.
 
-- [ ] **Step 2: Sections** (mockup 244–372)
+- [ ] **Step 2: Sections** (mockup 244–372, spec §10.3)
 
 - `Argument`: big line, paragraph, 2×2 traits with duotone icons.
-- `ToolsBento`: Carcará tile (7 of 12 columns, two rows, ink) with status, summary, chips, the 32
-  squares built server-side from `groupCounts` (colours per group in order: yellow, magenta, cyan,
-  orange — mockup legend order 01–04), legend with per-group counts and the total, "Conhecer" →
-  `page`. Other tools from the collection by `order`, linked only if `page` exists. Then the dashed
-  "Próximas ferramentas" tile. No count is typed by hand.
-- `FrameworkDiagram`: inline SVG ported from mockup lines 288–345 with `cim.diagram.*` labels and
-  the legend. Nodes for a tool with a `page` are `<a>` to it. The Carcará tag under IVP stays (owner
-  check pending, spec §9.2).
-- `CasesTimeline`: from the `cases` collection sorted by year, `current` marked, chip = the
-  referenced tool's name.
-- `Paths`: student tile (magenta) steps → `approach/`, `data/`, `setup/`, `exercises/`; researcher
-  tile (panel) steps → `approach/`, `approach/`, `cases/`, `tools/` (section fronts until chapters
-  land, spec §8).
-- `Home.astro` composes Argument, ToolsBento, FrameworkDiagram, CasesTimeline, Paths; both
-  `index.mdx` bodies become `<Home />` only.
+- `ToolsBento`: section head re-worded for platform + applications (keys in both files). Carcará tile
+  (7 of 12 columns, two rows, ink) labelled as the platform, with status, summary, chips, the 32 squares
+  built server-side from `groupCounts` (colours per group in order: yellow, magenta, cyan, orange), legend
+  with per-group counts and the total, "Conhecer" → `tools/carcara/`. `ApplicationsGrid` beside it: the four
+  applications by `order` in a 2×2 grid, each a link to `applications/<id>/` with name, status, summary,
+  chips. Below, a slim dashed full-width "Próximas aplicações" row. No count is typed by hand.
+- `FrameworkDiagram`: inline SVG ported from mockup lines 288–345 with `cim.diagram.*` labels and the
+  legend. The Carcará node links to `tools/carcara/`; a node links to an application only where its label
+  names that application. The Carcará tag under IVP stays (spec §9.2).
+- `Paths`: student steps → `approach/`, `data/`, `setup/`, `exercises/`; researcher steps → `approach/`,
+  `approach/`, `applications/`, `tools/`. Researcher step 3 reads `Evidências: aplicações e publicações` /
+  `Evidence: applications and publications`.
+- `Home.astro` composes Argument, ToolsBento, FrameworkDiagram, Paths; both `index.mdx` bodies become
+  `<Home />` only.
 
 - [ ] **Step 3: Verify**
 
 Run: `npm test && npm run build`. Expected: pass; base grep empty;
-`find dist -name 'render-fortaleza*' -size +600k` prints nothing. `preview_start`, both locale
+`find dist -name 'render-fortaleza*' -size +600k` prints nothing. Controller browser check, both locale
 homes:
 - 1440 and 1024 px: header see-through over the hero, solid after 40 px of scroll; title block never
-  overlaps buildings (screenshot at the top and after 300 px of scroll); 32 squares, 6/9/7/10 in the
-  legend; Carcará tile and diagram node open `tools/carcara/`; reachability tile and node are not
-  links.
+  overlaps buildings (top and after 300 px of scroll); 32 squares, 6/9/7/10 in the legend; Carcará tile and
+  node open `tools/carcara/`; each application tile opens its page.
 - 390 px: text above render, no parallax, header menu works.
-- Reduced motion: the guard is in source, and at 390 px (same guard) `--py` on `.hero` stays unset
-  after scrolling (`javascript_tool`): render does not move.
-- EN home: no Portuguese UI string except proper names and the `[nome]` placeholder.
+- Reduced motion: the guard is in source, and at 390 px (same guard) `--py` on `.hero` stays unset after
+  scrolling: render does not move.
+- EN home: no Portuguese UI string except proper names.
 - Console: no errors. Screenshots to `records/10-screens/`.
 
 - [ ] **Step 4: Commit**
 
 ```bash
 git add src astro.config.mjs
-git commit -m "feat(site): CIM home with render hero, tools bento, diagram, cases and paths"
+git commit -m "feat(site): CIM home with render hero, platform and applications, diagram and paths"
 ```
 
 ---
 
-### Task 4: Tools index and Carcará front page
+### Task 5: Tools index, Carcará front page, applications index
 
 **Files:**
 - Create: `src/components/ToolFront.astro`
 - Modify: `src/content/docs/{pt-br,en}/tools/index.mdx`,
   `src/content/docs/{pt-br,en}/tools/carcara/index.md` → `index.mdx`,
-  `src/content/docs/{pt-br,en}/cases/index.md` → `index.mdx`
+  `src/content/docs/{pt-br,en}/applications/index.mdx`
 
 **Interfaces:**
-- Consumes: `ToolsBento`, `CasesTimeline` (Task 3); `tools` collection; `groupCounts`.
-- Produces: `<ToolFront id="carcara" />` — the per-tool front used by every future tool page.
+- Consumes: `ToolsBento`, `ApplicationsGrid` (Task 4); `tools` collection; `groupCounts`.
+- Produces: `<ToolFront id="carcara" />`, the per-tool front for any future plugin.
 
 - [ ] **Step 1: Pages**
 
 - `tools/index.mdx`: section head strings + `<ToolsBento />`.
-- `ToolFront`: name, status, summary, chips, `paper` when set, and for Carcará the component count
-  per group from `groupCounts` with the plugin version from the vendored file's `pluginVersion`.
-  Install, reference and exercises links arrive with plans 07–08; nothing is linked that does not
-  exist.
+- `ToolFront`: name, status, summary, chips, `paper` when set, and for Carcará the component count per
+  group from `groupCounts` with the plugin version from the vendored file's `pluginVersion`, plus a list of
+  the applications built on it (links). Install, reference and exercises links arrive with plans 07–08;
+  nothing is linked that does not exist.
 - `tools/carcara/index.mdx`: `template: splash`, `<ToolFront id="carcara" />`.
-- `cases/index.mdx`: `<CasesTimeline />` under the cases section head.
-- The `.md` → `.mdx` renames happen in both locales in the same commit (the drift check counts
-  `.md` vs `.mdx` as missing, plan 03 ledger).
+- `applications/index.mdx`: section head + `<ApplicationsGrid />`.
+- The `.md` → `.mdx` rename happens in both locales in the same commit.
 
 - [ ] **Step 2: Verify**
 
-Run: `npm test && npm run build`. Expected: pass, `locales in sync: 13 pages`, base grep empty.
-Browser: `/lina-cim/pt-br/tools/`, `/lina-cim/en/tools/carcara/`, `/lina-cim/pt-br/cases/` at 1440
-and 390 px: no sidebar, full-bleed footer, counts match the home, locale switch lands on the same
-page. Screenshots to `records/10-screens/`.
+Run: `npm test && npm run build`. Expected: pass, `locales in sync: 17 pages`, base grep empty. Controller
+browser check: `/lina-cim/pt-br/tools/`, `/lina-cim/en/tools/carcara/`, `/lina-cim/pt-br/applications/`,
+one application page, at 1440 and 390 px: no sidebar, full-bleed footer, counts match the home, locale
+switch lands on the same page. Screenshots to `records/10-screens/`.
 
 - [ ] **Step 3: Commit**
 
 ```bash
 git add src
-git commit -m "feat(site): tools index, Carcará front page and cases timeline page"
+git commit -m "feat(site): tools index, Carcará front page and applications index"
 ```
 
 ---
