@@ -78,7 +78,7 @@ carcara: branch merged (`22121e7`). lina-cim: branch `plan/07-carcara-section`.
 - [x] **Task 2**: Carcará logos — carcara `0c128e7`, merge `22121e7`
 - [x] **Task 3**: Component index and generated pages — lina-cim `de8dd6c`
 - [x] **Task 4**: Brand on home and front page; install page — lina-cim `be1c021`, fixes `4d823c0`, `3b46c41`
-- [x] **Task 5**: Database setup A and B, PT + EN — lina-cim `COMMIT`
+- [x] **Task 5**: Database setup A and B, PT + EN — lina-cim `4ccb707`
 
 ## Plan 10 — site-layout
 
