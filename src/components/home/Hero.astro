@@ -23,7 +23,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 			sizes="94vw"
 			loading="eager"
 			fetchpriority="high"
-			alt={t('cim.hero.credit')}
+			alt=""
 		/>
 	</div>
 	<div class="halo"></div>
@@ -122,8 +122,8 @@ const delay = (s: number) => `animation-delay:${s}s`;
 		width: 120px; height: 8px; border-radius: 999px;
 		background: linear-gradient(90deg, var(--cim-magenta), #d64a34, var(--cim-orange), var(--cim-yellow), #c0a519, #7e9d40, #3a9572, var(--cim-cyan-deep));
 	}
-	.rv { opacity: 0; transform: translateY(16px); animation: rv 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
-	@keyframes rv { to { opacity: 1; transform: none; } }
+	.rv { opacity: 0; transform: translateY(16px); animation: cim-reveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+	@keyframes cim-reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 	@media (prefers-reduced-motion: reduce) {
 		.rv { animation: none; opacity: 1; transform: none; }
 	}

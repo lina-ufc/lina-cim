@@ -23,7 +23,7 @@ const legend = ['server', 'tools', 'background', 'continuous', 'discontinuous'];
 			</div>
 		</div>
 		<div class="diagram">
-			<svg viewBox="0 0 800 560" role="img" aria-label={t('cim.frame.title')}>
+			<svg viewBox="0 0 800 560" role="group" aria-label={t('cim.frame.aria')}>
 				<defs>
 					<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="var(--cim-control)" stroke-width="3" /></pattern>
 					<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="var(--cim-cyan)" stroke-width="1.8" /></marker>
@@ -56,7 +56,7 @@ const legend = ['server', 'tools', 'background', 'continuous', 'discontinuous'];
 				<circle cx="358" cy="170" r="28" fill="var(--cim-page)" stroke="var(--cim-cyan)" stroke-width="1.6" /><text x="358" y="175" text-anchor="middle" fill="var(--cim-cyan-deep)" font-size="14">DPC</text>
 				<circle cx="520" cy="170" r="42" fill="var(--cim-page)" stroke="var(--cim-ink)" stroke-width="2.5" /><text x="520" y="176" text-anchor="middle" font-size="17" fill="var(--cim-ink)">IVP</text>
 				<circle cx="680" cy="170" r="42" fill="var(--cim-page)" stroke="var(--cim-ink)" stroke-width="2.5" /><text x="680" y="176" text-anchor="middle" font-size="17" fill="var(--cim-ink)">CAD</text>
-				<a class="tag" href={carcara}>
+				<a class="tag" href={carcara} aria-label={`Carcará: ${t('cim.tools.learnMore')}`}>
 					<rect x="470" y="252" width="100" height="24" rx="12" fill="var(--cim-magenta-deep)" />
 					<text x="520" y="268" text-anchor="middle" font-size="11" fill="var(--cim-page)" font-family="var(--font-mono)">Carcará</text>
 				</a>

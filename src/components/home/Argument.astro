@@ -21,7 +21,7 @@ const traits = [
 			{traits.map(([key, icon]) => (
 				<div class="trait">
 					<Icon name={`duotone/${icon}`} class="duo" />
-					<h3>{t(`cim.traits.${key}.title`)}</h3>
+					<h2>{t(`cim.traits.${key}.title`)}</h2>
 					<p>{t(`cim.traits.${key}.text`)}</p>
 				</div>
 			))}
@@ -38,7 +38,7 @@ const traits = [
 	.trait:nth-child(even) { padding-left: 1.4rem; }
 	.trait :global(.duo) { font-size: 42px; color: var(--cim-magenta); margin-bottom: 0.8rem; }
 	.trait :global(.duo [opacity]) { opacity: 1; fill: var(--cim-yellow); }
-	h3 { margin: 0 0 0.3rem; font-size: 1.05rem; letter-spacing: -0.01em; }
+	h2 { margin: 0 0 0.3rem; font-size: 1.05rem; letter-spacing: -0.01em; }
 	.trait p { margin: 0; color: var(--cim-gray); font-size: 0.93rem; font-weight: 300; }
 	@media (max-width: 860px) {
 		.two { grid-template-columns: 1fr; }

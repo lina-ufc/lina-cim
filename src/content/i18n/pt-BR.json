@@ -53,6 +53,7 @@
   "cim.frame.eyebrow": "Como as peças se conectam",
   "cim.frame.title": "O banco no centro, as ferramentas em volta.",
   "cim.frame.body": "Redesenho do esquema do autor. A etiqueta Carcará abre a página da ferramenta.",
+  "cim.frame.aria": "Diagrama que liga o banco de dados, as ferramentas e as aplicações",
   "cim.frame.legend.server": "servidor",
   "cim.frame.legend.tools": "ferramentas computacionais",
   "cim.frame.legend.background": "aplicações em segundo plano",

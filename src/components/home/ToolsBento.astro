@@ -37,7 +37,7 @@ const squares = groups.flatMap((g, gi) => Array.from({ length: g.count }, () => 
 				<h3>{name}</h3>
 				<p>{summary}</p>
 				<span class="chips">{chips.map((c) => <span class="chip">{c}</span>)}</span>
-				<span class="grid32">{squares.map((c, i) => <i class={c} style={`--d:${0.4 + i * 0.025}s`}></i>)}</span>
+				<span class="grid32" aria-hidden="true">{squares.map((c, i) => <i class={c} style={`--d:${0.4 + i * 0.025}s`}></i>)}</span>
 				<span class="legend">
 					{groups.map((g, gi) => (
 						<span style={`--c:var(--cim-${colours[gi]})`}>{t(`cim.tools.sub.${g.subcategory}`)} · {g.count}</span>
@@ -82,12 +82,12 @@ const squares = groups.flatMap((g, gi) => Array.from({ length: g.count }, () => 
 	.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0 0; }
 	.chip { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.22rem 0.6rem; border-radius: 999px; border: 1px solid currentColor; opacity: 0.85; }
 	.grid32 { margin-top: auto; padding-top: 2rem; display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; }
-	.grid32 i { aspect-ratio: 1; border-radius: 5px; animation: rv 0.5s var(--d) both; }
+	.grid32 i { aspect-ratio: 1; border-radius: 5px; animation: cim-square 0.5s var(--d) both; }
 	.grid32 .yellow { background: var(--cim-yellow); }
 	.grid32 .magenta { background: var(--cim-magenta); }
 	.grid32 .cyan { background: var(--cim-cyan); }
 	.grid32 .orange { background: var(--cim-orange); }
-	@keyframes rv { from { opacity: 0; transform: translateY(8px); } }
+	@keyframes cim-square { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 	.legend { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-top: 0.8rem; font-family: var(--font-mono); font-size: 0.68rem; color: var(--cim-gray-light); }
 	.legend span[style]::before {
 		content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 0.4rem; vertical-align: -1px; background: var(--c);

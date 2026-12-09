@@ -34,5 +34,6 @@ const apps = (await getCollection('applications')).sort((a, b) => a.data.order -
 	.dot { width: 8px; height: 8px; border-radius: 999px; background: var(--cim-magenta); }
 	h3 { margin: 0.9rem 0 0.4rem; font-size: 1.25rem; letter-spacing: -0.02em; }
 	p { margin: 0; font-weight: 300; font-size: 0.93rem; color: var(--cim-gray); }
+	@media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
 	@media (max-width: 560px) { .apps { grid-template-columns: 1fr; } }
 </style>

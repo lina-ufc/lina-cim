@@ -53,6 +53,7 @@
   "cim.frame.eyebrow": "How the pieces connect",
   "cim.frame.title": "The database at the centre, the tools around it.",
   "cim.frame.body": "Redrawing of the author's scheme. The Carcará tag opens the tool's page.",
+  "cim.frame.aria": "Diagram linking the database, tools and applications",
   "cim.frame.legend.server": "server",
   "cim.frame.legend.tools": "computational tools",
   "cim.frame.legend.background": "background applications",
