@@ -33,7 +33,7 @@ Add `--skip edificacoes` for a quick, light load: the buildings are one million 
 
 ## 4. Connect
 
-In `CRC_ConnectionString`: host `localhost`, port `5432`, database `carcara_curso`, your local user and password. Set `CToggle` to True and read `report`.
+In `CRC_ConnectionString`, set `database` to `carcara_curso`, `port` to `5432` and `CToggle` to True. In the dialog enter host `localhost` and your local user and password. Read `report`.
 
 ## Re-running
 

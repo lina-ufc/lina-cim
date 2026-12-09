@@ -12,8 +12,8 @@ The Carcará exercises read Fortaleza base data from a PostGIS database named `c
 
 | Path | For whom | What you need |
 | --- | --- | --- |
-| [A. Remote](/en/setup/remote/) | course students, lab members | VPN or UFC network, and a login on `carcara_curso` |
-| [B. Local](/en/setup/local/) | anyone, offline or outside UFC | PostgreSQL + PostGIS on your machine, and the base files from LInA |
+| [A. Remote](remote/) | course students, lab members | VPN or UFC network, and a login on `carcara_curso` |
+| [B. Local](local/) | anyone, offline or outside UFC | PostgreSQL + PostGIS on your machine, and the base files from LInA |
 
 ## What the database contains
 

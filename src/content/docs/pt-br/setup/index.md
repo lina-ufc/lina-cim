@@ -12,8 +12,8 @@ Os exercícios do Carcará leem dados-base de Fortaleza em um banco PostGIS cham
 
 | Caminho | Para quem | O que você precisa |
 | --- | --- | --- |
-| [A. Remoto](/pt-br/setup/remote/) | estudantes do curso, membros do laboratório | VPN ou rede da UFC, e um login em `carcara_curso` |
-| [B. Local](/pt-br/setup/local/) | qualquer pessoa, offline ou fora da UFC | PostgreSQL + PostGIS na sua máquina e os arquivos-base do LInA |
+| [A. Remoto](remote/) | estudantes do curso, membros do laboratório | VPN ou rede da UFC, e um login em `carcara_curso` |
+| [B. Local](local/) | qualquer pessoa, offline ou fora da UFC | PostgreSQL + PostGIS na sua máquina e os arquivos-base do LInA |
 
 ## O que o banco contém
 

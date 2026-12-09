@@ -33,7 +33,7 @@ Acrescente `--skip edificacoes` para uma carga rápida e leve: as edificações 
 
 ## 4. Conecte
 
-No `CRC_ConnectionString`: host `localhost`, port `5432`, database `carcara_curso`, seu usuário e senha locais. Ponha `CToggle` em True e leia `report`.
+No `CRC_ConnectionString`, defina `database` como `carcara_curso`, `port` como `5432` e `CToggle` como True. No diálogo, informe host `localhost` e seu usuário e senha locais. Leia `report`.
 
 ## Executar de novo
 

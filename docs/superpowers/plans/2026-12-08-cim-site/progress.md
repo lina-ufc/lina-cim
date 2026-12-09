@@ -1,7 +1,6 @@
 # CIM site + Carcará exercises — Implementation Progress
 
-**Last updated:** 2026-12-09 · branch `master` · plan set written, nothing executed · pending
-mac-port and course-DB work still uncommitted in the working tree (plan 01 Task 1 lands it). Set moves to lina-cim in plan 01 Task 3.
+**Last updated:** 2026-12-09 · branch `plan/07-carcara-section` · plan 07 executed (5/5); final review and merge pending.
 
 Index and reading order: [`README.md`](README.md).
 
