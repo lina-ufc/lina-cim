@@ -4,7 +4,7 @@ Implements [`../../specs/2026-12-08-cim-site-design.md`](../../specs/2026-12-08-
 (approved 2026-12-08; §8.1 revised the same day to two repos, one session). Progress:
 [`progress.md`](progress.md). Execution logs: `records/`.
 
-**One plan at a time.** Plans 01–03 and 10 are written and done. Each next plan is written when the previous one is
+**One plan at a time.** Plans 01–03 and 10 are done; 07 is written. Each next plan is written when the previous one is
 executed, tested and marked done in `progress.md`. A plan written early would freeze guesses about
 code that does not exist yet.
 
@@ -18,7 +18,7 @@ code that does not exist yet.
 | 04 | exercise-generator-spike: build ex01 `.gh` (starter + solved) via `rhinocode` from a block list; go/no-go + fallback recorded | carcara | Not written |
 | 05 | interactive-diagrams: table explorer, schema picker, rows→data tree, false-origin slider, hub map (synthetic data) | lina-cim | Not written |
 | 06 | content-approach-data: draft /approach and /data pages PT + EN (owner reviews) | lina-cim | Not written |
-| 07 | carcara-reference-and-setup: Carcará brand (detailed carcará logo, 256 px component icons), generated component pages, install (Win/mac), /setup A remote + B local | lina-cim | Not written — next |
+| 07 | [carcara-reference-and-setup](07-carcara-reference-and-setup.md): Carcará brand (logo colour + mono, vector component icons), generated component pages, install (Win/mac), /setup A remote + B local ([design](../../specs/2026-12-09-carcara-section-design.md)) | both | Written |
 | 08 | exercises-ex00-ex05: block library + ex00–ex05 PT/EN starter + solved (carcara); exercise pages pointing to them (lina-cim) | both | Not written |
 | 09 | release: create `lina-ufc/lina-cim`, GitHub Pages, CC BY 4.0, links in `.gh` panels (owner-approved step) | lina-cim | Not written |
 | 10 | [site-layout](10-site-layout.md): CIM header/footer, dirty-CMYK palette, Ladybug-pattern home, `/tools/` level, tools and applications as data ([layout spec](../../specs/2026-12-08-site-layout-design.md)) | lina-cim | Done |

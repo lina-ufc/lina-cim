@@ -26,7 +26,7 @@ Index and reading order: [`README.md`](README.md).
 | 04 — exercise-generator-spike | `[░░░░░░░░░░]` | — | Not written |
 | 05 — interactive-diagrams | `[░░░░░░░░░░]` | — | Not written |
 | 06 — content-approach-data | `[░░░░░░░░░░]` | — | Not written |
-| 07 — carcara-reference-and-setup | `[░░░░░░░░░░]` | — | Not written; next (moved ahead of 04) |
+| 07 — carcara-reference-and-setup | `[░░░░░░░░░░]` | 0/5 | Written; next (moved ahead of 04) |
 | 08 — exercises-ex00-ex05 | `[░░░░░░░░░░]` | — | Not written |
 | 09 — release | `[░░░░░░░░░░]` | — | Not written |
 | 10 — site-layout | `[██████████]` | 5/5 | Done 2026-12-09; merge pending |
@@ -111,6 +111,7 @@ lina-cim: branch `plan/10-site-layout` from `main` (`aa01cfc`). Amended 2026-12-
 
 ## Changelog
 
+- 2026-12-09: plan 07 written from the Carcará section design (5 tasks: 1–2 carcara, 3–5 lina-cim).
 - 2026-12-09: owner reordered the set: 07 (Carcará content and brand) runs next, before 04. Brand source: Drive `ícones e identidade visual/` (`logo_carcará.svg`, 256 px component icons).
 - 2026-12-09: plan 10 done — Tasks 3–5 and final review; home paths renamed by goal (spec §10.4).
 - 2026-12-09: plan 10 Tasks 1–2 done; owner replaced cases with applications on Carcará (spec §10), plan amended to 5 tasks.
