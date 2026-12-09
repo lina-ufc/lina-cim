@@ -1,0 +1,137 @@
+---
+// Full-screen render hero (spec §6.4.1). Registered as Starlight's Hero override; index.mdx keeps a
+// `hero:` frontmatter object only so Starlight renders this instead of a page title.
+import { Picture } from 'astro:assets';
+import render from '../../assets/render-fortaleza.png';
+import Icon from '../Icon.astro';
+import { localeHref } from '../../lib/href.mjs';
+
+const t = Astro.locals.t;
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const href = (path: string) => localeHref(import.meta.env.BASE_URL, locale, path);
+// An empty i18n value falls back to the default locale, so EN stores a blank " " for titleB.
+const delay = (s: number) => `animation-delay:${s}s`;
+---
+
+<section class="cim-hero not-content">
+	<div class="render">
+		<Picture
+			src={render}
+			formats={['avif', 'webp']}
+			fallbackFormat="jpg"
+			widths={[800, 1400, 2000, 2499]}
+			sizes="94vw"
+			loading="eager"
+			fetchpriority="high"
+			alt={t('cim.hero.credit')}
+		/>
+	</div>
+	<div class="halo"></div>
+	<div class="cim-wrap">
+		<div class="copy">
+			<p class="cim-eyebrow rv">{t('cim.hero.eyebrow')}</p>
+			<h1 id="_top" class="rv" style={delay(0.08)}>
+				{t('cim.hero.titleA')}{' '}<span class="pill pill-db"><Icon name="bold/database" /></span>{' '}
+				<em>{t('cim.hero.titleEm')}</em>{' '}
+				{t('cim.hero.titleB').trim() && `${t('cim.hero.titleB').trim()} `}<span class="pill pill-city"><Icon name="bold/buildings" /></span>{' '}
+				{t('cim.hero.titleC')}
+			</h1>
+			<p class="lede rv" style={delay(0.16)}>{t('cim.hero.lede')}</p>
+			<div class="cta rv" style={delay(0.24)}>
+				<a class="btn" href={href('exercises/')}>{t('cim.hero.cta')} <span aria-hidden="true">→</span></a>
+				<a class="link" href={href('approach/')}><Icon name="regular/books" /> {t('cim.hero.ctaResearcher')}</a>
+			</div>
+		</div>
+	</div>
+	<p class="credit">
+		<span>{t('cim.hero.credit')}</span><span class="ramp"></span><span>{t('cim.hero.creditColor')}</span>
+	</p>
+</section>
+
+<script>
+	// Parallax: the render scrolls at 55% of page speed, the title drifts up at 25% and fades.
+	// Off under reduced motion and below 860 px (--py/--ty/--op stay unset).
+	const hero = document.querySelector<HTMLElement>('.cim-hero')!;
+	const off = matchMedia('(prefers-reduced-motion: reduce), (max-width: 859px)');
+	let queued = false;
+	const go = () => {
+		queued = false;
+		if (off.matches) {
+			['--py', '--ty', '--op'].forEach((p) => hero.style.removeProperty(p));
+			return;
+		}
+		const y = Math.min(scrollY, innerHeight);
+		hero.style.setProperty('--py', (y * 0.45).toFixed(1));
+		hero.style.setProperty('--ty', (-y * 0.25).toFixed(1));
+		hero.style.setProperty('--op', (1 - (y / innerHeight) * 0.9).toFixed(3));
+	};
+	addEventListener('scroll', () => queued || ((queued = true), requestAnimationFrame(go)), { passive: true });
+	go();
+</script>
+
+<style>
+	.cim-hero {
+		position: relative; overflow: hidden; display: grid; min-height: 100dvh; background: var(--cim-panel);
+		/* full bleed, pulled up under the fixed header and the content panel's padding */
+		margin: calc(-1 * (var(--sl-nav-height) + 1.5rem)) calc(50% - 50vw) -1.5rem;
+	}
+	.render { position: absolute; left: 0; bottom: 0; width: 94%; transform: translateY(calc(var(--py, 0) * 1px)); }
+	.render :global(img) { display: block; width: 100%; height: auto; }
+	.halo {
+		position: absolute; inset: 0; pointer-events: none;
+		background: radial-gradient(ellipse 52% 50% at 80% 20%, var(--cim-panel) 50%, color-mix(in srgb, var(--cim-panel) 0%, transparent) 100%);
+	}
+	@media (min-aspect-ratio: 2/1) {
+		.render { width: 100%; height: 100%; }
+		.render :global(picture) { display: block; height: 100%; }
+		.render :global(img) { height: 100%; object-fit: cover; object-position: left bottom; }
+	}
+	.cim-wrap {
+		position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px);
+		align-items: start; padding-top: clamp(5.5rem, 11vh, 7.5rem);
+	}
+	.copy { grid-column: 2; transform: translateY(calc(var(--ty, 0) * 1px)); opacity: var(--op, 1); will-change: transform; }
+	h1 {
+		font-size: clamp(2.3rem, 3.9vw, 3.5rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; margin: 0.9rem 0 1rem;
+	}
+	h1 em { font-style: normal; color: var(--cim-magenta); }
+	.pill {
+		display: inline-grid; place-items: center; height: 0.78em; width: 1.5em; border-radius: 999px; vertical-align: -0.04em; margin: 0 0.06em;
+	}
+	.pill :global(.cim-icon) { font-size: 0.5em; }
+	.pill-db { background: var(--cim-yellow); color: var(--cim-magenta-deep); }
+	.pill-city { background: var(--cim-cyan); color: var(--cim-ink); }
+	.lede { font-size: 1.15rem; max-width: 44ch; margin: 0 0 1.5rem; font-weight: 300; }
+	.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; }
+	.btn {
+		display: inline-flex; align-items: center; gap: 0.6rem; background: var(--cim-magenta); color: var(--cim-page);
+		padding: 0.95rem 1.5rem; border-radius: 12px; font-weight: 500; min-height: 48px; text-decoration: none; transition: background 0.15s;
+	}
+	.btn:hover { background: var(--cim-magenta-deep); }
+	.link {
+		display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 500; color: inherit; text-decoration: none;
+		border-bottom: 1.5px solid var(--cim-control); padding-bottom: 2px;
+	}
+	.link:hover { border-color: var(--cim-magenta); color: var(--cim-magenta); }
+	.credit {
+		position: absolute; right: clamp(1.25rem, 4vw, 2.5rem); bottom: 1.4rem; margin: 0; display: flex; gap: 1rem; align-items: center;
+		font-family: var(--font-mono); font-size: 0.7rem; color: var(--cim-gray);
+		background: color-mix(in srgb, var(--cim-panel) 80%, transparent); padding: 0.45rem 0.8rem; border-radius: 999px;
+	}
+	.ramp {
+		width: 120px; height: 8px; border-radius: 999px;
+		background: linear-gradient(90deg, var(--cim-magenta), #d64a34, var(--cim-orange), var(--cim-yellow), #c0a519, #7e9d40, #3a9572, var(--cim-cyan-deep));
+	}
+	.rv { opacity: 0; transform: translateY(16px); animation: rv 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+	@keyframes rv { to { opacity: 1; transform: none; } }
+	@media (prefers-reduced-motion: reduce) {
+		.rv { animation: none; opacity: 1; transform: none; }
+	}
+	@media (max-width: 860px) {
+		.cim-hero { min-height: auto; padding-bottom: 62vw; }
+		.render { width: 180%; }
+		.cim-wrap { grid-template-columns: 1fr; }
+		.copy { grid-column: 1; }
+		.credit { left: 1rem; right: auto; }
+	}
+</style>

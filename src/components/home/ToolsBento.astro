@@ -1,0 +1,113 @@
+---
+import { getEntry } from 'astro:content';
+import Icon from '../Icon.astro';
+import ApplicationsGrid from './ApplicationsGrid.astro';
+import { localeHref } from '../../lib/href.mjs';
+import { groupCounts } from '../../lib/carcara.mjs';
+import carcaraData from '../../data/carcara-components.json';
+
+const t = Astro.locals.t;
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const href = (path: string) => localeHref(import.meta.env.BASE_URL, locale, path);
+const tool = (await getEntry('tools', 'carcara'))!;
+const { name, summary, chips } = tool.data.text[locale];
+const groups = groupCounts(carcaraData.components);
+const total = carcaraData.components.length;
+// Group colours in subcategory order: Modeling, Queries, Utilities, Dataviz.
+const colours = ['yellow', 'magenta', 'cyan', 'orange'];
+const squares = groups.flatMap((g, gi) => Array.from({ length: g.count }, () => colours[gi]));
+---
+
+<section class="cim-band toolsec not-content">
+	<div class="cim-wrap">
+		<div class="sechead">
+			<div>
+				<p class="cim-eyebrow">{t('cim.tools.eyebrow')}</p>
+				<h2 set:html={t('cim.tools.title')} />
+			</div>
+			<p class="lede">{t('cim.tools.lede')}</p>
+		</div>
+		<div class="bento">
+			<a class="tile carcara" href={href(tool.data.page!)}>
+				<Icon name="thin/cube" class="big-ico" />
+				<span class="state">
+					<i class="dot"></i>{t(tool.data.status === 'available' ? 'cim.tools.available' : 'cim.tools.inDevelopment')}
+					{' '}· {t('cim.tools.platform')}
+				</span>
+				<h3>{name}</h3>
+				<p>{summary}</p>
+				<span class="chips">{chips.map((c) => <span class="chip">{c}</span>)}</span>
+				<span class="grid32">{squares.map((c, i) => <i class={c} style={`--d:${0.4 + i * 0.025}s`}></i>)}</span>
+				<span class="legend">
+					{groups.map((g, gi) => (
+						<span style={`--c:var(--cim-${colours[gi]})`}>{t(`cim.tools.sub.${g.subcategory}`)} · {g.count}</span>
+					))}
+					<span>{total} {t('cim.tools.components')}</span>
+				</span>
+				<span class="foot">
+					<span class="refs">{t('cim.tools.carcaraRefs')}</span>
+					<span class="btn">{t('cim.tools.learnMore')} →</span>
+				</span>
+			</a>
+			<div class="apps"><ApplicationsGrid /></div>
+			<div class="next">
+				<Icon name="duotone/flask" class="duo" />
+				<div><h3>{t('cim.apps.next')}</h3><p>{t('cim.apps.nextText')}</p></div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.toolsec { background: var(--cim-panel); border-block: 1px solid var(--cim-hairline); }
+	.sechead { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2.4rem; }
+	h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.05; margin: 0.8rem 0 0; font-weight: 800; }
+	.lede { max-width: 42ch; color: var(--cim-gray); margin: 0; font-weight: 300; }
+	.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+	.apps { grid-column: span 5; }
+	.next { grid-column: 1 / -1; }
+	.tile {
+		grid-column: span 7; border-radius: 24px; padding: 1.8rem; position: relative; overflow: hidden; display: flex; flex-direction: column;
+		background: var(--cim-ink); color: var(--cim-page); text-decoration: none; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.tile:hover { transform: translateY(-3px); }
+	.tile :global(.big-ico) { position: absolute; right: -30px; top: -30px; font-size: 210px; color: rgba(242, 236, 228, 0.07); }
+	.state {
+		display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-mono); font-size: 0.72rem;
+		text-transform: uppercase; letter-spacing: 0.06em;
+	}
+	.dot { width: 8px; height: 8px; border-radius: 999px; background: var(--cim-cyan); }
+	h3 { font-size: clamp(2.2rem, 4vw, 3.4rem); letter-spacing: -0.04em; margin: 1.2rem 0 0.4rem; font-weight: 800; line-height: 1; }
+	.tile p { color: var(--cim-gray-light); max-width: 40ch; font-weight: 300; margin: 0; }
+	.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0 0; }
+	.chip { font-family: var(--font-mono); font-size: 0.7rem; padding: 0.22rem 0.6rem; border-radius: 999px; border: 1px solid currentColor; opacity: 0.85; }
+	.grid32 { margin-top: auto; padding-top: 2rem; display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; }
+	.grid32 i { aspect-ratio: 1; border-radius: 5px; animation: rv 0.5s var(--d) both; }
+	.grid32 .yellow { background: var(--cim-yellow); }
+	.grid32 .magenta { background: var(--cim-magenta); }
+	.grid32 .cyan { background: var(--cim-cyan); }
+	.grid32 .orange { background: var(--cim-orange); }
+	@keyframes rv { from { opacity: 0; transform: translateY(8px); } }
+	.legend { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-top: 0.8rem; font-family: var(--font-mono); font-size: 0.68rem; color: var(--cim-gray-light); }
+	.legend span[style]::before {
+		content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 0.4rem; vertical-align: -1px; background: var(--c);
+	}
+	.foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.4rem; }
+	.refs { font-family: var(--font-mono); font-size: 0.78rem; color: var(--cim-gray-light); }
+	.btn { background: var(--cim-page); color: var(--cim-ink); padding: 0.95rem 1.5rem; border-radius: 12px; font-weight: 500; white-space: nowrap; }
+	.tile:hover .btn { background: var(--cim-yellow); }
+	.next {
+		display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: center; border: 1.5px dashed var(--cim-control);
+		border-radius: 24px; padding: 1.2rem 1.8rem; color: var(--cim-gray);
+	}
+	.next :global(.duo) { font-size: 36px; color: var(--cim-gray); }
+	.next :global(.duo [opacity]) { opacity: 1; fill: var(--cim-hairline); }
+	.next h3 { font-size: 1.2rem; letter-spacing: -0.02em; margin: 0 0 0.2rem; color: var(--cim-ink); line-height: 1.2; }
+	.next p { margin: 0; font-weight: 300; font-size: 0.95rem; }
+	@media (prefers-reduced-motion: reduce) { .grid32 i { animation: none; } .tile { transition: none; } }
+	@media (max-width: 1100px) { .tile, .apps { grid-column: 1 / -1; } }
+	@media (max-width: 860px) {
+		.sechead { flex-direction: column; align-items: start; }
+		.foot { flex-direction: column; align-items: start; }
+	}
+</style>

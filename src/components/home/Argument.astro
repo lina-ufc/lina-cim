@@ -1,0 +1,49 @@
+---
+import Icon from '../Icon.astro';
+
+const t = Astro.locals.t;
+const traits = [
+	['data', 'database'],
+	['incremental', 'stack'],
+	['parametric', 'cube'],
+	['reproducible', 'monitor'],
+];
+---
+
+<section class="cim-band argument not-content">
+	<div class="cim-wrap two">
+		<div>
+			<p class="cim-eyebrow">{t('cim.argument.eyebrow')}</p>
+			<p class="cim-big" set:html={t('cim.argument.big')} />
+			<p class="cim-body">{t('cim.argument.body')}</p>
+		</div>
+		<div class="traits">
+			{traits.map(([key, icon]) => (
+				<div class="trait">
+					<Icon name={`duotone/${icon}`} class="duo" />
+					<h3>{t(`cim.traits.${key}.title`)}</h3>
+					<p>{t(`cim.traits.${key}.text`)}</p>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.argument { border-top: 1px solid var(--cim-hairline); }
+	.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); }
+	.traits { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--cim-control); }
+	.trait { padding: 1.6rem 1.4rem 1.6rem 0; border-bottom: 1px solid var(--cim-hairline); }
+	.trait:nth-child(odd) { border-right: 1px solid var(--cim-hairline); }
+	.trait:nth-child(even) { padding-left: 1.4rem; }
+	.trait :global(.duo) { font-size: 42px; color: var(--cim-magenta); margin-bottom: 0.8rem; }
+	.trait :global(.duo [opacity]) { opacity: 1; fill: var(--cim-yellow); }
+	h3 { margin: 0 0 0.3rem; font-size: 1.05rem; letter-spacing: -0.01em; }
+	.trait p { margin: 0; color: var(--cim-gray); font-size: 0.93rem; font-weight: 300; }
+	@media (max-width: 860px) {
+		.two { grid-template-columns: 1fr; }
+		.traits { grid-template-columns: 1fr; }
+		.trait:nth-child(odd) { border-right: 0; }
+		.trait:nth-child(even) { padding-left: 0; }
+	}
+</style>

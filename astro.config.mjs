@@ -30,6 +30,7 @@ export default defineConfig({
 			components: {
 				Header: './src/components/SiteHeader.astro',
 				Footer: './src/components/SiteFooter.astro',
+				Hero: './src/components/home/Hero.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',
 				ThemeProvider: './src/components/ThemeProvider.astro',
 			},

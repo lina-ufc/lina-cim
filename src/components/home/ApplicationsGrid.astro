@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import { localeHref } from '../../lib/href.mjs';
+
+const t = Astro.locals.t;
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const apps = (await getCollection('applications')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<ul class="apps not-content">
+	{apps.map(({ id, data }) => (
+		<li>
+			<a class="tile" href={localeHref(import.meta.env.BASE_URL, locale, `applications/${id}/`)}>
+				<span class="state"><i class="dot"></i>{t(`cim.apps.status.${data.status}`)}</span>
+				<h3>{data.text[locale].name}</h3>
+				<p>{data.text[locale].summary}</p>
+			</a>
+		</li>
+	))}
+</ul>
+
+<style>
+	.apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+	.apps li { display: contents; }
+	.tile {
+		display: block; height: 100%; border-radius: 24px; padding: 1.5rem; color: var(--cim-ink); text-decoration: none;
+		background: var(--cim-page); border: 1px solid var(--cim-hairline); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.tile:hover { transform: translateY(-3px); border-color: var(--cim-magenta); }
+	.state {
+		display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-mono); font-size: 0.72rem;
+		text-transform: uppercase; letter-spacing: 0.06em;
+	}
+	.dot { width: 8px; height: 8px; border-radius: 999px; background: var(--cim-magenta); }
+	h3 { margin: 0.9rem 0 0.4rem; font-size: 1.25rem; letter-spacing: -0.02em; }
+	p { margin: 0; font-weight: 300; font-size: 0.93rem; color: var(--cim-gray); }
+	@media (max-width: 560px) { .apps { grid-template-columns: 1fr; } }
+</style>

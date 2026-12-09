@@ -73,3 +73,15 @@
 
 /* Keeps the full-bleed footer band from adding a horizontal scrollbar. */
 :root:not([data-has-sidebar]) { overflow-x: clip; }
+
+/* Home sections: full-bleed bands with a 1240px inner column (spec §6.4). */
+.cim-band { margin-inline: calc(50% - 50vw); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.cim-wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.cim-eyebrow {
+	font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
+	color: var(--cim-magenta); display: flex; align-items: center; gap: 0.6rem; margin: 0;
+}
+.cim-eyebrow::before { content: ''; width: 22px; height: 2px; background: currentColor; }
+.cim-big { font-size: clamp(1.9rem, 3.3vw, 2.85rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; margin: 1rem 0 1.2rem; }
+.cim-big em { font-style: normal; color: var(--cim-magenta); }
+.cim-body { color: var(--cim-gray); max-width: 58ch; font-weight: 300; font-size: 1.06rem; margin: 0; }
