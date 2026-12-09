@@ -245,3 +245,9 @@ Text is drafted from the sources above and flagged `rascunho — revisar` until 
   applications beside it ("built on Carcará"), and a slim dashed "Próximas aplicações" row.
 - The diagram's nodes link to Carcará and to the application pages where they match.
 - The researcher path's third step points to `/applications/`.
+
+### 10.4 Paths by goal (owner, 2026-12-09)
+
+The home's two paths (§6.4 item 6) are named by goal, not by audience: **Aprender a usar / Learn to use it**
+(concepts, data, database, exercises) and **Entender a abordagem / Understand the approach** (argument,
+framework, applications, tools). A visitor picks what they want to do, not who they are. The steps and links stay.
