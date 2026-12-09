@@ -4,7 +4,7 @@ Implements [`../../specs/2026-12-08-cim-site-design.md`](../../specs/2026-12-08-
 (approved 2026-12-08; §8.1 revised the same day to two repos, one session). Progress:
 [`progress.md`](progress.md). Execution logs: `records/`.
 
-**One plan at a time.** Plans 01–03 are written. Each next plan is written when the previous one is
+**One plan at a time.** Plans 01–03 and 10 are written. Each next plan is written when the previous one is
 executed, tested and marked done in `progress.md`. A plan written early would freeze guesses about
 code that does not exist yet.
 
@@ -14,14 +14,15 @@ code that does not exist yet.
 | --- | --- | --- | --- |
 | 01 | [workspace-setup](01-workspace-setup.md): land pending plugin work; create `~/Developer/lina-cim` with the workspace layout and `carcara` attached; move the CIM spec, plans and notes from `carcara`; workflow rules in `carcara` | both | Done |
 | 02 | [component-docs-export](02-component-docs-export.md): `carcara/tools/export_component_docs.py` → `components.json` (32 components, PT/EN); PT descriptions in bundles | carcara | Done |
-| 03 | [site-skeleton](03-site-skeleton.md): Astro + Starlight, `pt-br`/`en` i18n, LInA token theme, locale-drift CI check, base-URL config | lina-cim | Written |
+| 03 | [site-skeleton](03-site-skeleton.md): Astro + Starlight, `pt-br`/`en` i18n, LInA token theme, locale-drift CI check, base-URL config | lina-cim | Done |
 | 04 | exercise-generator-spike: build ex01 `.gh` (starter + solved) via `rhinocode` from a block list; go/no-go + fallback recorded | carcara | Not written |
 | 05 | interactive-diagrams: table explorer, schema picker, rows→data tree, false-origin slider, hub map (synthetic data) | lina-cim | Not written |
 | 06 | content-approach-data: draft /approach and /data pages PT + EN (owner reviews) | lina-cim | Not written |
 | 07 | carcara-reference-and-setup: generated component pages, install (Win/mac), /setup A remote + B local | lina-cim | Not written |
 | 08 | exercises-ex00-ex05: block library + ex00–ex05 PT/EN starter + solved (carcara); exercise pages pointing to them (lina-cim) | both | Not written |
 | 09 | release: create `lina-ufc/lina-cim`, GitHub Pages, CC BY 4.0, links in `.gh` panels (owner-approved step) | lina-cim | Not written |
+| 10 | [site-layout](10-site-layout.md): CIM header/footer, dirty-CMYK palette, Ladybug-pattern home, `/tools/` level, tools and cases as data ([layout spec](../../specs/2026-12-08-site-layout-design.md)) | lina-cim | Written |
 
-Order notes: 02 and 03 are independent. 04 must precede 08 because the spike decides whether
+Order notes: 10 came from the layout spec approved after plan 03; it runs next, before 04–09, and is numbered 10 so the spec's references to plans 06–08 stay valid. 02 and 03 are independent. 04 must precede 08 because the spike decides whether
 exercises are generated or hand-built. 05 → 06 because the pages embed the diagrams. After the MVP:
 /cases, /platforms detail pages, ex06–ex11, and Pyodide / rhino3dm growth get their own plans.

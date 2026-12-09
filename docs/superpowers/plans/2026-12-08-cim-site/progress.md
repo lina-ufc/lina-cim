@@ -1,6 +1,6 @@
 # CIM site + Carcará exercises — Implementation Progress
 
-**Last updated:** 2026-12-08 · branch `master` · plan set written, nothing executed · pending
+**Last updated:** 2026-12-09 · branch `master` · plan set written, nothing executed · pending
 mac-port and course-DB work still uncommitted in the working tree (plan 01 Task 1 lands it). Set moves to lina-cim in plan 01 Task 3.
 
 Index and reading order: [`README.md`](README.md).
@@ -16,7 +16,7 @@ Index and reading order: [`README.md`](README.md).
 
 ## Summary
 
-`[███░░░░░░░]` 33% — 3 of 9 plans.
+`[███░░░░░░░]` 30% — 3 of 10 plans.
 
 | Plan | Progress | Tasks | Status |
 | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ Index and reading order: [`README.md`](README.md).
 | 07 — carcara-reference-and-setup | `[░░░░░░░░░░]` | — | Not written |
 | 08 — exercises-ex00-ex05 | `[░░░░░░░░░░]` | — | Not written |
 | 09 — release | `[░░░░░░░░░░]` | — | Not written |
+| 10 — site-layout | `[░░░░░░░░░░]` | 0/4 | Written 2026-12-09; runs before 04 |
 
 ## Plan 01 — workspace-setup
 
@@ -67,6 +68,17 @@ lina-cim: branch `plan/03-site-skeleton` from `main` (`85b00fb`), fast-forwarded
 
 Verification 2026-12-08: `npm test` 6/6; `npm run build` exit 0, `locales in sync: 11 pages`; dist base grep empty; browser check pt-br home + en/data: creme bg, umbro text, nata sidebar, ferro accent, Outfit, LInA logo, no theme toggle; OS dark preference still light. Screenshots: [`records/03-screens/`](records/03-screens/). Final branch review: ready to merge. Deferred to plan 06: Aside/Badge/Expressive Code hues unthemed; `.md` vs `.mdx` across locales counts as missing. Ledger: [`records/03-site-skeleton-ledger.md`](records/03-site-skeleton-ledger.md).
 
+## Plan 10 — site-layout
+
+`[░░░░░░░░░░]` 0% — 0 of 4 tasks.
+
+lina-cim: branch `plan/10-site-layout` from `main`.
+
+- [ ] **Task 1**: Data layer — helpers, collections, UI strings, vendored assets
+- [ ] **Task 2**: Shell — palette, header, footer, information architecture
+- [ ] **Task 3**: Home
+- [ ] **Task 4**: Tools index and Carcará front page
+
 ## Inherited state
 
 - Base `51658fa` (master). Plugin at 0.5.0-beta.4. 32 components build on macOS (coreclr) and
@@ -97,6 +109,7 @@ Verification 2026-12-08: `npm test` 6/6; `npm run build` exit 0, `locales in syn
 
 ## Changelog
 
+- 2026-12-09: plan 10 site-layout written (from the layout spec); runs before plan 04.
 - 2026-12-08: plan 03 executed (subagent-driven); merged into main.
 - 2026-12-08: plan 03 written; owner executes it in a new session.
 - 2026-12-08: plan 02 executed (subagent-driven); carcara branch awaits merge OK.
