@@ -23,7 +23,7 @@ const langs = [['pt-br', 'PT'], ['en', 'EN']] as const;
 
 	<details class="menu">
 		<summary>{t('cim.header.menu')}</summary>
-		<nav class="nav">
+		<nav class="nav" aria-label={t('cim.header.nav')}>
 			<a href={href('approach/')}>{t('cim.header.approach')}</a>
 			<details class="dd">
 				<summary>{t('cim.header.tools')} <span aria-hidden="true">▾</span></summary>
@@ -43,6 +43,7 @@ const langs = [['pt-br', 'PT'], ['en', 'EN']] as const;
 				</div>
 			</details>
 			<a href={href('about/')}>{t('cim.header.about')}</a>
+			<a class="gh-menu" href={site.repo}>{t('cim.header.github')}</a>
 		</nav>
 	</details>
 
@@ -79,7 +80,11 @@ const langs = [['pt-br', 'PT'], ['en', 'EN']] as const;
 		dropdowns().forEach((d) => d.contains(e.target as Node) || (d.open = false));
 	});
 	document.addEventListener('keydown', (e) => {
-		if (e.key === 'Escape') dropdowns().forEach((d) => (d.open = false));
+		if (e.key !== 'Escape') return;
+		dropdowns().forEach((d) => {
+			d.open = false;
+			d.querySelector('summary')!.focus();
+		});
 	});
 </script>
 
@@ -92,6 +97,7 @@ const langs = [['pt-br', 'PT'], ['en', 'EN']] as const;
 		height: 100%;
 		max-width: 1240px;
 		margin: 0 auto;
+		min-width: 0;
 	}
 	.brand { display: flex; align-items: center; gap: 0.75rem; color: var(--cim-ink); text-decoration: none; }
 	.mark {
@@ -103,7 +109,7 @@ const langs = [['pt-br', 'PT'], ['en', 'EN']] as const;
 
 	.menu { justify-self: center; }
 	.menu > summary { display: none; }
-	.nav { display: flex; gap: 1.6rem; font-weight: 500; font-size: 0.95rem; }
+	.nav { display: flex; gap: 1.3rem; font-weight: 500; font-size: 0.95rem; }
 	.nav a, .dd > summary { color: var(--cim-ink); text-decoration: none; padding: 0.4rem 0; cursor: pointer; }
 	.nav a:hover, .dd > summary:hover { color: var(--cim-magenta); }
 	.dd { position: relative; }
@@ -118,7 +124,10 @@ const langs = [['pt-br', 'PT'], ['en', 'EN']] as const;
 	.panel a { padding: 0.5rem 0.75rem; border-radius: 8px; }
 	.panel a:hover { background: var(--cim-panel); }
 
-	.right { display: flex; align-items: center; gap: 0.8rem; }
+	.right { display: flex; align-items: center; gap: 0.8rem; flex-shrink: 0; }
+	/* Search is an icon button at every width: the labelled field does not fit beside the nav. */
+	.right :global(button[data-open-modal]) { width: auto; max-width: none; padding: 0; border: 0; background: none; }
+	.right :global(button[data-open-modal] > :not(:first-child)) { display: none !important; }
 	.lang { display: flex; border: 1px solid var(--cim-control); border-radius: 999px; padding: 3px; font-size: 0.78rem; font-weight: 500; }
 	.lang a { padding: 0.18rem 0.65rem; border-radius: 999px; color: var(--cim-ink); text-decoration: none; }
 	.lang a[aria-current] { background: var(--cim-ink); color: var(--cim-page); }
@@ -127,14 +136,23 @@ const langs = [['pt-br', 'PT'], ['en', 'EN']] as const;
 		border: 1px solid var(--cim-control); color: var(--cim-ink);
 	}
 	.gh:hover { color: var(--cim-magenta); }
+	.gh-menu { display: none; }
+	.brand { flex-shrink: 0; }
+	/* Below 1100 px the brand is the tile only; the title stays in the accessible name. */
+	@media (max-width: 1099px) {
+		.name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	}
 
 	/* The default <details> content is hidden when closed; keep the nav visible on wide screens even without JS. */
 	@media (min-width: 861px) {
 		.menu::details-content { content-visibility: visible; display: contents; }
 	}
 	@media (max-width: 860px) {
-		.cim-header { gap: 0.75rem; }
-		.name small { display: none; }
+		.cim-header { gap: 0.5rem; }
+		.right { gap: 0.5rem; }
+		.lang a { padding: 0.18rem 0.5rem; }
+		.gh { display: none; }
+		.gh-menu { display: block; }
 		.menu { justify-self: end; position: static; }
 		.menu > summary {
 			display: block; list-style: none; cursor: pointer; font-weight: 500; font-size: 0.9rem; color: var(--cim-ink);
