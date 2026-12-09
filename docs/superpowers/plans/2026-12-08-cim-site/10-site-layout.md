@@ -264,6 +264,8 @@ git commit -m "feat(site): CIM header, footer, palette and the tools level"
 > **applications** built on Carcará (spec §10). The original Tasks 3–4 are replaced by Tasks 3–5 below.
 > Task 1's `cases` collection and `reachability` tool entry, and Task 2's "Casos" nav item, are undone in
 > Task 3.
+> **Amended again 2026-12-09** (owner): all four applications are `in-development`, there are no source chips, and the
+> publication is a `Publicação` / `Publication` section in the page content only. This overrides Task 3 and Task 4 below where they differ.
 
 ### Task 3: Applications — data, pages, navigation
 

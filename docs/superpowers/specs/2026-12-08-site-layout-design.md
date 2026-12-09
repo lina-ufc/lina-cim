@@ -230,7 +230,9 @@ replaces §6.4 item 5, the cases parts of §6.5 and §8, and the in-development 
 3. **Métricas / Metrics**: what is measured and how.
 4. **Ferramentas / Tools**: what is available to run it (Carcará components, Grasshopper definitions,
    scripts), and its status.
-5. **Publicação / Publication**: when one exists.
+5. **Publicação / Publication**: when one exists, the full citation. This is the only place a paper or
+   thesis is named: no source chips or badges on tiles or headers (owner, 2026-12-09). All four applications
+   show the status "em desenvolvimento".
 
 Text is drafted from the sources above and flagged `rascunho — revisar` until the owner reviews it.
 
