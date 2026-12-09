@@ -1,6 +1,6 @@
 # 07 icon extraction (Task 1, phase A)
 
-Committed in carcara as `0f72db8` (icons, exporter) and `0c128e7` (logos).
+Scratch dir (throwaway): `/private/tmp/claude-501/s/188302510027/scratchpad/icons/` (art-NN.svg x44, scores.json, contact sheets, match.mjs, sheet.mjs). Committed in carcara as `0f72db8` (icons, exporter) and `0c128e7` (logos).
 
 ## Commands
 
