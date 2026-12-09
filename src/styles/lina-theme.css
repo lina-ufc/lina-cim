@@ -51,7 +51,7 @@
 
 	/* accent */
 	--sl-color-accent: var(--cim-magenta);
-	--sl-color-text-accent: var(--cim-magenta);
+	--sl-color-text-accent: var(--cim-magenta-deep);
 	--sl-color-bg-accent: var(--cim-magenta);
 	--sl-color-accent-low: var(--cim-panel);
 	--sl-color-accent-high: var(--cim-magenta-deep);
@@ -79,7 +79,7 @@
 .cim-wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
 .cim-eyebrow {
 	font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
-	color: var(--cim-magenta); display: flex; align-items: center; gap: 0.6rem; margin: 0;
+	color: var(--cim-magenta-deep); display: flex; align-items: center; gap: 0.6rem; margin: 0;
 }
 .cim-eyebrow::before { content: ''; width: 22px; height: 2px; background: currentColor; }
 .cim-big { font-size: clamp(1.9rem, 3.3vw, 2.85rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; margin: 1rem 0 1.2rem; }

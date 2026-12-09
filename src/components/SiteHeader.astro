@@ -133,7 +133,11 @@ const langs = [['pt-br', 'PT'], ['en', 'EN']] as const;
 
 	.right { display: flex; align-items: center; gap: 0.8rem; flex-shrink: 0; }
 	/* Search is an icon button at every width: the labelled field does not fit beside the nav. */
-	.right :global(button[data-open-modal]) { width: auto; max-width: none; padding: 0; border: 0; background: none; }
+	.right :global(button[data-open-modal]) {
+		width: auto; max-width: none; min-width: 2.5rem; min-height: 2.5rem; padding: 0; border: 0; background: none;
+		display: grid; place-items: center; color: var(--cim-ink);
+	}
+	.right :global(button[data-open-modal]:hover) { color: var(--cim-magenta); }
 	.right :global(button[data-open-modal] > :not(:first-child)) { display: none !important; }
 	.lang { display: flex; border: 1px solid var(--cim-control); border-radius: 999px; padding: 3px; font-size: 0.78rem; font-weight: 500; }
 	.lang a { padding: 0.18rem 0.65rem; border-radius: 999px; color: var(--cim-ink); text-decoration: none; }

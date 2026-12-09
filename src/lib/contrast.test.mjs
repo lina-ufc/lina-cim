@@ -19,6 +19,7 @@ test('text tokens meet AA', () => {
   const pairs = [
     ['ink', 'page'], ['ink', 'panel'], ['gray', 'page'], ['gray', 'panel'], ['cyan-deep', 'page'],
     ['magenta', 'page'], ['page', 'magenta'], ['gray-light', 'ink'], ['page', 'ink'],
+    ['magenta-deep', 'panel'], ['yellow', 'ink'],
   ];
   for (const [fg, bg] of pairs) {
     assert.ok(tok[fg] && tok[bg], `missing token ${fg} or ${bg}`);

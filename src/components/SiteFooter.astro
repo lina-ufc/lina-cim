@@ -22,7 +22,7 @@ const about = href('about/');
 				<p class="about">{t('cim.footer.about')}</p>
 			</div>
 			<div>
-				<h4>{t('cim.footer.learn')}</h4>
+				<h3>{t('cim.footer.learn')}</h3>
 				<ul>
 					<li><a href={href('approach/')}>{t('cim.footer.learn.approach')}</a></li>
 					<li><a href={href('data/')}>{t('cim.footer.learn.data')}</a></li>
@@ -31,7 +31,7 @@ const about = href('about/');
 				</ul>
 			</div>
 			<div>
-				<h4>{t('cim.footer.tools')}</h4>
+				<h3>{t('cim.footer.tools')}</h3>
 				<ul>
 					{tools.map(({ data }) => (
 						<li>{data.page ? <a href={href(data.page)}>{data.text[locale].name}</a> : data.text[locale].name}</li>
@@ -41,7 +41,7 @@ const about = href('about/');
 				</ul>
 			</div>
 			<div>
-				<h4>{t('cim.footer.about.title')}</h4>
+				<h3>{t('cim.footer.about.title')}</h3>
 				<ul>
 					<li><a href={about}>{t('cim.footer.about.team')}</a></li>
 					<li><a href={about}>{t('cim.footer.about.publications')}</a></li>
@@ -66,7 +66,7 @@ const about = href('about/');
 	.cols { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)); gap: 2rem; }
 	img { display: block; margin-bottom: 1.2rem; }
 	.about { color: var(--cim-yellow); font-weight: 300; max-width: 36ch; font-size: 0.95rem; margin: 0; }
-	h4 {
+	h3 {
 		font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
 		color: var(--cim-yellow); margin: 0 0 1rem; font-weight: 400;
 	}

@@ -33,7 +33,7 @@ copy('assets/logos/sand/lina-horizontal-creme.svg', path.join(root, 'src', 'asse
 for (const i of [
 	'bold/buildings', 'bold/database', 'duotone/cube', 'duotone/database', 'duotone/flask',
 	'duotone/graduation-cap', 'duotone/magnifying-glass', 'duotone/monitor', 'duotone/stack',
-	'duotone/target', 'regular/books', 'regular/github-logo', 'regular/magnifying-glass',
+	'regular/books', 'regular/github-logo',
 	'thin/cube',
 ]) {
 	const [w, n] = i.split('/');

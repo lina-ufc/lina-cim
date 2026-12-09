@@ -18,7 +18,6 @@ export const collections = {
 			order: z.number(),
 			status: z.enum(['available', 'in-development']),
 			page: z.string().optional(),
-			paper: z.string().optional(),
 			text: z.object({ 'pt-br': toolLoc, en: toolLoc }),
 		}),
 	}),

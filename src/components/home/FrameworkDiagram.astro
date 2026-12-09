@@ -80,9 +80,14 @@ const legend = ['server', 'tools', 'background', 'continuous', 'discontinuous'];
 	.legend { margin-top: 1.6rem; display: grid; gap: 0.65rem; font-size: 0.9rem; color: var(--cim-gray); }
 	.legend div { display: flex; align-items: center; gap: 0.7rem; }
 	.diagram { background: var(--cim-panel); border: 1px solid var(--cim-hairline); border-radius: 28px; padding: clamp(1rem, 2.5vw, 2rem); }
+	.diagram { min-width: 0; overflow-x: auto; }
 	.diagram svg { width: 100%; height: auto; display: block; font-family: var(--font-sans); }
 	.tag { cursor: pointer; }
 	.tag rect { transition: fill 0.2s; }
 	.tag:hover rect, .tag:focus-visible rect { fill: var(--cim-ink); }
-	@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+	@media (max-width: 860px) {
+		.two { grid-template-columns: 1fr; }
+		/* Keep labels legible: the wrapper scrolls instead of the svg shrinking. */
+		.diagram svg { min-width: 560px; }
+	}
 </style>

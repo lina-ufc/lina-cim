@@ -104,7 +104,7 @@ const squares = groups.flatMap((g, gi) => Array.from({ length: g.count }, () => 
 	.next :global(.duo [opacity]) { opacity: 1; fill: var(--cim-hairline); }
 	.next h3 { font-size: 1.2rem; letter-spacing: -0.02em; margin: 0 0 0.2rem; color: var(--cim-ink); line-height: 1.2; }
 	.next p { margin: 0; font-weight: 300; font-size: 0.95rem; }
-	@media (prefers-reduced-motion: reduce) { .grid32 i { animation: none; } .tile { transition: none; } }
+	@media (prefers-reduced-motion: reduce) { .grid32 i { animation: none; } .tile { transition: none; } .tile:hover { transform: none; } }
 	@media (max-width: 1100px) { .tile, .apps { grid-column: 1 / -1; } }
 	@media (max-width: 860px) {
 		.sechead { flex-direction: column; align-items: start; }
