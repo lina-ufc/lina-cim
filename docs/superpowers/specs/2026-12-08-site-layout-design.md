@@ -142,7 +142,8 @@ Spec §8.2 gains a tools level. `/carcara/` moves under it, and the structure is
 
 ```
 /                       home (6.4)
-/approach/  /data/      section fronts (custom layout) → chapters (docs layout with sidebar)
+/approach/              section front (custom layout) → chapters (essay layout, §10.5)
+/data/                  section front (custom layout) → chapters (docs layout with sidebar)
 /tools/                 tools index (the bento, full)
 /tools/carcara/         tool front (custom layout) → overview · install · components (generated) · exercises
 /tools/<next>/          same shape for each new tool
@@ -251,3 +252,43 @@ Text is drafted from the sources above and flagged `rascunho — revisar` until 
 The home's two paths (§6.4 item 6) are named by goal, not by audience: **Aprender a usar / Learn to use it**
 (concepts, data, database, exercises) and **Entender a abordagem / Understand the approach** (argument,
 framework, applications, tools). A visitor picks what they want to do, not who they are. The steps and links stay.
+
+### 10.5 Essay layout for the CIM concepts (owner, 2026-12-09)
+
+The `/approach/` chapters (the argument and the framework: "Entender a abordagem") get their own
+layout, distinct from the docs layout used by tools, setup, data and exercises. The owner chose a
+long-form essay (A) mixed with visual concept panels (C). This replaces goal 4's "step-by-step parts
+of Approach" for `/approach/`; `/data/` keeps the docs layout (step-by-step, "Aprender a usar").
+
+Each chapter is one scrolling page, no sidebar:
+
+```
+ 2 · EDIFÍCIO ≠ CIDADE                         ‹ 1   capítulos ▾   3 ›
+ lede (one or two sentences, large, light)
+ ─────────────────────────────────────────────
+ texto em coluna de leitura .............   | nota: Sousa 2022, p. 41
+ .........................................  |
+ ┌───────────────── painel de conceito (largura total) ─────────────────┐
+ │ EYEBROW            │  diagrama / figura                               │
+ │ Título curto       │                                                  │
+ │ 2–3 frases         │                                                  │
+ └──────────────────────────────────────────────────────────────────────┘
+ texto continua ........................   | nota: ...
+ ─────────────────────────────────────────────
+ Publicação (citações completas)              ‹ 1 · anterior   próximo · 3 ›
+```
+
+- **Chapter header:** number, title, lede; chapter navigation (previous, list of chapters, next) at
+  the top and again at the bottom.
+- **Reading column:** about 68ch, the site's type scale, generous line height.
+- **Margin notes:** short citations and asides sit in the right margin on wide screens and fold in
+  under their paragraph below 860 px. Full citations go in the closing **Publicação / Publication**
+  section (same rule as §10.2: no source chips).
+- **Concept panels (the C part):** full-width breaks in the essay, each one concept: eyebrow, short
+  title, two or three sentences, and a diagram or figure. Same visual language as the home sections
+  (panel colour, eyebrow, duotone icons where an icon helps). Plan 05's interactive diagrams sit in
+  these panels.
+- No Starlight pagination (the chapter navigation replaces it); search still indexes the pages.
+- Both locales, same structure. Mechanics (splash template plus an essay component set, or a page
+  frame override scoped to `/approach/`) are the builder's call in plan 06.
+

@@ -17,12 +17,12 @@ code that does not exist yet.
 | 03 | [site-skeleton](03-site-skeleton.md): Astro + Starlight, `pt-br`/`en` i18n, LInA token theme, locale-drift CI check, base-URL config | lina-cim | Done |
 | 04 | exercise-generator-spike: build ex01 `.gh` (starter + solved) via `rhinocode` from a block list; go/no-go + fallback recorded | carcara | Not written |
 | 05 | interactive-diagrams: table explorer, schema picker, rows→data tree, false-origin slider, hub map (synthetic data) | lina-cim | Not written |
-| 06 | content-approach-data: draft /approach and /data pages PT + EN (owner reviews) | lina-cim | Not written |
+| 06 | content-approach-data: essay layout for /approach (long-form + concept panels, [layout spec §10.5](../../specs/2026-12-08-site-layout-design.md)); draft /approach (essay) and /data (docs layout) pages PT + EN (owner reviews) | lina-cim | Not written |
 | 07 | [carcara-reference-and-setup](07-carcara-reference-and-setup.md): Carcará brand (logo colour + mono, vector component icons), generated component pages, install (Win/mac), /setup A remote + B local ([design](../../specs/2026-12-09-carcara-section-design.md)) | both | Written |
 | 08 | exercises-ex00-ex05: block library + ex00–ex05 PT/EN starter + solved (carcara); exercise pages pointing to them (lina-cim) | both | Not written |
 | 09 | release: create `lina-ufc/lina-cim`, GitHub Pages, CC BY 4.0, links in `.gh` panels (owner-approved step) | lina-cim | Not written |
 | 10 | [site-layout](10-site-layout.md): CIM header/footer, dirty-CMYK palette, Ladybug-pattern home, `/tools/` level, tools and applications as data ([layout spec](../../specs/2026-12-08-site-layout-design.md)) | lina-cim | Done |
 
 Order notes: execution order is 01–03, 10, **07**, 04, 05, 06, 08, 09. The owner moved 07 ahead of the exercises (2026-12-09): the Carcará content and brand come first. 07 does not depend on 04–06. 10 came from the layout spec approved after plan 03; it ran before 04–09, and is numbered 10 so the spec's references to plans 06–08 stay valid. 02 and 03 are independent. 04 must precede 08 because the spike decides whether
-exercises are generated or hand-built. 05 → 06 because the pages embed the diagrams. After the MVP:
+exercises are generated or hand-built. 05 → 06 because the pages embed the diagrams; 05 sizes its diagrams for the essay's full-width concept panels (layout spec §10.5). After the MVP:
 /cases, /platforms detail pages, ex06–ex11, and Pyodide / rhino3dm growth get their own plans.

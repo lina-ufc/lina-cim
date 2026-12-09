@@ -111,6 +111,7 @@ lina-cim: branch `plan/10-site-layout` from `main` (`aa01cfc`). Amended 2026-12-
 
 ## Changelog
 
+- 2026-12-09: owner chose an essay layout (long-form + concept panels) for /approach (layout spec §10.5); plan 06 builds it, 05 sizes diagrams for it.
 - 2026-12-09: plan 07 written from the Carcará section design (5 tasks: 1–2 carcara, 3–5 lina-cim).
 - 2026-12-09: owner reordered the set: 07 (Carcará content and brand) runs next, before 04. Brand source: Drive `ícones e identidade visual/` (`logo_carcará.svg`, 256 px component icons).
 - 2026-12-09: plan 10 done — Tasks 3–5 and final review; home paths renamed by goal (spec §10.4).
