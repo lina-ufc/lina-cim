@@ -29,4 +29,4 @@ O esquema `fortaleza` é somente leitura. SRID 31984 é SIRGAS 2000 / UTM 24S; u
 
 ## Escrevendo no sandbox
 
-Em um servidor compartilhado, todos os estudantes escrevem no mesmo `sandbox`. Prefixe o nome das suas tabelas com o seu login, por exemplo `sandbox.joao_silva_volumes`, para que ninguém colida com ninguém. Os exercícios fazem isso automaticamente.
+Em um servidor compartilhado, todos os estudantes escrevem no mesmo `sandbox`. Prefixe o nome das suas tabelas com o seu login, por exemplo `sandbox.joao_silva_volumes`, para que ninguém colida com ninguém.

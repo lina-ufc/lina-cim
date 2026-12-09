@@ -79,6 +79,8 @@ carcara: branch merged (`22121e7`). lina-cim: branch `plan/07-carcara-section`.
 - [x] **Task 4**: Brand on home and front page; install page — lina-cim `be1c021`, fixes `4d823c0`, `3b46c41`
 - [x] **Task 5**: Database setup A and B, PT + EN — lina-cim `4ccb707`
 
+Verification 2026-12-09: npm test 17 pass; npm run build ok, locales in sync 21 pages; dist grep for server address/admin SQL empty; carcara pytest 450 passed, 1 skipped; browser check by controller at 1440/1120/700/375.
+
 ## Plan 10 — site-layout
 
 `[██████████]` 100% — 5 of 5 tasks.

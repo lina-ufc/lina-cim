@@ -104,6 +104,7 @@
   "cim.carcara.module": "Módulo central",
   "cim.carcara.version": "Versão",
   "cim.carcara.param": "Parâmetro",
+  "cim.carcara.description": "Descrição",
   "cim.carcara.type": "Tipo",
   "cim.carcara.access": "Acesso"
 }

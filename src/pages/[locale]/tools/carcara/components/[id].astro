@@ -21,7 +21,7 @@ const t = (k: string) => Astro.locals.t(k);
 		<ComponentIcon svg={c.iconSvg} name={v.name} size={96} />
 		<span>
 			<code>{v.nickname}</code><br />
-			{t(`cim.tools.sub.${v.subcategory}`)} · {t('cim.carcara.version')} {v.version}
+			{v.subcategory} <span class="tr">({t(`cim.tools.sub.${v.subcategory}`)})</span> · {t('cim.carcara.version')} {v.version}
 		</span>
 	</p>
 	<p>{v.description}</p>
@@ -29,7 +29,7 @@ const t = (k: string) => Astro.locals.t(k);
 	<h2>{t('cim.carcara.inputs')}</h2>
 	{v.inputs.length === 0 ? <p>{t('cim.carcara.noInputs')}</p> : (
 		<table>
-			<thead><tr><th>{t('cim.carcara.param')}</th><th>{t('cim.carcara.type')}</th><th>{t('cim.carcara.access')}</th><th></th></tr></thead>
+			<thead><tr><th>{t('cim.carcara.param')}</th><th>{t('cim.carcara.type')}</th><th>{t('cim.carcara.access')}</th><th>{t('cim.carcara.description')}</th></tr></thead>
 			<tbody>
 				{v.inputs.map((p) => <tr><td><code>{p.name}</code></td><td><code>{p.typeHint}</code></td><td>{p.access}</td><td>{p.description}</td></tr>)}
 			</tbody>
@@ -39,7 +39,7 @@ const t = (k: string) => Astro.locals.t(k);
 	<h2>{t('cim.carcara.outputs')}</h2>
 	{v.outputs.length === 0 ? <p>{t('cim.carcara.noOutputs')}</p> : (
 		<table>
-			<thead><tr><th>{t('cim.carcara.param')}</th><th></th></tr></thead>
+			<thead><tr><th>{t('cim.carcara.param')}</th><th>{t('cim.carcara.description')}</th></tr></thead>
 			<tbody>
 				{v.outputs.map((p) => <tr><td><code>{p.name}</code></td><td>{p.description}</td></tr>)}
 			</tbody>
@@ -57,4 +57,5 @@ const t = (k: string) => Astro.locals.t(k);
 <style>
 	.head { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1rem; }
 	.head code { font-family: var(--font-mono); }
+	.tr { font-weight: 300; color: var(--cim-gray); }
 </style>

@@ -29,4 +29,4 @@ The `fortaleza` schema is read-only. SRID 31984 is SIRGAS 2000 / UTM 24S; use `C
 
 ## Writing to the sandbox
 
-On a shared server every student writes to the same `sandbox`. Prefix your table names with your login, for example `sandbox.joao_silva_volumes`, so students do not collide. The exercises do this automatically.
+On a shared server every student writes to the same `sandbox`. Prefix your table names with your login, for example `sandbox.joao_silva_volumes`, so students do not collide.
