@@ -92,5 +92,16 @@
   "cim.footer.about.publications": "Publicações",
   "cim.footer.about.credits": "Créditos",
   "cim.footer.about.github": "GitHub",
-  "cim.footer.license": "Conteúdo CC BY 4.0"
+  "cim.footer.license": "Conteúdo CC BY 4.0",
+  "cim.carcara.components": "Componentes",
+  "cim.carcara.inputs": "Entradas",
+  "cim.carcara.outputs": "Saídas",
+  "cim.carcara.noInputs": "Este componente não tem entradas.",
+  "cim.carcara.noOutputs": "Este componente não tem saídas.",
+  "cim.carcara.nickname": "Apelido",
+  "cim.carcara.module": "Módulo central",
+  "cim.carcara.version": "Versão",
+  "cim.carcara.param": "Parâmetro",
+  "cim.carcara.type": "Tipo",
+  "cim.carcara.access": "Acesso"
 }

@@ -1,0 +1,7 @@
+---
+import { iconDataUri } from '../../lib/carcara.mjs';
+
+const { svg, name, size = 48 } = Astro.props as { svg: string; name: string; size?: number };
+---
+
+<img src={iconDataUri(svg)} alt={name} width={size} height={size} />
