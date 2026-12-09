@@ -1,0 +1,33 @@
+---
+title: Heritage ambience
+template: splash
+---
+
+import ApplicationFront from '../../../../../components/ApplicationFront.astro';
+
+<ApplicationFront id="heritage-ambience" />
+
+:::caution[Draft — to review]
+Text drafted from the cited sources; not yet reviewed by the author.
+:::
+
+## Context
+
+Brazilian, state and municipal legislation requires buffer zones around listed buildings that do not harm their visibility and ambience, but terms such as visibility and ambience are vaguely defined, which feeds legal disputes. The question arose from the author's experience as a technician at the Fortaleza Municipal Secretariat of Culture in 2014, when the delimitation of buffer areas was contested, and was developed in the 2018 thesis and the PNUM paper. The work proposes a computational device that quantifies these relations and provides visual outputs to support decision-making.
+
+## Theory
+
+The notion of the monument's environment comes from Ruskin, Sitte, Buls and Giovannoni, and reaches the Italian law of 1939 (Cabral, 2013). To quantify perception, the work starts from Benedikt's isovist (1979), based on Gibson's theory of environmental perception (1966), which measures the information perceived from a point in space. Three-dimensional extensions of the isovist, such as those of Fisher-Gewirtzman and Wagner (2003), guide the computation on 3D city models.
+
+## Metrics
+
+For each potential visibility point, an observer position in a publicly accessible area, sight lines are drawn to information units on the surface of the listed building and tested for collision with the volumes of the built context. The Visual Access Index of each point sums the area of the visible units weighted by viewing angle, vertical and horizontal fields of view and distance. From it derive the Visibility Index, which says how visible the building is, and the Visual Reach Index, which represents the area covered by that visibility. A Comparative Perception Index estimates the influence of each building in the context. The method has four stages; the prototype operates the first two.
+
+## Tools
+
+A functional prototype exists in a computational environment, with a CAD modeller and visual programming interface (Rhinoceros 3D and Grasshopper 3D) over a PostgreSQL database. The geometric data are read from the database through SQL queries and tested with the listed buildings of Fortaleza. Carcará components used and Grasshopper definitions: To be documented.
+
+## Publications
+
+- [Sousa, C. E. M. de (2018). Modelando a percepção: o ambiente do patrimônio cultural edificado na regulação da forma urbana. Dissertação (Mestrado em Arquitetura e Urbanismo e Design), Universidade Federal do Ceará, Fortaleza.](http://repositorio.ufc.br/handle/riufc/37245)
+- Moreira, E.; Cardoso, D.; Beirão, J. N. (2019). Modelagem da informação e métodos quantitativos a serviço da preservação da ambiência do patrimônio cultural edificado. Livro de Actas do PNUM 2018/2019, FAUP, Porto, pp. 417–431.

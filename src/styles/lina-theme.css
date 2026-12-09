@@ -1,42 +1,87 @@
-/* Maps Starlight's variables onto LInA tokens. Light and dark selectors share one rule, so the
-   LInA light palette shows whatever the visitor's OS prefers. Values are LInA tokens only. */
+/* "Dirty CMYK" palette (spec 2026-12-08 §6.1), sampled from the Fortaleza render and the CIM_rev01
+   diagram. Starlight's variables map onto it below; light and dark selectors share one rule, so the
+   light palette shows whatever the visitor's OS prefers. */
+:root {
+	--cim-magenta: #d40e4d;
+	--cim-magenta-deep: #a10b3c;
+	--cim-magenta-diagram: #ec2b7c;
+	--cim-cyan: #16b3d1;
+	--cim-cyan-deep: #067780;
+	--cim-yellow: #e39c0d;
+	--cim-orange: #dd6c25;
+	--cim-ink: #373535;
+	--cim-gray: #606062;
+	--cim-gray-light: #bdb4aa;
+	--cim-page: #f2ece4;
+	--cim-panel: #e5d9cc;
+	--cim-hairline: #ddd3c7;
+	--cim-control: #b9afa4;
+}
+
 :root,
 ::backdrop,
 :root[data-theme='light'],
 [data-theme='light'] ::backdrop {
 	color-scheme: light;
+	--sl-nav-height: 4.25rem;
+
 	/* page and panels */
-	--sl-color-black: var(--surface-page);
-	--sl-color-bg: var(--surface-page);
-	--sl-color-gray-7: var(--surface-panel);
-	--sl-color-gray-6: var(--surface-panel);
-	--sl-color-bg-nav: var(--surface-panel);
-	--sl-color-bg-sidebar: var(--surface-panel);
-	--sl-color-bg-inline-code: var(--surface-panel);
+	--sl-color-black: var(--cim-page);
+	--sl-color-bg: var(--cim-page);
+	--sl-color-gray-7: var(--cim-panel);
+	--sl-color-gray-6: var(--cim-panel);
+	--sl-color-bg-nav: var(--cim-page);
+	--sl-color-bg-sidebar: var(--cim-panel);
+	--sl-color-bg-inline-code: var(--cim-panel);
 
 	/* hairlines */
-	--sl-color-gray-5: var(--border-hairline);
-	--sl-color-gray-4: var(--border-control);
-	--sl-color-hairline: var(--border-hairline);
-	--sl-color-hairline-light: var(--border-hairline);
-	--sl-color-hairline-shade: var(--border-hairline);
+	--sl-color-gray-5: var(--cim-hairline);
+	--sl-color-gray-4: var(--cim-control);
+	--sl-color-hairline: var(--cim-hairline);
+	--sl-color-hairline-light: var(--cim-hairline);
+	--sl-color-hairline-shade: var(--cim-hairline);
 
 	/* text */
-	--sl-color-white: var(--text-body);
-	--sl-color-gray-1: var(--text-body);
-	--sl-color-gray-2: var(--text-body);
-	--sl-color-gray-3: var(--text-muted);
-	--sl-color-text: var(--text-body);
-	--sl-color-text-invert: var(--text-on-accent);
+	--sl-color-white: var(--cim-ink);
+	--sl-color-gray-1: var(--cim-ink);
+	--sl-color-gray-2: var(--cim-ink);
+	--sl-color-gray-3: var(--cim-gray);
+	--sl-color-text: var(--cim-ink);
+	--sl-color-text-invert: var(--cim-page);
 
 	/* accent */
-	--sl-color-accent: var(--accent-color);
-	--sl-color-text-accent: var(--accent-color);
-	--sl-color-bg-accent: var(--accent-color);
-	--sl-color-accent-low: var(--surface-warm);
-	--sl-color-accent-high: var(--ferro-fundo);
+	--sl-color-accent: var(--cim-magenta);
+	--sl-color-text-accent: var(--cim-magenta-deep);
+	--sl-color-bg-accent: var(--cim-magenta);
+	--sl-color-accent-low: var(--cim-panel);
+	--sl-color-accent-high: var(--cim-magenta-deep);
 
 	/* fonts */
 	--sl-font: var(--font-sans);
 	--sl-font-mono: var(--font-mono);
 }
+
+/* Header over a full-screen hero: see-through until SiteHeader's script adds cim-solid. */
+:root[data-has-hero]:not(.cim-solid) .header {
+	background-color: transparent;
+	border-bottom-color: transparent;
+}
+:root.cim-solid .header {
+	background-color: color-mix(in srgb, var(--cim-page) 90%, transparent);
+	backdrop-filter: blur(10px);
+}
+
+/* Keeps the full-bleed footer band from adding a horizontal scrollbar. */
+:root:not([data-has-sidebar]) { overflow-x: clip; }
+
+/* Home sections: full-bleed bands with a 1240px inner column (spec §6.4). */
+.cim-band { margin-inline: calc(50% - 50vw); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.cim-wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.cim-eyebrow {
+	font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
+	color: var(--cim-magenta-deep); display: flex; align-items: center; gap: 0.6rem; margin: 0;
+}
+.cim-eyebrow::before { content: ''; width: 22px; height: 2px; background: currentColor; }
+.cim-big { font-size: clamp(1.9rem, 3.3vw, 2.85rem); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; margin: 1rem 0 1.2rem; }
+.cim-big em { font-style: normal; color: var(--cim-magenta); }
+.cim-body { color: var(--cim-gray); max-width: 58ch; font-weight: 300; font-size: 1.06rem; margin: 0; }

@@ -1,0 +1,14 @@
+{
+  "order": 3,
+  "status": "in-development",
+  "text": {
+    "pt-br": {
+      "name": "Conforto térmico",
+      "summary": "Estimativa do conforto térmico urbano por redes neurais treinadas com medidas de densidade da forma urbana, no lugar de simulações demoradas."
+    },
+    "en": {
+      "name": "Thermal comfort",
+      "summary": "Estimate of urban thermal comfort by neural networks trained on urban-form density measures, in place of slow simulations."
+    }
+  }
+}

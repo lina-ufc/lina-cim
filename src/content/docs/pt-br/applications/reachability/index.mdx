@@ -1,0 +1,32 @@
+---
+title: Alcançabilidade
+template: splash
+---
+
+import ApplicationFront from '../../../../../components/ApplicationFront.astro';
+
+<ApplicationFront id="reachability" />
+
+:::caution[Rascunho — revisar]
+Texto rascunhado a partir das fontes citadas; ainda não revisado pelo autor.
+:::
+
+## Contexto
+
+O indicador vem do artigo SIGraDi 2022 e nasceu em 2021 de um projeto de extensão e investigação que busca delimitar a área de intervenção de um Distrito de Inovação da Saúde em Fortaleza, nas imediações do bairro Porangabussu. Alcançabilidade é a primeira de quatro camadas de indicadores urbanos do projeto; as outras são integrabilidade, diversidade de usos e validação social. A pergunta é se o menor percurso entre cada lote residencial e os pontos de interesse tem uma distância adequada.
+
+## Teoria
+
+A formalização do indicador apoia-se na sintaxe espacial (Hillier e Hanson, 1984), no Spatial Capital (Marcus, 2007; 2010) e no iCam 2.0, índice de caminhabilidade do ITDP (ITDP, 2016). O alcance adequado de cada tipo de ponto de interesse vem de autores como Moretti (1997), Gehl (2013), Gouvea (2008), Ferraz (2004) e Pitts (2007). A área de influência adota o conceito de cidade caminhável, presente no plano de Paris (15 minutos) e no Plano Fortaleza 2040 (10 minutos).
+
+## Métricas
+
+A análise é feita na escala do lote. O algoritmo transforma os eixos das vias em grafos e calcula o menor caminho do lote até cada ocorrência do ponto de interesse; a mais próxima é comparada ao alcance adequado do tipo (1 para adequado, 0 para inadequado). A alcançabilidade quantitativa é a soma das médias por grupo (educação, saúde, mobilidade, institucional e lazer) dividida por cinco; a qualitativa é a média da presença de calçada, iluminação pública e arborização nas calçadas. As duas têm o mesmo peso, e o indicador varia de 0 (pior) a 1 (alcançabilidade plena). Para delimitar o perímetro, o estudo usou um raio de influência de 1250 m (15 minutos de caminhada) e a nota de corte 0,8.
+
+## Ferramentas
+
+O estudo usou o framework CIM do grupo: PostgreSQL, QGIS e Rhinoceros 3D com Grasshopper 3D. Dentro do Grasshopper, o plugin Carcará manipula os dados geométricos da cidade, calcula as distâncias e as grava como tabela no banco para iterações futuras. Componentes Carcará usados e definições do Grasshopper: A documentar.
+
+## Publicação
+
+- [Cardoso, D. R.; Cavalcante, T. S.; Alexandrino, J. V. M.; Fiuza, R. F.; Sousa, C. E. M. de (2022). City information modeling (CIM) applied to urban planning: the urban indicator of reachness. SIGraDi 2022, Lima, pp. 297–308. Blucher Design Proceedings.](https://doi.org/10.5151/sigradi2022-sigradi2022_210)

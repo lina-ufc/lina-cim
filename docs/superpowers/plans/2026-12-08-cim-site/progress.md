@@ -16,7 +16,7 @@ Index and reading order: [`README.md`](README.md).
 
 ## Summary
 
-`[███░░░░░░░]` 30% — 3 of 10 plans.
+`[████░░░░░░]` 40% — 4 of 10 plans.
 
 | Plan | Progress | Tasks | Status |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ Index and reading order: [`README.md`](README.md).
 | 07 — carcara-reference-and-setup | `[░░░░░░░░░░]` | — | Not written |
 | 08 — exercises-ex00-ex05 | `[░░░░░░░░░░]` | — | Not written |
 | 09 — release | `[░░░░░░░░░░]` | — | Not written |
-| 10 — site-layout | `[░░░░░░░░░░]` | 0/4 | Written 2026-12-09; runs before 04 |
+| 10 — site-layout | `[██████████]` | 5/5 | Done 2026-12-09; merge pending |
 
 ## Plan 01 — workspace-setup
 
@@ -70,14 +70,16 @@ Verification 2026-12-08: `npm test` 6/6; `npm run build` exit 0, `locales in syn
 
 ## Plan 10 — site-layout
 
-`[░░░░░░░░░░]` 0% — 0 of 4 tasks.
+`[██████████]` 100% — 5 of 5 tasks.
 
-lina-cim: branch `plan/10-site-layout` from `main`.
+lina-cim: branch `plan/10-site-layout` from `main` (`aa01cfc`). Amended 2026-12-09 (spec §10): applications replace cases; Tasks 3–4 became 3–5.
 
-- [ ] **Task 1**: Data layer — helpers, collections, UI strings, vendored assets
-- [ ] **Task 2**: Shell — palette, header, footer, information architecture
-- [ ] **Task 3**: Home
-- [ ] **Task 4**: Tools index and Carcará front page
+- [x] **Task 1**: Data layer — helpers, collections, UI strings, vendored icons — `5fbadda`, `6c7361a`, `a247189`; review clean
+- [x] **Task 2**: Shell — palette, header, footer, tools level — `5b01045`, fix `72419fd` (narrow header); review clean. Palette tuned for AA: gray `#606062`, cyan-deep `#067780`, magenta `#D40E4D`. Brand shows the CIM tile only below 1100 px
+- [x] **Task 3**: Applications — data, pages, navigation — `c87460e`; review clean
+- [x] **Task 4**: Home — `84bfedd`, fixes `c3faa47`, `2e400bc`, `fb1f69d` (keyframe collision, hero clear of render); review clean
+- [x] **Task 5**: Tools index, Carcará front page, applications index — `ba54c0b`, fix `3bdcf12` (no pagination on front pages)
+- [x] **Final review**: fixes `c10a98f` (contrast, targets, dead keys, mobile diagram), `2c6b3a3` (paths named by goal, spec §10.4); re-review clean. Gate: `npm test` 12 pass, build 35 pages
 
 ## Inherited state
 
@@ -109,6 +111,8 @@ lina-cim: branch `plan/10-site-layout` from `main`.
 
 ## Changelog
 
+- 2026-12-09: plan 10 done — Tasks 3–5 and final review; home paths renamed by goal (spec §10.4).
+- 2026-12-09: plan 10 Tasks 1–2 done; owner replaced cases with applications on Carcará (spec §10), plan amended to 5 tasks.
 - 2026-12-09: plan 10 site-layout written (from the layout spec); runs before plan 04.
 - 2026-12-08: plan 03 executed (subagent-driven); merged into main.
 - 2026-12-08: plan 03 written; owner executes it in a new session.

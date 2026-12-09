@@ -1,0 +1,25 @@
+{
+  "order": 1,
+  "status": "available",
+  "page": "tools/carcara/",
+  "text": {
+    "pt-br": {
+      "name": "Carcará",
+      "summary": "O conjunto mais genérico: consulta, visualiza e grava dados PostGIS direto no canvas do Grasshopper.",
+      "chips": [
+        "plugin Grasshopper",
+        "Rhino 8",
+        "Windows + macOS"
+      ]
+    },
+    "en": {
+      "name": "Carcará",
+      "summary": "The most generic set: queries, visualises and writes PostGIS data straight from the Grasshopper canvas.",
+      "chips": [
+        "Grasshopper plugin",
+        "Rhino 8",
+        "Windows + macOS"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "order": 4,
+  "status": "in-development",
+  "text": {
+    "pt-br": {
+      "name": "Spacematrix",
+      "summary": "Método Spacematrix, que descreve a forma urbana por índices de densidade: intensidade construtiva (FSI), cobertura (GSI) e densidade de rede (N)."
+    },
+    "en": {
+      "name": "Spacematrix",
+      "summary": "Spacematrix method, which describes urban form through density indices: building intensity (FSI), coverage (GSI) and network density (N)."
+    }
+  }
+}

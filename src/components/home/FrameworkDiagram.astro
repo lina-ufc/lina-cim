@@ -1,0 +1,93 @@
+---
+// Redraw of the CIM_rev01 scheme (mockup 288-345). Only the Carcará tag is a link: no node label names an application.
+import { localeHref } from '../../lib/href.mjs';
+
+const t = Astro.locals.t;
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const carcara = localeHref(import.meta.env.BASE_URL, locale, 'tools/carcara/');
+const legend = ['server', 'tools', 'background', 'continuous', 'discontinuous'];
+---
+
+<section class="cim-band frame not-content">
+	<div class="cim-wrap two">
+		<div>
+			<p class="cim-eyebrow">{t('cim.frame.eyebrow')}</p>
+			<h2 class="cim-big">{t('cim.frame.title')}</h2>
+			<p class="cim-body">{t('cim.frame.body')}</p>
+			<div class="legend">
+				<div><svg width="22" height="22" aria-hidden="true"><polygon points="11,1 20,6 20,16 11,21 2,16 2,6" fill="var(--cim-ink)" /></svg>{t('cim.frame.legend.server')}</div>
+				<div><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="var(--cim-page)" stroke="var(--cim-ink)" stroke-width="2" /></svg>{t('cim.frame.legend.tools')}</div>
+				<div><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="var(--cim-cyan)" stroke-width="1.6" /></svg>{t('cim.frame.legend.background')}</div>
+				<div><svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--cim-cyan)" stroke-width="2" /></svg>{t('cim.frame.legend.continuous')}</div>
+				<div><svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--cim-magenta-diagram)" stroke-width="2" stroke-dasharray="4 3" /></svg>{t('cim.frame.legend.discontinuous')}</div>
+			</div>
+		</div>
+		<div class="diagram">
+			<svg viewBox="0 0 800 560" role="group" aria-label={t('cim.frame.aria')}>
+				<defs>
+					<pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="var(--cim-control)" stroke-width="3" /></pattern>
+					<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="var(--cim-cyan)" stroke-width="1.8" /></marker>
+					<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="var(--cim-magenta-diagram)" stroke-width="1.8" /></marker>
+					<path id="arcp" d="M470,170 A150,150 0 0 1 760,170" />
+				</defs>
+				<circle cx="615" cy="170" r="160" fill="url(#hatch)" stroke="var(--cim-gray-light)" />
+				<text font-size="15" letter-spacing="3" fill="var(--cim-gray)"><textPath href="#arcp" startOffset="50%" text-anchor="middle">{t('cim.frame.diagram.modeler')}</textPath></text>
+				<g stroke="var(--cim-cyan)" stroke-width="2" fill="none">
+					<line x1="70" y1="170" x2="112" y2="170" marker-start="url(#ah)" />
+					<line x1="168" y1="170" x2="208" y2="170" marker-end="url(#ah)" />
+					<line x1="292" y1="170" x2="330" y2="170" marker-start="url(#ah)" />
+					<line x1="386" y1="170" x2="476" y2="170" marker-end="url(#ah)" />
+					<line x1="564" y1="170" x2="630" y2="170" marker-start="url(#ah)" marker-end="url(#ah)" />
+					<path d="M232,208 C230,250 180,250 178,292" marker-start="url(#ah)" marker-end="url(#ah)" />
+					<path d="M268,208 C270,250 320,250 322,292" marker-start="url(#ah)" marker-end="url(#ah)" />
+				</g>
+				<g stroke="var(--cim-magenta-diagram)" stroke-width="2" stroke-dasharray="5 5" fill="none">
+					<line x1="178" y1="380" x2="178" y2="436" marker-end="url(#ar)" />
+					<line x1="322" y1="380" x2="322" y2="436" marker-end="url(#ar)" />
+					<path d="M660,215 C655,300 600,330 600,436" marker-end="url(#ar)" />
+					<line x1="680" y1="215" x2="680" y2="476" marker-end="url(#ar)" />
+					<path d="M700,215 C705,300 760,330 760,436" marker-end="url(#ar)" />
+				</g>
+				<polygon points="40,135 72,152 72,188 40,205 8,188 8,152" fill="var(--cim-ink)" />
+				<text x="40" y="176" text-anchor="middle" fill="var(--cim-page)" font-size="17" font-weight="500">BD</text>
+				<circle cx="140" cy="170" r="28" fill="var(--cim-page)" stroke="var(--cim-cyan)" stroke-width="1.6" /><text x="140" y="175" text-anchor="middle" fill="var(--cim-cyan-deep)" font-size="14">VPN</text>
+				<circle cx="250" cy="170" r="42" fill="var(--cim-page)" stroke="var(--cim-ink)" stroke-width="2.5" /><text x="250" y="176" text-anchor="middle" font-size="17" fill="var(--cim-ink)">SGBD</text>
+				<text x="250" y="232" text-anchor="middle" font-size="10" fill="var(--cim-gray)" font-family="var(--font-mono)">PostgreSQL+PostGIS</text>
+				<circle cx="358" cy="170" r="28" fill="var(--cim-page)" stroke="var(--cim-cyan)" stroke-width="1.6" /><text x="358" y="175" text-anchor="middle" fill="var(--cim-cyan-deep)" font-size="14">DPC</text>
+				<circle cx="520" cy="170" r="42" fill="var(--cim-page)" stroke="var(--cim-ink)" stroke-width="2.5" /><text x="520" y="176" text-anchor="middle" font-size="17" fill="var(--cim-ink)">IVP</text>
+				<circle cx="680" cy="170" r="42" fill="var(--cim-page)" stroke="var(--cim-ink)" stroke-width="2.5" /><text x="680" y="176" text-anchor="middle" font-size="17" fill="var(--cim-ink)">CAD</text>
+				<a class="tag" href={carcara} aria-label={`Carcará: ${t('cim.tools.learnMore')}`}>
+					<rect x="470" y="252" width="100" height="24" rx="12" fill="var(--cim-magenta-deep)" />
+					<text x="520" y="268" text-anchor="middle" font-size="11" fill="var(--cim-page)" font-family="var(--font-mono)">Carcará</text>
+				</a>
+				<circle cx="178" cy="336" r="42" fill="var(--cim-page)" stroke="var(--cim-ink)" stroke-width="2.5" /><text x="178" y="342" text-anchor="middle" font-size="17" fill="var(--cim-ink)">SIG</text>
+				<circle cx="322" cy="336" r="42" fill="var(--cim-page)" stroke="var(--cim-ink)" stroke-width="2.5" /><text x="322" y="342" text-anchor="middle" font-size="17" fill="var(--cim-ink)">SAP</text>
+				<g font-size="14" text-anchor="middle" fill="var(--cim-page)">
+					<rect x="128" y="440" width="100" height="30" rx="8" fill="var(--cim-gray)" /><text x="178" y="460">{t('cim.frame.diagram.maps')}</text>
+					<rect x="272" y="440" width="100" height="30" rx="8" fill="var(--cim-gray)" /><text x="322" y="460">{t('cim.frame.diagram.charts')}</text>
+					<rect x="550" y="440" width="100" height="30" rx="8" fill="var(--cim-gray)" /><text x="600" y="460">{t('cim.frame.diagram.charts')}</text>
+					<rect x="710" y="440" width="84" height="30" rx="8" fill="var(--cim-gray)" /><text x="752" y="460">{t('cim.frame.diagram.maps')}</text>
+					<rect x="630" y="480" width="100" height="30" rx="8" fill="var(--cim-gray)" /><text x="680" y="500">{t('cim.frame.diagram.3d')}</text>
+				</g>
+			</svg>
+		</div>
+	</div>
+</section>
+
+<style>
+	.two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+	h2 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
+	.legend { margin-top: 1.6rem; display: grid; gap: 0.65rem; font-size: 0.9rem; color: var(--cim-gray); }
+	.legend div { display: flex; align-items: center; gap: 0.7rem; }
+	.diagram { background: var(--cim-panel); border: 1px solid var(--cim-hairline); border-radius: 28px; padding: clamp(1rem, 2.5vw, 2rem); }
+	.diagram { min-width: 0; overflow-x: auto; }
+	.diagram svg { width: 100%; height: auto; display: block; font-family: var(--font-sans); }
+	.tag { cursor: pointer; }
+	.tag rect { transition: fill 0.2s; }
+	.tag:hover rect, .tag:focus-visible rect { fill: var(--cim-ink); }
+	@media (max-width: 860px) {
+		.two { grid-template-columns: 1fr; }
+		/* Keep labels legible: the wrapper scrolls instead of the svg shrinking. */
+		.diagram svg { min-width: 560px; }
+	}
+</style>

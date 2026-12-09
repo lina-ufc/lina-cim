@@ -30,6 +30,13 @@ export function compareLocales({ pt, en, dates, maxLagDays }) {
   };
 }
 
+export function compareKeys(pt, en) {
+  return {
+    missingInEn: Object.keys(pt).filter((k) => !(k in en)),
+    missingInPt: Object.keys(en).filter((k) => !(k in pt)),
+  };
+}
+
 function gitDate(file) {
   try {
     const out = execFileSync('git', ['log', '-1', '--format=%ct', '--', file], {
@@ -55,6 +62,11 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   r.lagging.forEach(({ page, days }) =>
     console.warn(`warning: en/${page} is ${days} days older than pt-br`),
   );
-  if (r.missingInEn.length || r.missingInPt.length) process.exit(1);
+  const strings = (l) => JSON.parse(fs.readFileSync(`src/content/i18n/${l}.json`, 'utf8'));
+  const k = compareKeys(strings('pt-BR'), strings('en'));
+  k.missingInEn.forEach((x) => console.error(`missing in en: ${x}`));
+  k.missingInPt.forEach((x) => console.error(`missing in pt-br: ${x}`));
+  if (r.missingInEn.length || r.missingInPt.length || k.missingInEn.length || k.missingInPt.length)
+    process.exit(1);
   if (!r.lagging.length) console.log(`locales in sync: ${pt.length} pages`);
 }

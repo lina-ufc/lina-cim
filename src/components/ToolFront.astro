@@ -1,0 +1,59 @@
+---
+import { getEntry, getCollection } from 'astro:content';
+import { localeHref } from '../lib/href.mjs';
+import { groupCounts } from '../lib/carcara.mjs';
+import carcaraData from '../data/carcara-components.json';
+
+const { id } = Astro.props as { id: string };
+const t = Astro.locals.t;
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const href = (path: string) => localeHref(import.meta.env.BASE_URL, locale, path);
+const tool = await getEntry('tools', id);
+if (!tool) throw new Error(`Tool "${id}" is not in the tools collection`);
+const { summary, chips } = tool.data.text[locale];
+// Component counts come from the vendored Carcará data; other tools have none.
+const groups = id === 'carcara' ? groupCounts(carcaraData.components) : [];
+const apps = id === 'carcara' ? (await getCollection('applications')).sort((a, b) => a.data.order - b.data.order) : [];
+---
+
+<header class="front not-content">
+	<p class="meta">
+		<span class="status">{t(tool.data.status === 'available' ? 'cim.tools.available' : 'cim.tools.inDevelopment')}</span>
+		{chips.map((c) => <span class="chip">{c}</span>)}
+	</p>
+	<p class="summary">{summary}</p>
+	{groups.length > 0 && (
+		<>
+			<p class="version">{t('cim.tool.version')} {carcaraData.pluginVersion}</p>
+			<ul class="groups">
+				{groups.map((g) => <li><strong>{g.count}</strong> {t(`cim.tools.sub.${g.subcategory}`)}</li>)}
+				<li><strong>{carcaraData.components.length}</strong> {t('cim.tools.components')}</li>
+			</ul>
+		</>
+	)}
+	{apps.length > 0 && (
+		<>
+			<h2>{t('cim.tool.apps')}</h2>
+			<ul class="apps">
+				{apps.map((a) => <li><a class="link" href={href(`applications/${a.id}/`)}>{a.data.text[locale].name}</a></li>)}
+			</ul>
+		</>
+	)}
+</header>
+
+<style>
+	.front { margin-bottom: 2rem; }
+	.meta { margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.status, .chip {
+		font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+		padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid var(--cim-hairline);
+	}
+	.status { border-color: var(--cim-magenta); color: var(--cim-magenta); }
+	.summary { font-size: 1.15rem; font-weight: 300; max-width: 60ch; }
+	.version { font-family: var(--font-mono); font-size: 0.8rem; color: var(--cim-gray); margin: 1.5rem 0 0.5rem; }
+	.groups, .apps { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+	.groups strong { font-size: 1.3rem; }
+	.link { color: var(--cim-magenta); font-weight: 500; text-decoration: none; }
+	.link:hover { color: var(--cim-magenta-deep); }
+	h2 { font-size: 1.1rem; margin: 2rem 0 0.6rem; }
+</style>

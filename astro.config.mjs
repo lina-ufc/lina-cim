@@ -20,7 +20,6 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: { 'pt-BR': 'Modelagem da Informação da Cidade', en: 'City Information Modeling' },
-			logo: { src: './src/assets/lina-horizontal-ferro.svg', alt: 'LInA' },
 			customCss: [
 				...['colors', 'typography', 'spacing', 'radius', 'elevation', 'motion'].map(
 					(t) => `./src/styles/lina/${t}.css`,
@@ -29,6 +28,9 @@ export default defineConfig({
 				'./src/styles/lina-theme.css',
 			],
 			components: {
+				Header: './src/components/SiteHeader.astro',
+				Footer: './src/components/SiteFooter.astro',
+				Hero: './src/components/home/Hero.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',
 				ThemeProvider: './src/components/ThemeProvider.astro',
 			},
@@ -41,8 +43,7 @@ export default defineConfig({
 				section('approach', 'Abordagem', 'Approach'),
 				section('data', 'Dados', 'Data'),
 				section('platforms', 'Plataformas', 'Platforms'),
-				section('cases', 'Casos', 'Cases'),
-				section('carcara', 'Carcará', 'Carcará'),
+				section('tools/carcara', 'Carcará', 'Carcará'),
 				section('setup', 'Banco de dados', 'Database setup'),
 				section('exercises', 'Exercícios', 'Exercises'),
 				page('glossary', 'Glossário', 'Glossary'),

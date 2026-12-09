@@ -29,6 +29,18 @@ for (const f of [
 	copy(`assets/fonts/${f}`, path.join(lina, 'fonts'));
 }
 copy('assets/logos/sand/lina-horizontal-ferro.svg', path.join(root, 'src', 'assets'));
+copy('assets/logos/sand/lina-horizontal-creme.svg', path.join(root, 'src', 'assets'));
+for (const i of [
+	'bold/buildings', 'bold/database', 'duotone/cube', 'duotone/database', 'duotone/flask',
+	'duotone/graduation-cap', 'duotone/magnifying-glass', 'duotone/monitor', 'duotone/stack',
+	'regular/books', 'regular/github-logo',
+	'thin/cube',
+]) {
+	const [w, n] = i.split('/');
+	mkdirSync(path.join(root, 'src', 'icons', w), { recursive: true });
+	copyFileSync(path.join(src, 'assets/icons/phosphor', w, `${n}.svg`), path.join(root, 'src', 'icons', w, `${n}.svg`));
+}
+copy('assets/icons/phosphor/LICENSE', path.join(root, 'src', 'icons'));
 
 const rev = execFileSync('git', ['-C', src, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
 writeFileSync(path.join(lina, 'SOURCE'), `lina-design-system ${rev}\n`);

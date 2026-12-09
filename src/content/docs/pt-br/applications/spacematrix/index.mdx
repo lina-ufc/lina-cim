@@ -1,0 +1,28 @@
+---
+title: Spacematrix
+template: splash
+---
+
+import ApplicationFront from '../../../../../components/ApplicationFront.astro';
+
+<ApplicationFront id="spacematrix" />
+
+:::caution[Rascunho — revisar]
+Texto rascunhado a partir das fontes citadas; ainda não revisado pelo autor.
+:::
+
+## Contexto
+
+O Spacematrix responde a projetos urbanos de grande escala e longa duração, com programa imprevisível, em que se busca definir condições para desenvolvimentos futuros sem fixar um programa detalhado nem uma imagem final. O laboratório não tem publicação própria sobre ele: aqui é uma exploração, a partir da teoria de Berghauser Pont e Haupt. O método já aparece na aplicação de conforto térmico, que o adota para descrever a forma urbana.
+
+## Teoria
+
+Berghauser Pont e Haupt (2009; 2023) propõem medir a densidade por quatro variáveis, a área base, o comprimento da rede viária, a área construída total e a área de projeção dos edifícios. Delas derivam a intensidade construtiva (FSI), a cobertura (GSI), a altura média (L), a taxa de espaço aberto (OSR) e a densidade de rede (N). Cada projeto ocupa uma posição no diagrama Spacemate, com FSI no eixo y e GSI no eixo x, que funciona como uma impressão digital espacial (Berghauser Pont e Haupt, 2007). A medição vale para escalas de agregação, do edifício ao distrito.
+
+## Métricas
+
+FSI é a razão entre a área construída total e a área da agregação, e reflete a intensidade construtiva independentemente do programa. GSI relaciona a área de projeção dos edifícios à área da agregação e mostra a cobertura do solo. N relaciona o comprimento da rede viária à área e traduz o grão urbano. Os índices se calculam para cinco escalas: edifício, lote, ilha (quadra), tecido e distrito (Passos Filho, 2021, a partir de Berghauser Pont e Haupt, 2009).
+
+## Ferramentas
+
+Ainda não há ferramenta própria. A dissertação de Passos Filho (2021) implementa o cálculo de FSI, GSI e N em Grasshopper sobre o modelo CIM de Fortaleza. Componentes Carcará e definições do Grasshopper: A documentar.

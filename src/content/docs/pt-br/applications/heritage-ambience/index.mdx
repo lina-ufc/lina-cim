@@ -1,0 +1,33 @@
+---
+title: Ambiência do patrimônio
+template: splash
+---
+
+import ApplicationFront from '../../../../../components/ApplicationFront.astro';
+
+<ApplicationFront id="heritage-ambience" />
+
+:::caution[Rascunho — revisar]
+Texto rascunhado a partir das fontes citadas; ainda não revisado pelo autor.
+:::
+
+## Contexto
+
+A legislação brasileira, cearense e fortalezense exige zonas de entorno de bens tombados que não prejudiquem sua visibilidade e ambiência, mas termos como visibilidade e ambiência têm definição vaga, o que alimenta disputas judiciais. A pergunta nasceu da experiência do autor como técnico da Secretaria Municipal de Cultura de Fortaleza em 2014, quando o traçado das áreas de entorno era questionado, e foi desenvolvida na dissertação de 2018 e no artigo do PNUM. O trabalho propõe um dispositivo computacional que quantifica essas relações e fornece saídas visuais para apoiar a tomada de decisão.
+
+## Teoria
+
+A noção de ambiente do monumento vem de Ruskin, Sitte, Buls e Giovannoni, e chega à lei italiana de 1939 (Cabral, 2013). Para quantificar a percepção, o trabalho parte da isovista de Benedikt (1979), apoiada na teoria da percepção ambiental de Gibson (1966), que mede a informação percebida a partir de um ponto do espaço. Extensões tridimensionais da isovista, como as de Fisher-Gewirtzman e Wagner (2003), orientam o cálculo em modelos 3D da cidade.
+
+## Métricas
+
+Para cada ponto de visibilidade potencial, posição de um observador numa área de acesso público, traçam-se raios visuais até unidades de informação da superfície do bem tombado e testa-se a colisão com os volumes do entorno construído. O Índice de Acesso Visual de cada ponto soma a área das unidades visíveis ponderada pelo ângulo de visada, pelos campos visuais vertical e horizontal e pela distância. Dele derivam o Índice de Visibilidade, que diz quão visível é o bem, e o Índice de Alcance Visual, que representa a área de abrangência dessa visibilidade. Um Índice de Percepção Comparada estima a influência de cada edifício do contexto. O método tem quatro etapas; o protótipo opera as duas primeiras.
+
+## Ferramentas
+
+Há um protótipo funcional em ambiente computacional, com modelador CAD e interface visual de programação (Rhinoceros 3D e Grasshopper 3D) sobre um banco PostgreSQL. Os dados geométricos são lidos do banco por consultas SQL e testados com os bens tombados de Fortaleza. Componentes Carcará usados e definições do Grasshopper: A documentar.
+
+## Publicações
+
+- [Sousa, C. E. M. de (2018). Modelando a percepção: o ambiente do patrimônio cultural edificado na regulação da forma urbana. Dissertação (Mestrado em Arquitetura e Urbanismo e Design), Universidade Federal do Ceará, Fortaleza.](http://repositorio.ufc.br/handle/riufc/37245)
+- Moreira, E.; Cardoso, D.; Beirão, J. N. (2019). Modelagem da informação e métodos quantitativos a serviço da preservação da ambiência do patrimônio cultural edificado. Livro de Actas do PNUM 2018/2019, FAUP, Porto, pp. 417–431.

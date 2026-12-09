@@ -1,0 +1,179 @@
+---
+import { getCollection } from 'astro:content';
+import Search from 'virtual:starlight/components/Search';
+import Icon from './Icon.astro';
+import { localeHref, switchLocale } from '../lib/href.mjs';
+import site from '../../site.json';
+
+const t = Astro.locals.t;
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const base = import.meta.env.BASE_URL;
+const href = (path = '') => localeHref(base, locale, path);
+const tools = (await getCollection('tools'))
+	.filter((tool) => tool.data.page)
+	.sort((a, b) => a.data.order - b.data.order);
+const applications = (await getCollection('applications')).sort((a, b) => a.data.order - b.data.order);
+const langs = [['pt-br', 'PT'], ['en', 'EN']] as const;
+---
+
+<div class="cim-header">
+	<a class="brand" href={href()}>
+		<span class="mark">CIM</span>
+		<span class="name">{t('cim.header.brand')}<small>{t('cim.header.brandSub')}</small></span>
+	</a>
+
+	<details class="menu">
+		<summary>{t('cim.header.menu')}</summary>
+		<nav class="nav" aria-label={t('cim.header.nav')}>
+			<a href={href('approach/')}>{t('cim.header.approach')}</a>
+			<details class="dd">
+				<summary>{t('cim.header.tools')} <span aria-hidden="true">▾</span></summary>
+				<div class="panel">
+					{tools.map((tool) => <a href={href(tool.data.page)}>{tool.data.text[locale].name}</a>)}
+					<a href={href('tools/')}>{t('cim.header.all')}</a>
+				</div>
+			</details>
+			<details class="dd">
+				<summary>{t('cim.header.applications')} <span aria-hidden="true">▾</span></summary>
+				<div class="panel">
+					{applications.map((app) => <a href={href(`applications/${app.id}/`)}>{app.data.text[locale].name}</a>)}
+					<a href={href('applications/')}>{t('cim.header.all')}</a>
+				</div>
+			</details>
+			<details class="dd">
+				<summary>{t('cim.header.learn')} <span aria-hidden="true">▾</span></summary>
+				<div class="panel">
+					<a href={href('data/')}>{t('cim.header.data')}</a>
+					<a href={href('setup/')}>{t('cim.header.setup')}</a>
+					<a href={href('exercises/')}>{t('cim.header.exercises')}</a>
+					<a href={href('glossary/')}>{t('cim.header.glossary')}</a>
+				</div>
+			</details>
+			<a href={href('about/')}>{t('cim.header.about')}</a>
+			<a class="gh-menu" href={site.repo}>{t('cim.header.github')}</a>
+		</nav>
+	</details>
+
+	<div class="right">
+		<Search />
+		<div class="lang" role="group" aria-label={t('cim.header.language')}>
+			{langs.map(([l, label]) => (
+				<a href={switchLocale(Astro.url.pathname, base, l)} hreflang={l} aria-current={l === locale ? 'true' : undefined}>{label}</a>
+			))}
+		</div>
+		<a class="gh" href={site.repo} aria-label={t('cim.header.github')} title={t('cim.header.github')}>
+			<Icon name="regular/github-logo" size={20} />
+		</a>
+	</div>
+</div>
+
+<script>
+	const root = document.documentElement;
+	const sync = () => {
+		if (root.hasAttribute('data-has-hero')) root.classList.toggle('cim-solid', scrollY > 40);
+	};
+	addEventListener('scroll', sync, { passive: true });
+	sync();
+
+	// The nav is a <details> menu below 860 px and always open above it.
+	const menu = document.querySelector<HTMLDetailsElement>('.cim-header .menu')!;
+	const wide = matchMedia('(min-width: 861px)');
+	const fit = () => { menu.open = wide.matches; };
+	wide.addEventListener('change', fit);
+	fit();
+
+	const dropdowns = () => document.querySelectorAll<HTMLDetailsElement>('.cim-header .dd[open]');
+	document.addEventListener('click', (e) => {
+		dropdowns().forEach((d) => d.contains(e.target as Node) || (d.open = false));
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key !== 'Escape') return;
+		dropdowns().forEach((d) => {
+			d.open = false;
+			d.querySelector('summary')!.focus();
+		});
+	});
+</script>
+
+<style>
+	.cim-header {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		align-items: center;
+		gap: 2rem;
+		height: 100%;
+		max-width: 1240px;
+		margin: 0 auto;
+		min-width: 0;
+	}
+	.brand { display: flex; align-items: center; gap: 0.75rem; color: var(--cim-ink); text-decoration: none; }
+	.mark {
+		display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px;
+		background: var(--cim-magenta); color: var(--cim-page); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em;
+	}
+	.name { font-weight: 800; font-size: 1.02rem; line-height: 1.1; letter-spacing: -0.01em; }
+	.name small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--cim-gray); letter-spacing: 0.02em; }
+
+	.menu { justify-self: center; }
+	.menu > summary { display: none; }
+	.nav { display: flex; gap: 1.3rem; font-weight: 500; font-size: 0.95rem; }
+	.nav a, .dd > summary { color: var(--cim-ink); text-decoration: none; padding: 0.4rem 0; cursor: pointer; }
+	.nav a:hover, .dd > summary:hover { color: var(--cim-magenta); }
+	.dd { position: relative; }
+	.dd > summary { list-style: none; display: flex; align-items: center; gap: 0.3rem; }
+	.dd > summary::-webkit-details-marker { display: none; }
+	.dd > summary span { font-size: 0.7rem; opacity: 0.6; }
+	.panel {
+		position: absolute; top: 100%; left: -0.75rem; min-width: 12rem; display: grid; padding: 0.4rem;
+		background: var(--cim-page); border: 1px solid var(--cim-hairline); border-radius: 12px;
+		box-shadow: 0 14px 30px -14px rgba(55, 53, 53, 0.4);
+	}
+	.panel a { padding: 0.5rem 0.75rem; border-radius: 8px; }
+	.panel a:hover { background: var(--cim-panel); }
+
+	.right { display: flex; align-items: center; gap: 0.8rem; flex-shrink: 0; }
+	/* Search is an icon button at every width: the labelled field does not fit beside the nav. */
+	.right :global(button[data-open-modal]) {
+		width: auto; max-width: none; min-width: 2.5rem; min-height: 2.5rem; padding: 0; border: 0; background: none;
+		display: grid; place-items: center; color: var(--cim-ink);
+	}
+	.right :global(button[data-open-modal]:hover) { color: var(--cim-magenta); }
+	.right :global(button[data-open-modal] > :not(:first-child)) { display: none !important; }
+	.lang { display: flex; border: 1px solid var(--cim-control); border-radius: 999px; padding: 3px; font-size: 0.78rem; font-weight: 500; }
+	.lang a { padding: 0.18rem 0.65rem; border-radius: 999px; color: var(--cim-ink); text-decoration: none; }
+	.lang a[aria-current] { background: var(--cim-ink); color: var(--cim-page); }
+	.gh {
+		display: grid; place-items: center; width: 38px; height: 38px; border-radius: 999px;
+		border: 1px solid var(--cim-control); color: var(--cim-ink);
+	}
+	.gh:hover { color: var(--cim-magenta); }
+	.gh-menu { display: none; }
+	.brand { flex-shrink: 0; }
+	/* Below 1100 px the brand is the tile only; the title stays in the accessible name. */
+	@media (max-width: 1099px) {
+		.name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	}
+
+	/* The default <details> content is hidden when closed; keep the nav visible on wide screens even without JS. */
+	@media (min-width: 861px) {
+		.menu::details-content { content-visibility: visible; display: contents; }
+	}
+	@media (max-width: 860px) {
+		.cim-header { gap: 0.5rem; }
+		.right { gap: 0.5rem; }
+		.lang a { padding: 0.18rem 0.5rem; }
+		.gh { display: none; }
+		.gh-menu { display: block; }
+		.menu { justify-self: end; position: static; }
+		.menu > summary {
+			display: block; list-style: none; cursor: pointer; font-weight: 500; font-size: 0.9rem; color: var(--cim-ink);
+			padding: 0.4rem 0.9rem; border: 1px solid var(--cim-control); border-radius: 999px;
+		}
+		.menu > summary::-webkit-details-marker { display: none; }
+		.nav {
+			position: fixed; inset: var(--sl-nav-height) 0 auto 0; flex-direction: column; gap: 0.2rem; padding: 1rem 1.25rem;
+			background: var(--cim-page); border-bottom: 1px solid var(--cim-hairline); max-height: calc(100dvh - var(--sl-nav-height)); overflow-y: auto;
+		}
+		.panel { position: static; box-shadow: none; border: 0; padding: 0 0 0 1rem; min-width: 0; }
+	}
+</style>

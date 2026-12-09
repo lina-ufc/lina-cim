@@ -1,0 +1,32 @@
+---
+title: Reachability
+template: splash
+---
+
+import ApplicationFront from '../../../../../components/ApplicationFront.astro';
+
+<ApplicationFront id="reachability" />
+
+:::caution[Draft — to review]
+Text drafted from the cited sources; not yet reviewed by the author.
+:::
+
+## Context
+
+The indicator comes from the SIGraDi 2022 paper and was born in 2021 in an extension and research project that aims to delimit the intervention area of a Health Innovation District in Fortaleza, near the Porangabussu neighbourhood. Reachability is the first of the project's four layers of urban indicators; the others are integrability, diversity of uses and social validation. The question is whether the shortest route between each residential lot and the points of interest is of an adequate distance.
+
+## Theory
+
+The indicator is formalised on space syntax (Hillier and Hanson, 1984), Spatial Capital (Marcus, 2007; 2010) and iCam 2.0, the walkability index of ITDP (ITDP, 2016). The adequate reach of each type of point of interest comes from authors such as Moretti (1997), Gehl (2013), Gouvea (2008), Ferraz (2004) and Pitts (2007). The area of influence adopts the walkable-city concept, present in the Paris plan (15 minutes) and in the Fortaleza 2040 plan (10 minutes).
+
+## Metrics
+
+The analysis runs at lot scale. The algorithm turns street axes into graphs and computes the shortest path from the lot to every occurrence of the point of interest; the nearest one is compared with the adequate reach of its type (1 for adequate, 0 for inadequate). Quantitative reachability is the sum of the group averages (education, health, mobility, institutional and leisure) divided by five; qualitative reachability is the average of the presence of sidewalk, public lighting and street trees on the sidewalks. Both have the same weight, and the indicator ranges from 0 (worst) to 1 (full reachability). To delimit the perimeter, the study used an influence radius of 1250 m (15 minutes of walking) and a cut-off of 0.8.
+
+## Tools
+
+The study used the group's CIM framework: PostgreSQL, QGIS and Rhinoceros 3D with Grasshopper 3D. Inside Grasshopper, the Carcará plugin handles the city's geometric data, computes the distances and stores them as a table in the database for later iterations. Carcará components used and Grasshopper definitions: To be documented.
+
+## Publication
+
+- [Cardoso, D. R.; Cavalcante, T. S.; Alexandrino, J. V. M.; Fiuza, R. F.; Sousa, C. E. M. de (2022). City information modeling (CIM) applied to urban planning: the urban indicator of reachness. SIGraDi 2022, Lima, pp. 297–308. Blucher Design Proceedings.](https://doi.org/10.5151/sigradi2022-sigradi2022_210)

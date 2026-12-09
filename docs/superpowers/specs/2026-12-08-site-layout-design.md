@@ -194,7 +194,60 @@ palette.
 
 ## 9. Open with the owner
 
-1. What attribute does the render's colour encode? (Hero caption.)
+1. ~~What attribute does the render's colour encode?~~ Answered 2026-12-09: distance to the nearest public square (caption PT "cor: distância à praça pública mais próxima", EN "colour: distance to the nearest public square").
 2. Is the Carcará tag under IVP in the diagram right?
-3. The name of the reachability tool.
-4. One-line descriptions of the 2017 and 2020 cases (the mockup's are placeholders).
+3. ~~The name of the reachability tool.~~ Void: see §10.
+4. ~~One-line descriptions of the 2017 and 2020 cases.~~ Void: see §10.
+
+## 10. Amendment 2026-12-09: applications replace cases
+
+The owner rejected the cases timeline and the "Fortaleza como laboratório" band. This section
+replaces §6.4 item 5, the cases parts of §6.5 and §8, and the in-development tool tile of §6.4 item 3.
+§9 items 3 and 4 are void.
+
+### 10.1 The model
+
+- **Carcará is the platform.** It is the only piece built as a plugin so far. It gives access to the
+  urban data in PostGIS and lets people manipulate it in Grasshopper. The site calls it a tool and keeps
+  the "Ferramentas" level, because more plugins may come.
+- **Applications are built on Carcará.** Each one implements a theory and its metrics for one urban
+  question, using Carcará's representation of the data. It may come from a publication or not. An
+  application may become a branded plugin later. That is not the focus now, so applications have
+  descriptive names and no brand.
+- The first four, in this order:
+
+| Slug | PT / EN name | Basis (Zotero key, record `records/10-zotero-sources.md`) |
+| --- | --- | --- |
+| `reachability` | Alcançabilidade / Reachability | Cardoso, Cavalcante, Alexandrino, Fiuza, Moreira, SIGraDi 2022, DOI 10.5151/sigradi2022-sigradi2022_210 (DWQEQE7Y) |
+| `heritage-ambience` | Ambiência do patrimônio / Heritage ambience | Moreira (Sousa), master's thesis, UFC 2018 (CZNCZ937); Moreira, Cardoso, Beirão, PNUM 2019 (FQ9HNEBV) |
+| `thermal-comfort` | Conforto térmico / Thermal comfort | Passos Filho, master's thesis, UFC 2021 (77H4G9YW); Passos Filho, Cardoso, V!RUS 19, 2019 (FPRQGK26) |
+| `spacematrix` | Spacematrix | No publication of the lab: an exploration. Theory: Berghauser Pont & Haupt 2009, 2023 (9XBPRJB9, 9TII2Y8F) |
+
+### 10.2 Every application page has the same shape
+
+1. **Contexto / Context**: the urban question and where it came from.
+2. **Teoria / Theory**: the theory behind it, with its key references.
+3. **Métricas / Metrics**: what is measured and how.
+4. **Ferramentas / Tools**: what is available to run it (Carcará components, Grasshopper definitions,
+   scripts), and its status.
+5. **Publicação / Publication**: when one exists, the full citation. This is the only place a paper or
+   thesis is named: no source chips or badges on tiles or headers (owner, 2026-12-09). All four applications
+   show the status "em desenvolvimento".
+
+Text is drafted from the sources above and flagged `rascunho — revisar` until the owner reviews it.
+
+### 10.3 Layout and IA changes
+
+- Nav: Abordagem · Ferramentas ▾ · **Aplicações ▾** · Aprender ▾ · Sobre. "Casos" is gone.
+- `/cases/` is removed. `/applications/` lists the applications, and `/applications/<slug>/` is one page per
+  application. Both use the custom (splash) layout. The `cases` collection becomes `applications`.
+- Home: the cases band is removed. The tools section shows Carcará as the large platform tile with the four
+  applications beside it ("built on Carcará"), and a slim dashed "Próximas aplicações" row.
+- The diagram's nodes link to Carcará and to the application pages where they match.
+- The researcher path's third step points to `/applications/`.
+
+### 10.4 Paths by goal (owner, 2026-12-09)
+
+The home's two paths (§6.4 item 6) are named by goal, not by audience: **Aprender a usar / Learn to use it**
+(concepts, data, database, exercises) and **Entender a abordagem / Understand the approach** (argument,
+framework, applications, tools). A visitor picks what they want to do, not who they are. The steps and links stay.
