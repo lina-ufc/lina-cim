@@ -18,7 +18,7 @@ code that does not exist yet.
 | 04 | exercise-generator-spike: build ex01 `.gh` (starter + solved) via `rhinocode` from a block list; go/no-go + fallback recorded | carcara | Not written |
 | 05 | interactive-diagrams: table explorer, schema picker, rows→data tree, false-origin slider, hub map (synthetic data) | lina-cim | Not written |
 | 06 | content-approach-data: essay layout for /approach (long-form + concept panels, [layout spec §10.5](../../specs/2026-12-08-site-layout-design.md)); draft /approach (essay) and /data (docs layout) pages PT + EN (owner reviews) | lina-cim | Not written |
-| 07 | [carcara-reference-and-setup](07-carcara-reference-and-setup.md): Carcará brand (logo colour + mono, vector component icons), generated component pages, install (Win/mac), /setup A remote + B local ([design](../../specs/2026-12-09-carcara-section-design.md)) | both | Written |
+| 07 | [carcara-reference-and-setup](07-carcara-reference-and-setup.md): Carcará brand (logo colour + mono, vector component icons), generated component pages, install (Win/mac), /setup A remote + B local ([design](../../specs/2026-12-09-carcara-section-design.md)) | both | Done |
 | 08 | exercises-ex00-ex05: block library + ex00–ex05 PT/EN starter + solved (carcara); exercise pages pointing to them (lina-cim) | both | Not written |
 | 09 | release: create `lina-ufc/lina-cim`, GitHub Pages, CC BY 4.0, links in `.gh` panels (owner-approved step) | lina-cim | Not written |
 | 10 | [site-layout](10-site-layout.md): CIM header/footer, dirty-CMYK palette, Ladybug-pattern home, `/tools/` level, tools and applications as data ([layout spec](../../specs/2026-12-08-site-layout-design.md)) | lina-cim | Done |

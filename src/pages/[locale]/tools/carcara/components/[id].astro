@@ -1,0 +1,61 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import ComponentIcon from '../../../../../components/carcara/ComponentIcon.astro';
+import { componentSlug, componentView } from '../../../../../lib/carcara.mjs';
+import carcaraData from '../../../../../data/carcara-components.json';
+
+export function getStaticPaths() {
+	return ['pt-br', 'en'].flatMap((locale) =>
+		carcaraData.components.map((c) => ({ params: { locale, id: componentSlug(c.id) }, props: { c, locale } })),
+	);
+}
+
+const { c, locale } = Astro.props;
+const v = componentView(c, locale);
+// Starlight's `t` is attached by StarlightPage, so resolve it lazily inside the slot.
+const t = (k: string) => Astro.locals.t(k);
+---
+
+<StarlightPage frontmatter={{ title: v.name }}>
+	<p class="head not-content">
+		<ComponentIcon svg={c.iconSvg} name={v.name} size={96} />
+		<span>
+			<code>{v.nickname}</code><br />
+			{v.subcategory} <span class="tr">({t(`cim.tools.sub.${v.subcategory}`)})</span> · {t('cim.carcara.version')} {v.version}
+		</span>
+	</p>
+	<p>{v.description}</p>
+
+	<h2>{t('cim.carcara.inputs')}</h2>
+	{v.inputs.length === 0 ? <p>{t('cim.carcara.noInputs')}</p> : (
+		<table>
+			<thead><tr><th>{t('cim.carcara.param')}</th><th>{t('cim.carcara.type')}</th><th>{t('cim.carcara.access')}</th><th>{t('cim.carcara.description')}</th></tr></thead>
+			<tbody>
+				{v.inputs.map((p) => <tr><td><code>{p.name}</code></td><td><code>{p.typeHint}</code></td><td>{p.access}</td><td>{p.description}</td></tr>)}
+			</tbody>
+		</table>
+	)}
+
+	<h2>{t('cim.carcara.outputs')}</h2>
+	{v.outputs.length === 0 ? <p>{t('cim.carcara.noOutputs')}</p> : (
+		<table>
+			<thead><tr><th>{t('cim.carcara.param')}</th><th>{t('cim.carcara.description')}</th></tr></thead>
+			<tbody>
+				{v.outputs.map((p) => <tr><td><code>{p.name}</code></td><td>{p.description}</td></tr>)}
+			</tbody>
+		</table>
+	)}
+
+	{v.modules.length > 0 && (
+		<>
+			<h2>{t('cim.carcara.module')}</h2>
+			<ul>{v.modules.map((m) => <li><code>{m}</code></li>)}</ul>
+		</>
+	)}
+</StarlightPage>
+
+<style>
+	.head { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1rem; }
+	.head code { font-family: var(--font-mono); }
+	.tr { font-weight: 300; color: var(--cim-gray); }
+</style>

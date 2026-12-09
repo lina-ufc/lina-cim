@@ -2,6 +2,7 @@
 import { getEntry, getCollection } from 'astro:content';
 import { localeHref } from '../lib/href.mjs';
 import { groupCounts } from '../lib/carcara.mjs';
+import head from '../assets/carcara/logo_carcara.svg';
 import carcaraData from '../data/carcara-components.json';
 
 const { id } = Astro.props as { id: string };
@@ -17,6 +18,7 @@ const apps = id === 'carcara' ? (await getCollection('applications')).sort((a, b
 ---
 
 <header class="front not-content">
+	{id === 'carcara' && <img class="head" src={head.src} width="160" height="160" alt="Carcará" />}
 	<p class="meta">
 		<span class="status">{t(tool.data.status === 'available' ? 'cim.tools.available' : 'cim.tools.inDevelopment')}</span>
 		{chips.map((c) => <span class="chip">{c}</span>)}
@@ -31,6 +33,13 @@ const apps = id === 'carcara' ? (await getCollection('applications')).sort((a, b
 			</ul>
 		</>
 	)}
+	{id === 'carcara' && (
+		<ul class="apps links">
+			<li><a class="link" href={href('tools/carcara/install/')}>{t('cim.carcara.install')} →</a></li>
+			<li><a class="link" href={href('tools/carcara/components/')}>{t('cim.carcara.components')} →</a></li>
+			<li><a class="link" href={href('setup/')}>{t('cim.carcara.setup')} →</a></li>
+		</ul>
+	)}
 	{apps.length > 0 && (
 		<>
 			<h2>{t('cim.tool.apps')}</h2>
@@ -43,6 +52,7 @@ const apps = id === 'carcara' ? (await getCollection('applications')).sort((a, b
 
 <style>
 	.front { margin-bottom: 2rem; }
+	.head { float: right; width: 160px; height: auto; margin: 0 0 1rem 1.5rem; }
 	.meta { margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 	.status, .chip {
 		font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
@@ -55,5 +65,7 @@ const apps = id === 'carcara' ? (await getCollection('applications')).sort((a, b
 	.groups strong { font-size: 1.3rem; }
 	.link { color: var(--cim-magenta); font-weight: 500; text-decoration: none; }
 	.link:hover { color: var(--cim-magenta-deep); }
+	.links { margin-top: 1.25rem; }
+	@media (max-width: 860px) { .head { float: none; display: block; width: 120px; margin: 0 0 1rem; } }
 	h2 { font-size: 1.1rem; margin: 2rem 0 0.6rem; }
 </style>

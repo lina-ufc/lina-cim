@@ -1,7 +1,6 @@
 # CIM site + Carcará exercises — Implementation Progress
 
-**Last updated:** 2026-12-09 · branch `master` · plan set written, nothing executed · pending
-mac-port and course-DB work still uncommitted in the working tree (plan 01 Task 1 lands it). Set moves to lina-cim in plan 01 Task 3.
+**Last updated:** 2026-12-09 · branch `plan/07-carcara-section` · plan 07 executed (5/5); final review and merge pending.
 
 Index and reading order: [`README.md`](README.md).
 
@@ -16,7 +15,7 @@ Index and reading order: [`README.md`](README.md).
 
 ## Summary
 
-`[████░░░░░░]` 40% — 4 of 10 plans.
+`[█████░░░░░]` 50% — 5 of 10 plans.
 
 | Plan | Progress | Tasks | Status |
 | --- | --- | --- | --- |
@@ -26,7 +25,7 @@ Index and reading order: [`README.md`](README.md).
 | 04 — exercise-generator-spike | `[░░░░░░░░░░]` | — | Not written |
 | 05 — interactive-diagrams | `[░░░░░░░░░░]` | — | Not written |
 | 06 — content-approach-data | `[░░░░░░░░░░]` | — | Not written |
-| 07 — carcara-reference-and-setup | `[░░░░░░░░░░]` | 0/5 | Written; next (moved ahead of 04) |
+| 07 — carcara-reference-and-setup | `[██████████]` | 5/5 | Done 2026-12-09; final review pending; merge pending |
 | 08 — exercises-ex00-ex05 | `[░░░░░░░░░░]` | — | Not written |
 | 09 — release | `[░░░░░░░░░░]` | — | Not written |
 | 10 — site-layout | `[██████████]` | 5/5 | Done 2026-12-09; merge pending |
@@ -67,6 +66,20 @@ lina-cim: branch `plan/03-site-skeleton` from `main` (`85b00fb`), fast-forwarded
 - [x] **Task 3**: LInA theme — `f30d6cf`, final-review minors `a7af5fa`; review clean
 
 Verification 2026-12-08: `npm test` 6/6; `npm run build` exit 0, `locales in sync: 11 pages`; dist base grep empty; browser check pt-br home + en/data: creme bg, umbro text, nata sidebar, ferro accent, Outfit, LInA logo, no theme toggle; OS dark preference still light. Screenshots: [`records/03-screens/`](records/03-screens/). Final branch review: ready to merge. Deferred to plan 06: Aside/Badge/Expressive Code hues unthemed; `.md` vs `.mdx` across locales counts as missing. Ledger: [`records/03-site-skeleton-ledger.md`](records/03-site-skeleton-ledger.md).
+
+## Plan 07 — carcara-reference-and-setup
+
+`[██████████]` 100% — 5 of 5 tasks.
+
+carcara: branch merged (`22121e7`). lina-cim: branch `plan/07-carcara-section`.
+
+- [x] **Task 1**: Component icons — carcara `0f72db8`
+- [x] **Task 2**: Carcará logos — carcara `0c128e7`, merge `22121e7`
+- [x] **Task 3**: Component index and generated pages — lina-cim `de8dd6c`
+- [x] **Task 4**: Brand on home and front page; install page — lina-cim `be1c021`, fixes `4d823c0`, `3b46c41`
+- [x] **Task 5**: Database setup A and B, PT + EN — lina-cim `4ccb707`
+
+Verification 2026-12-09: npm test 17 pass; npm run build ok, locales in sync 21 pages; dist grep for server address/admin SQL empty; carcara pytest 450 passed, 1 skipped; browser check by controller at 1440/1120/700/375.
 
 ## Plan 10 — site-layout
 
@@ -111,6 +124,7 @@ lina-cim: branch `plan/10-site-layout` from `main` (`aa01cfc`). Amended 2026-12-
 
 ## Changelog
 
+- 2026-12-09: plan 07 done — Tasks 1–5; final review and merge pending.
 - 2026-12-09: owner chose an essay layout (long-form + concept panels) for /approach (layout spec §10.5); plan 06 builds it, 05 sizes diagrams for it.
 - 2026-12-09: plan 07 written from the Carcará section design (5 tasks: 1–2 carcara, 3–5 lina-cim).
 - 2026-12-09: owner reordered the set: 07 (Carcará content and brand) runs next, before 04. Brand source: Drive `ícones e identidade visual/` (`logo_carcará.svg`, 256 px component icons).
