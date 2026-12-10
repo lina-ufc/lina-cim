@@ -7,7 +7,7 @@
     "build": "node scripts/check-locales.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test \"scripts/*.test.mjs\" \"src/lib/*.test.mjs\"",
+    "test": "node --test \"scripts/*.test.mjs\" \"src/lib/*.test.mjs\" \"src/lib/diagram/*.test.mjs\"",
     "check:locales": "node scripts/check-locales.mjs"
   },
   "dependencies": {
