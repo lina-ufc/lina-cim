@@ -1,5 +1,7 @@
 // Ported from figure-system board.js at 3d1f27f; site setup only (SVG with .dg-* classes, no inline styles).
+import { readFileSync } from 'node:fs';
 import metrics from './metrics.json' with { type: 'json' };
+import { hex } from '../../components/diagrams/shapes.mjs';
 
 export const M = { u: 8, w: 768, fs: { title: 16, node: 15, text: 14, caps: 13, sub: 13, note: 13 } };
 
@@ -11,7 +13,8 @@ const ROLE = {
 	'dg-note': [M.fs.note, 'outfit-400', 0, false],
 	'dg-sub': [M.fs.sub, 'mono-400', 0.02, false],
 };
-const role = (cls) => ROLE[cls] ?? [M.fs.node, 'outfit-500', 0, false];
+// A class list measures as its first listed role ('dg-note dg-on-dark' is note text).
+const role = (cls) => ROLE[cls.split(' ').find((k) => ROLE[k])] ?? [M.fs.node, 'outfit-500', 0, false];
 
 export function textWidth(str, cls) {
 	const [size, font, ls, upper] = role(cls);
@@ -49,4 +52,69 @@ export function defs(id) {
 export function svg(c, { h, aria, role = 'img' }) {
 	if (c.errors.length) throw new Error(`diagram ${c.id}: ${c.errors.join('; ')}`);
 	return `<svg class="dg dg--wide" viewBox="0 0 ${M.w} ${h}" role="${role}" aria-label="${esc(aria).replace(/"/g, '&quot;')}">${defs(c.id)}${c.parts.join('')}</svg>`;
+}
+
+const f = (v) => +v.toFixed(1);
+
+export function icon(c, name, x, y, size, cls = '') {
+	const src = readFileSync(new URL(`../../diagrams/icons/${name}.svg`, import.meta.url), 'utf8');
+	const inner = src.match(/<svg[^>]*>([\s\S]*)<\/svg>/)[1];
+	c.parts.push(`<g class="${`dg-icon ${cls}`.trim()}" transform="translate(${f(x)} ${f(y)}) scale(${+(size / 256).toFixed(4)})">${inner}</g>`);
+}
+
+export function phase(c, cx, cy, label, { w = 144, h = 48, icon: ic } = {}) {
+	if (ic) w += 40;
+	const r = { kind: 'rect', x: cx - w / 2, y: cy - h / 2, w, h };
+	c.parts.push(`<rect class="dg-phase" x="${f(r.x)}" y="${f(r.y)}" width="${w}" height="${h}" />`);
+	let lx = cx, x0 = r.x;
+	if (ic) {
+		c.parts.push(`<rect class="dg-tile" x="${f(r.x + 8)}" y="${f(cy - 16)}" width="32" height="32" />`);
+		icon(c, ic, r.x + 12, cy - 12, 24);
+		x0 = r.x + 40; // the label sits in the space right of the tile
+		lx = (x0 + r.x + w) / 2;
+	}
+	text(c, lx, cy + 5, label, 'dg-caps', { inside: { x0, y0: r.y, x1: r.x + w, y1: r.y + h } });
+	return r;
+}
+
+export function theory(c, cx, cy, lines, { r = 36 } = {}) {
+	c.parts.push(`<circle class="dg-theory" cx="${cx}" cy="${cy}" r="${r}" />`);
+	const s = M.fs.note, n = lines.length;
+	lines.forEach((str, i) => {
+		const y = cy + 5 - 9 * (n - 1) + 16 * i;
+		// The text must lie inside the disc: use the chord at the line's farthest edge, then add back
+		// the 8-unit margin text() subtracts (a 72-unit disc cannot hold 13-unit words with margins).
+		const dy = Math.max(Math.abs(y - 0.8 * s - cy), Math.abs(y + 0.2 * s - cy));
+		const hc = Math.sqrt(Math.max(r * r - dy * dy, 0)) + M.u;
+		text(c, cx, y, str, 'dg-note dg-on-dark', { inside: { x0: cx - hc, x1: cx + hc, y0: y - 0.8 * s - M.u, y1: y + 0.2 * s + M.u } });
+	});
+	return { kind: 'circle', cx, cy, r };
+}
+
+export function server(c, cx, cy, { r = 33 } = {}) {
+	c.parts.push(`<polygon class="dg-server" points="${hex(cx, cy, r)}" />`);
+	return { kind: 'hex', cx, cy, r };
+}
+
+export function splitServer(c, cx, cy, { r = 33, left, right, icons } = {}) {
+	const p = hex(cx, cy, r).split(' ');
+	const half = (cls, ids) => `<polygon class="dg-server ${cls}" points="${ids.map((i) => p[i]).join(' ')}" />`;
+	c.parts.push(half('dg-server--split-a', [3, 4, 5, 0]), half('dg-server--split-b', [0, 1, 2, 3]));
+	c.parts.push(`<line class="dg-seam" x1="${cx}" y1="${cy - r - 3}" x2="${cx}" y2="${cy + r + 3}" />`);
+	const side = (r + 3) * Math.cos(Math.PI / 6) + M.u, y = cy - r / 2 + 4; // beside the top vertices
+	if (left) text(c, cx - side, y, left, 'dg-sub', { anchor: 'end' });
+	if (right) text(c, cx + side, y, right, 'dg-sub', { anchor: 'start' });
+	if (icons) icons.forEach((name, i) => icon(c, name, cx + (i ? 1 : -1) * r * 0.433 - 12, cy - 12, 24, 'dg-icon--on-dark'));
+	return { kind: 'hex', cx, cy, r };
+}
+
+export function box(c, x, y, w, h, tab, { hatch = true } = {}) {
+	if (hatch) c.parts.push(`<rect x="${x + 8}" y="${y + 8}" width="${w - 16}" height="${h - 16}" fill="url(#${c.id}-hatch)" />`);
+	c.parts.push(`<rect class="dg-box" x="${x}" y="${y}" width="${w}" height="${h}" />`);
+	if (tab) {
+		const tw = textWidth(tab, 'dg-sub') + 16; // 8 of padding each side; the tab fits its text by construction
+		c.parts.push(`<rect class="dg-tab" x="${f(x + (w - tw) / 2)}" y="${y - 8}" width="${f(tw)}" height="16" />`);
+		text(c, x + w / 2, y + 4.5, tab, 'dg-sub');
+	}
+	return { kind: 'rect', x, y, w, h };
 }

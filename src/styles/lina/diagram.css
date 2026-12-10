@@ -1,0 +1,111 @@
+/* Diagram design system: tokens plus glyph, line and text-role classes for inline SVG.
+   Spec: docs/superpowers/specs/2026-12-09-diagram-design-system.md.
+   Lengths are SVG user units on an 8-unit grid; a class holds one meaning, never a look. */
+:root {
+	/* colour roles (thesis role -> site palette) */
+	--dg-ink: var(--cim-ink); /* structure: servers, outputs, outlines, decisions */
+	--dg-muted: var(--cim-gray); /* secondary text, relations, views */
+	--dg-surface: var(--cim-page); /* node fill, text on dark */
+	--dg-ground: var(--cim-panel); /* the panel behind a diagram, group bands, label tabs */
+	--dg-outline: var(--cim-gray-light); /* container outline, rules */
+	--dg-hatch: var(--cim-control); /* "inside this software" texture, planned items */
+	--dg-flow: var(--cim-cyan); /* continuous flow, alphanumeric data */
+	--dg-flow-text: var(--cim-cyan-deep); /* cyan that carries or is text */
+	--dg-out: var(--cim-magenta-diagram); /* discontinuous flow, geometry */
+	--dg-accent: var(--cim-magenta); /* magenta that carries text: theory discs */
+	--dg-accent-text: var(--cim-magenta-deep); /* link pill, magenta text */
+
+	/* strokes */
+	--dg-sw-node: 2;
+	--dg-sw-flow: 2;
+	--dg-sw-minor: 1.5;
+	--dg-sw-hair: 1;
+
+	/* dashes: solid = continuous flow; the others each have one meaning */
+	--dg-dash-out: 0.1 6; /* round dots: discontinuous flow */
+	--dg-dash-rel: 6 4; /* relation that is not a flow */
+	--dg-dash-loop: 2 4; /* loop */
+	--dg-dash-planned: 3 3; /* planned, not implemented */
+
+	/* corner radii */
+	--dg-r-phase: 8px; /* owner 2026-12-10: phases rounded */
+	--dg-r-output: 2px;
+	--dg-r-item: 8px;
+	--dg-r-box: 8px;
+
+	/* type scale; only weights 400, 500 and 800 are vendored */
+	--dg-fs-title: 16px;
+	--dg-fs-label: 15px;
+	--dg-fs-text: 14px;
+	--dg-fs-small: 13px; /* the smallest size allowed */
+}
+
+/* Layout: the svg scrolls sideways below the width where 13-unit text would drop under 10px;
+   the legend sits beside the figure when there is room and wraps below it otherwise. */
+.dg-figure { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; min-width: 0; flex: 1; }
+/* contain: the svg's minimum width must not widen a grid or flex ancestor. */
+.dg-scroll { flex: 999 1 40rem; min-width: 0; overflow-x: auto; contain: inline-size; }
+.dg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+.dg--wide { min-width: 37rem; } /* 768-unit canvas */
+.dg--square { min-width: 20.75rem; } /* 432-unit canvas */
+.dg-legend {
+	flex: 1 1 12rem; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem 1.5rem;
+	grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); font-size: 0.85rem; line-height: 1.3; color: var(--dg-muted);
+}
+.dg-legend li { display: flex; align-items: center; gap: 0.6rem; margin: 0; }
+.dg-legend svg { flex: none; }
+
+/* Text roles */
+.dg text { fill: var(--dg-ink); font-size: var(--dg-fs-label); font-weight: 500; }
+.dg .dg-title { font-size: var(--dg-fs-title); font-weight: 800; letter-spacing: -0.01em; }
+.dg .dg-caps { font-size: var(--dg-fs-small); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.dg .dg-text { font-size: var(--dg-fs-text); font-weight: 400; }
+.dg .dg-note { font-size: var(--dg-fs-small); font-weight: 400; fill: var(--dg-muted); }
+.dg .dg-sub { font-family: var(--font-mono); font-size: var(--dg-fs-small); font-weight: 400; letter-spacing: 0.02em; fill: var(--dg-muted); }
+.dg .dg-on-dark { fill: var(--dg-surface); }
+.dg .dg-halo { paint-order: stroke; stroke: var(--dg-ground); stroke-width: 4px; stroke-linejoin: round; } /* text over hatch or a line */
+.dg .dg-cool { fill: var(--dg-flow-text); }
+
+/* Glyphs: one meaning per shape */
+.dg-server { fill: var(--dg-ink); stroke: var(--dg-ink); stroke-width: 6; stroke-linejoin: round; } /* hexagon: server, database */
+.dg-tool { fill: var(--dg-surface); stroke: var(--dg-ink); stroke-width: var(--dg-sw-node); } /* circle: tool the user operates */
+.dg-bg { fill: var(--dg-surface); stroke: var(--dg-flow); stroke-width: var(--dg-sw-minor); } /* small cyan circle: background application */
+.dg-phase { fill: var(--dg-surface); stroke: var(--dg-ink); stroke-width: var(--dg-sw-node); rx: var(--dg-r-phase); } /* rectangle: phase, process */
+.dg-output { fill: var(--dg-ink); rx: var(--dg-r-output); } /* black square: output, plan, file */
+.dg-theory { fill: var(--dg-accent); } /* disc: supporting theory */
+.dg-decision { fill: var(--dg-ink); } /* diamond: decision, test */
+.dg-item { fill: var(--dg-surface); stroke: var(--dg-muted); stroke-width: var(--dg-sw-minor); rx: var(--dg-r-item); } /* rounded rectangle: data item */
+.dg-item--view { fill: var(--dg-muted); stroke: none; } /* view of the data: map, chart, 3D */
+.dg-item--geo { fill: var(--dg-out); stroke: none; } /* geometry */
+.dg-item--num { fill: var(--dg-flow-text); stroke: none; } /* alphanumeric data */
+.dg-box { fill: none; stroke: var(--dg-outline); stroke-width: var(--dg-sw-hair); rx: var(--dg-r-box); } /* container outline */
+.dg-band { fill: var(--dg-ground); stroke: var(--dg-outline); stroke-width: var(--dg-sw-hair); rx: var(--dg-r-box); } /* grey band: grouping */
+.dg-tab { fill: var(--dg-ground); } /* masks the outline behind a container label */
+.dg-badge { fill: var(--dg-flow-text); } /* numbered badge: annotation */
+.dg-planned { fill: none; stroke: var(--dg-hatch); stroke-width: var(--dg-sw-minor); stroke-dasharray: var(--dg-dash-planned); } /* planned */
+.dg-link rect { fill: var(--dg-accent-text); transition: fill 0.2s; } /* pill: link to a tool page */
+.dg-link:hover rect, .dg-link:focus-visible rect { fill: var(--dg-ink); }
+.dg-link:focus-visible { outline: 2px solid var(--dg-ink); outline-offset: 2px; }
+
+.dg-server--split-a { fill: var(--dg-ink); } /* split hexagon: existing data, left */
+.dg-server--split-b { fill: var(--dg-out); stroke: var(--dg-out); } /* produced data, right */
+.dg-seam { stroke: var(--dg-surface); stroke-width: 2; }
+.dg-tile { fill: var(--dg-ground); rx: 6px; } /* icon tile on a phase */
+.dg-icon { color: var(--dg-ink); fill: currentColor; } /* Phosphor paths carry no fill of their own */
+.dg-icon--flow { color: var(--dg-flow); }
+.dg-icon--on-dark { color: var(--dg-surface); }
+
+/* Lines */
+.dg-flow, .dg-out, .dg-rel, .dg-loop { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dg-flow { stroke: var(--dg-flow); stroke-width: var(--dg-sw-flow); } /* continuous flow */
+.dg-flow--geo { stroke: var(--dg-out); } /* a flow that carries geometry */
+.dg-out { stroke: var(--dg-out); stroke-width: 2.5; stroke-dasharray: var(--dg-dash-out); } /* discontinuous flow */
+.dg-rel { stroke: var(--dg-muted); stroke-width: var(--dg-sw-minor); stroke-dasharray: var(--dg-dash-rel); stroke-linecap: butt; } /* relation, derivation */
+.dg-loop { stroke: var(--dg-ink); stroke-width: var(--dg-sw-flow); stroke-dasharray: var(--dg-dash-loop); stroke-linecap: butt; } /* loop */
+.dg-rule { stroke: var(--dg-outline); stroke-width: var(--dg-sw-hair); } /* divider, leader line */
+
+/* Legend keys are 28 x 20: thinner server stroke, tighter item corners. */
+.dg-legend .dg-server { stroke-width: 2; }
+.dg-legend .dg-item, .dg-legend .dg-band, .dg-legend .dg-box { rx: 3px; }
+
+@media (prefers-reduced-motion: reduce) { .dg-link rect { transition: none; } }
