@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { renderAll, dir } from './diagram.mjs';
 
+const { base } = JSON.parse(readFileSync(new URL('../site.json', import.meta.url), 'utf8'));
+
 const rendered = await renderAll();
 const bare = (s) => s.replace(/<defs>[\s\S]*?<\/defs>/g, '');
 
@@ -15,7 +17,10 @@ for (const [key, svg] of rendered) {
 	});
 	test(`${key}: no literal colour or size outside <defs>`, () => {
 		const s = bare(svg);
-		for (const re of [/#[0-9a-f]{3,6}\b/i, /rgb\(/, /font-size=/, /stroke-width=/]) assert.doesNotMatch(s, re);
+		for (const re of [/#[0-9a-f]{3,6}\b/i, /rgb\(/, /font-size=/, /stroke-width=/, /stroke-dasharray=/, /style="[^"]*(font-size|stroke-width|stroke-dasharray)/]) assert.doesNotMatch(s, re);
+	});
+	test(`${key}: links start with the site base`, () => {
+		for (const [, h] of svg.matchAll(/\bhref="([^"]*)"/g)) assert.ok(h.startsWith(`${base}/`), `href ${h} lacks ${base}/`);
 	});
 }
 
