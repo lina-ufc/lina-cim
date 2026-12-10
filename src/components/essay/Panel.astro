@@ -1,10 +1,10 @@
 ---
-const { eyebrow, title, alt } = Astro.props as { eyebrow: string; title: string; alt?: string };
+const { eyebrow, title, alt, wide = false } = Astro.props as { eyebrow: string; title: string; alt?: string; wide?: boolean };
 const t = Astro.locals.t;
 const label = t('cim.essay.placeholder');
 ---
 
-<section class="panel" aria-label={title}>
+<section class:list={['panel', { wide }]} aria-label={title}>
 	<div class="text">
 		<p class="cim-eyebrow">{eyebrow}</p>
 		<h3>{title}</h3>
@@ -25,6 +25,9 @@ const label = t('cim.essay.placeholder');
 	h3 { font-size: 1.4rem; letter-spacing: -0.02em; margin: 0.6rem 0 0.8rem; }
 	.copy :global(p) { margin: 0; font-size: 0.97rem; font-weight: 300; }
 	.diagram { display: flex; }
+	.diagram > :global(div) { flex: 1; }
+	section.panel.wide { grid-template-columns: 1fr; }
+	.wide .text { max-width: 68ch; }
 	.placeholder {
 		flex: 1; min-height: 11rem; display: grid; place-items: center; text-align: center; padding: 1rem;
 		border: 2px dashed var(--cim-control); color: var(--cim-gray); font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;

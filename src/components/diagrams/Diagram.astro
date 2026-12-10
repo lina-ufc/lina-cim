@@ -1,8 +1,8 @@
 ---
-// A rendered figure from src/diagrams: <Diagram slug="cycle" />. Run `npm run diagram <slug>` after editing the figure.
+// A rendered figure from src/diagrams: <Diagram slug="cycle" source="Fonte: …" />. `source` is the ABNT source line, set below the figure. Run `npm run diagram <slug>` after editing the figure.
 import Legend from './Legend.astro';
 
-const { slug } = Astro.props as { slug: string };
+const { slug, source } = Astro.props as { slug: string; source?: string };
 const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
 const base = (p: string) => p.split('/').pop()!;
 const mods = import.meta.glob('/src/diagrams/*.mjs', { eager: true }) as Record<string, any>;
@@ -15,4 +15,5 @@ if (!meta || !svg) throw new Error(`Diagram "${slug}": missing src/diagrams/${sl
 <div class="dg-figure not-content">
 	<div class="dg-scroll"><Fragment set:html={svg} /></div>
 	<Legend id={meta.id} keys={meta.legend[locale]} />
+	{source && <p class="dg-source">{source}</p>}
 </div>

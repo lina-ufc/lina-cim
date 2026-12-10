@@ -1,8 +1,9 @@
 ---
 import ChapterNav from './ChapterNav.astro';
-import { chapters } from './chapters.mjs';
+import { essays } from './chapters.mjs';
 
-const { chapter, lede } = Astro.props as { chapter: string; lede?: string };
+const { chapter, lede, essay = 'carcara' } = Astro.props as { chapter: string; lede?: string; essay?: keyof typeof essays };
+const { chapters } = essays[essay];
 const t = Astro.locals.t;
 const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
 const n = chapters.findIndex((c) => c.slug === chapter);
@@ -12,14 +13,14 @@ if (n < 0) throw new Error(`Unknown essay chapter "${chapter}"`);
 <article class="essay cim-band">
 	<div class="cim-wrap">
 		<p class="draft">{t('cim.essay.draft')}</p>
-		<ChapterNav chapter={chapter} where="Top" />
+		<ChapterNav essay={essay} chapter={chapter} where="Top" />
 		<header class="head">
 			<p class="cim-eyebrow">{t('cim.essay.chapter')} {n + 1}</p>
 			<p class="title" aria-hidden="true">{chapters[n].title[locale]}</p>
 			{lede && <p class="lede">{lede}</p>}
 		</header>
 		<div class="body"><slot /></div>
-		<ChapterNav chapter={chapter} where="Bottom" />
+		<ChapterNav essay={essay} chapter={chapter} where="Bottom" />
 	</div>
 </article>
 

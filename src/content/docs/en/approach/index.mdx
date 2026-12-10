@@ -1,0 +1,23 @@
+---
+title: Approach
+description: A four-chapter essay on City Information Modeling as a design-support process organised around data.
+template: splash
+pagination: false
+sidebar:
+  order: 0
+---
+
+import EssayFront from '../../../../components/essay/EssayFront.astro';
+import Diagram from '../../../../components/diagrams/Diagram.astro';
+
+<EssayFront essay="abordagem" eyebrow="Essay · the approach" title="Data at the centre of the city">
+
+City Information Modeling (CIM), as this site understands it, is a design-support process organised around data. Urban information is shared, organised and managed in a relational database management system that acts as the interoperability node between the platforms that read, analyse and write it.
+
+This reading differs from the one that treats CIM as BIM (Building Information Modeling) extended to the city. [Carcará](../tools/carcara/) is one of the tools that work inside it. The essay builds the argument in four chapters (Portuguese first; translation pending).
+
+At the centre is a single spatial database, managed by an RDBMS such as PostgreSQL with PostGIS and shared by the team. In structured, interrelated tables it holds the existing data on the urban environment and the data produced in the project: the process and the proposals. Around the database work the applications that serve formulation, generation and evaluation. The geographic information system (GIS) edits the layers, organises the input data and produces the maps used for communication. The algorithmic modeller, a visual programming interface linked to a CAD, reads the existing situation, generates alternatives with generative systems and composes the performance indicators that support evaluation. Statistical and predictive analysis makes that evaluation more robust. Finally, web applications read the existing and the produced data to communicate the results, act as a space for negotiation among the people involved and collect their impressions of the proposals.
+
+<div slot="figure"><Diagram slug="hub" /></div>
+
+</EssayFront>

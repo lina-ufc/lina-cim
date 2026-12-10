@@ -52,6 +52,7 @@
 	flex: 1 1 12rem; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem 1.5rem;
 	grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); font-size: 0.85rem; line-height: 1.3; color: var(--dg-muted);
 }
+.dg-source { flex-basis: 100%; margin: 0.75rem 0 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
 .dg-legend li { display: flex; align-items: center; gap: 0.6rem; margin: 0; }
 .dg-legend svg { flex: none; }
 
