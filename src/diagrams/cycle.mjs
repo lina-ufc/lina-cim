@@ -3,7 +3,8 @@
 // Sources: Duarte et al. (2012), fig. 1, p. 84; Moreira (2018), figs. 05 and 06, p. 69.
 // Record: docs/superpowers/plans/2026-12-08-cim-site/records/12-cycle-figure-sources.md
 // Canvas 768 x 624, grid 8. Axis x = 384; phases at y 192 (x 384) and y 304 (x 264, 504); theories at y 96 and 396;
-// split server at (384, 536); read run at x 112, update run at x 656; loop at y 592.
+// split server at (384, 536); read run at x 112, update run at x 656; read and update labels both below y 536; loop at y 592.
+// Icons (owner, 2026-12-10; spec 2026-12-10 §5.7): Phosphor tiles on the phases, icons in the database halves, marks on read/update.
 import { canvas, svg, phase, theory, splitServer, box, conn, branch, port } from '../lib/diagram/board.mjs';
 
 export const meta = {
@@ -34,8 +35,8 @@ export function draw(locale) {
 	box(c, 160, 24, 448, 440, t.env);
 	const th = (cx, cy, lines) => theory(c, cx, cy, lines);
 	const sE = th(384, 96, t.te), sF = th(264, 396, t.tf), sG = th(504, 396, t.tg);
-	const ev = phase(c, 384, 192, t.e), fo = phase(c, 264, 304, t.f), ge = phase(c, 504, 304, t.g);
-	const db = splitServer(c, 384, 536, { left: t.left, right: t.right });
+	const ev = phase(c, 384, 192, t.e, { icon: 'ranking' }), fo = phase(c, 264, 304, t.f, { icon: 'clipboard-text' }), ge = phase(c, 504, 304, t.g, { icon: 'git-fork' });
+	const db = splitServer(c, 384, 536, { left: t.left, right: t.right, icons: ['map-trifold', 'compass-tool'] });
 
 	conn(c, 'rel', port(sE, 'S'), port(ev, 'N'), { heads: 'none' });
 	conn(c, 'rel', port(sF, 'N'), port(fo, 'S'), { heads: 'none' });
@@ -43,9 +44,9 @@ export function draw(locale) {
 	conn(c, 'flow', port(fo, 'E'), port(ge, 'W'));
 	conn(c, 'flow', port(ev, 'S', -16), port(fo, 'N'), { heads: 'both', via: 248 });
 	conn(c, 'flow', port(ev, 'S', 16), port(ge, 'N'), { heads: 'both', via: 248 });
-	conn(c, 'flow', port(db, 'W'), port(ev, 'W'), { via: 112, label: t.read, labelAt: 'left' });
+	conn(c, 'flow', port(db, 'W'), port(ev, 'W'), { via: 112, label: t.read, labelAt: 'below', icon: 'download-simple' });
 	branch(c, 'flow', { x: 112, y: 336, nx: 0, ny: -1 }, port(fo, 'W'));
-	conn(c, 'flow', port(ge, 'E'), port(db, 'E'), { via: 656, label: t.update, labelAt: 'below' });
+	conn(c, 'flow', port(ge, 'E'), port(db, 'E'), { via: 656, label: t.update, labelAt: 'below', icon: 'upload-simple' });
 	conn(c, 'loop', { x: 400, y: 568, nx: 0, ny: 1 }, { x: 368, y: 568, nx: 0, ny: 1 }, { via: 592, label: t.next, labelAt: 'below' });
 	return svg(c, { h: 624, aria: t.aria });
 }

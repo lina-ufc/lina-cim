@@ -144,8 +144,8 @@ function route(a, b, via) {
 }
 
 // conn: kind is flow | out | rel | loop; heads 'end' | 'both' | 'none'. A label sits 6 units off the
-// middle of the longest run, on the side labelAt names (default: right of a vertical run, above a horizontal one).
-export function conn(c, kind, a, b, { via, heads = 'end', label, labelAt } = {}) {
+// middle of the longest run that suits labelAt (default: right of a vertical run, above a horizontal one).
+export function conn(c, kind, a, b, { via, heads = 'end', label, labelAt, icon: ic } = {}) {
 	const d = link(a, b, { via }); // throws when a lead is shorter than LEAD
 	const pts = route(a, b, via);
 	const runs = pts.slice(1).map(([x1, y1], i) => ({ kind, x0: pts[i][0], y0: pts[i][1], x1, y1 })).filter((g) => g.x0 !== g.x1 || g.y0 !== g.y1);
@@ -153,13 +153,19 @@ export function conn(c, kind, a, b, { via, heads = 'end', label, labelAt } = {})
 	const m = (k) => ` marker-${k}="url(#${c.id}-${kind})"`;
 	c.parts.push(`<path class="dg-${kind}" d="${d}"${heads === 'both' ? m('start') : ''}${heads === 'none' ? '' : m('end')} />`);
 	if (!label) return;
-	const g = runs.reduce((p, q) => (Math.hypot(q.x1 - q.x0, q.y1 - q.y0) > Math.hypot(p.x1 - p.x0, p.y1 - p.y0) ? q : p));
+	// labelAt above/below takes the longest horizontal run, left/right the longest vertical one.
+	const len = (q) => Math.hypot(q.x1 - q.x0, q.y1 - q.y0), longest = (rs) => rs.reduce((p, q) => (len(q) > len(p) ? q : p));
+	const want = labelAt === 'above' || labelAt === 'below' ? (q) => q.y0 === q.y1 : labelAt ? (q) => q.x0 === q.x1 : () => true;
+	const g = longest(runs.filter(want).length ? runs.filter(want) : runs);
 	const mx = (g.x0 + g.x1) / 2, my = (g.y0 + g.y1) / 2, size = role('dg-note')[0];
 	const at = labelAt ?? (g.x0 === g.x1 ? 'right' : 'above');
-	if (at === 'left') text(c, mx - 6, my + 0.3 * size, label, 'dg-note', { anchor: 'end' });
-	else if (at === 'right') text(c, mx + 6, my + 0.3 * size, label, 'dg-note', { anchor: 'start' });
-	else if (at === 'above') text(c, mx, my - 6 - 0.2 * size, label, 'dg-note');
-	else text(c, mx, my + 6 + 0.8 * size, label, 'dg-note');
+	const [x, y, anchor] = at === 'left' ? [mx - 6, my + 0.3 * size, 'end'] : at === 'right' ? [mx + 6, my + 0.3 * size, 'start']
+		: [mx, at === 'above' ? my - 6 - 0.2 * size : my + 6 + 0.8 * size, 'middle'];
+	text(c, x, y, label, 'dg-note', { anchor });
+	if (!ic) return;
+	// A 16-unit mark in the line colour, 4 units before the label's first letter, centred on its x-height.
+	const w = textWidth(label, 'dg-note'), x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+	icon(c, ic, x0 - 20, y - 0.3 * size - 8, 16, 'dg-icon--flow');
 }
 
 // branch: a conn that starts at a pseudo-port {x, y, nx, ny} on an existing run, so the turn is rounded.
