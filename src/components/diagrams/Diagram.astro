@@ -1,0 +1,18 @@
+---
+// A rendered figure from src/diagrams: <Diagram slug="cycle" />. Run `npm run diagram <slug>` after editing the figure.
+import Legend from './Legend.astro';
+
+const { slug } = Astro.props as { slug: string };
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const base = (p: string) => p.split('/').pop()!;
+const mods = import.meta.glob('/src/diagrams/*.mjs', { eager: true }) as Record<string, any>;
+const svgs = import.meta.glob('/src/diagrams/*.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const meta = Object.entries(mods).find(([p]) => base(p) === `${slug}.mjs`)?.[1].meta;
+const svg = Object.entries(svgs).find(([p]) => base(p) === `${slug}.${locale}.svg`)?.[1];
+if (!meta || !svg) throw new Error(`Diagram "${slug}": missing src/diagrams/${slug}.mjs or ${slug}.${locale}.svg (run npm run diagram ${slug})`);
+---
+
+<div class="dg-figure not-content">
+	<div class="dg-scroll"><Fragment set:html={svg} /></div>
+	<Legend id={meta.id} keys={meta.legend[locale]} />
+</div>
