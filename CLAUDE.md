@@ -137,3 +137,4 @@ Non-negotiable points:
 - **Verification gate:** `npm test && npm run build`.
 - **Environment:** VPN for the lab DB host; credentials only in `~/.pgpass` / `~/.pg_service.conf`; Rhino 8 + `rhinocode` for exercise work.
 - **Known constraints:** content licensed CC BY 4.0; no credentials or `.gh` files with a live `CString` committed; source-data download stays off the site until the data licence is confirmed.
+- **Diagrams:** `/diagram` skill, `.claude/skills/diagram/SKILL.md`.
