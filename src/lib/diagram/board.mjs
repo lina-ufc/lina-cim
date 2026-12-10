@@ -1,7 +1,9 @@
 // Ported from figure-system board.js at 3d1f27f; site setup only (SVG with .dg-* classes, no inline styles).
 import { readFileSync } from 'node:fs';
 import metrics from './metrics.json' with { type: 'json' };
-import { hex } from '../../components/diagrams/shapes.mjs';
+import { hex, link, port, GAP, LEAD } from '../../components/diagrams/shapes.mjs';
+
+export { port, link, GAP, LEAD };
 
 export const M = { u: 8, w: 768, fs: { title: 16, node: 15, text: 14, caps: 13, sub: 13, note: 13 } };
 
@@ -50,6 +52,11 @@ export function defs(id) {
 }
 
 export function svg(c, { h, aria, role = 'img' }) {
+	// A line may not cross a label: segments are axis-aligned, boxes grown by 2 units.
+	for (const g of c.segs)
+		for (const l of c.labels)
+			if (Math.max(g.x0, g.x1) > l.x0 - 2 && Math.min(g.x0, g.x1) < l.x1 + 2 && Math.max(g.y0, g.y1) > l.y0 - 2 && Math.min(g.y0, g.y1) < l.y1 + 2)
+				c.errors.push(`${g.kind} crosses "${l.str}"`);
 	if (c.errors.length) throw new Error(`diagram ${c.id}: ${c.errors.join('; ')}`);
 	return `<svg class="dg dg--wide" viewBox="0 0 ${M.w} ${h}" role="${role}" aria-label="${esc(aria).replace(/"/g, '&quot;')}">${defs(c.id)}${c.parts.join('')}</svg>`;
 }
@@ -118,3 +125,42 @@ export function box(c, x, y, w, h, tab, { hatch = true } = {}) {
 	}
 	return { kind: 'rect', x, y, w, h };
 }
+
+// Corner points of a link() elbow route: the same rule as shapes.mjs, so segs match the drawn path.
+function route(a, b, via) {
+	const A = [a.x, a.y], B = [b.x, b.y];
+	const horizA = a.nx !== 0, horizB = b.nx !== 0;
+	if (horizA && horizB) {
+		if (Math.abs(a.y - b.y) < 0.5) return [A, B];
+		const m = via ?? (a.x + b.x) / 2;
+		return [A, [m, a.y], [m, b.y], B];
+	}
+	if (!horizA && !horizB) {
+		if (Math.abs(a.x - b.x) < 0.5) return [A, B];
+		const m = via ?? (a.y + b.y) / 2;
+		return [A, [a.x, m], [b.x, m], B];
+	}
+	return horizA ? [A, [b.x, a.y], B] : [A, [a.x, b.y], B];
+}
+
+// conn: kind is flow | out | rel | loop; heads 'end' | 'both' | 'none'. A label sits 6 units off the
+// middle of the longest run, on the side labelAt names (default: right of a vertical run, above a horizontal one).
+export function conn(c, kind, a, b, { via, heads = 'end', label, labelAt } = {}) {
+	const d = link(a, b, { via }); // throws when a lead is shorter than LEAD
+	const pts = route(a, b, via);
+	const runs = pts.slice(1).map(([x1, y1], i) => ({ kind, x0: pts[i][0], y0: pts[i][1], x1, y1 })).filter((g) => g.x0 !== g.x1 || g.y0 !== g.y1);
+	c.segs.push(...runs);
+	const m = (k) => ` marker-${k}="url(#${c.id}-${kind})"`;
+	c.parts.push(`<path class="dg-${kind}" d="${d}"${heads === 'both' ? m('start') : ''}${heads === 'none' ? '' : m('end')} />`);
+	if (!label) return;
+	const g = runs.reduce((p, q) => (Math.hypot(q.x1 - q.x0, q.y1 - q.y0) > Math.hypot(p.x1 - p.x0, p.y1 - p.y0) ? q : p));
+	const mx = (g.x0 + g.x1) / 2, my = (g.y0 + g.y1) / 2, size = role('dg-note')[0];
+	const at = labelAt ?? (g.x0 === g.x1 ? 'right' : 'above');
+	if (at === 'left') text(c, mx - 6, my + 0.3 * size, label, 'dg-note', { anchor: 'end' });
+	else if (at === 'right') text(c, mx + 6, my + 0.3 * size, label, 'dg-note', { anchor: 'start' });
+	else if (at === 'above') text(c, mx, my - 6 - 0.2 * size, label, 'dg-note');
+	else text(c, mx, my + 6 + 0.8 * size, label, 'dg-note');
+}
+
+// branch: a conn that starts at a pseudo-port {x, y, nx, ny} on an existing run, so the turn is rounded.
+export const branch = conn;
