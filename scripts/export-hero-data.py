@@ -1,6 +1,6 @@
 """Export the animated-hero data (buildings, squares, nearest-square links) from the course DB.
 
-Read-only. Needs the lab VPN; the password comes from ~/.pgpass through libpq.
+Read-only. Lab server needs the VPN (password from ~/.pgpass through libpq); a local copy works with host=/tmp.
 Format: see src/lib/hero/data.mjs. Usage:
   conda run -n carcara python scripts/export-hero-data.py --target "host=... dbname=... user=..."
 """
@@ -9,14 +9,21 @@ import psycopg2
 
 assert sys.byteorder == "little"
 
-AREA = """
-WITH area AS (SELECT ST_Union(geom) g FROM fortaleza.bairros
-              WHERE bairro IN ('meireles','mucuripe','varjota','papicu','cais do porto')),
-o AS (SELECT round((ST_XMin(g)+ST_XMax(g))/2) ox, round((ST_YMin(g)+ST_YMax(g))/2) oy FROM area)
+# Camera rectangle: fixed origin (metres, SRID 31984) and size; W/H keep the canvas aspect (1.93).
+OX, OY, W, H = 556951, 9588462, 6000, 3108
+
+# Square fragments within 15 m are merged into one square (992 city-wide); its point is ST_PointOnSurface.
+AREA = f"""
+WITH area AS (SELECT ST_MakeEnvelope({OX - W // 2}, {OY - H // 2}, {OX + W // 2}, {OY + H // 2}, 31984) g),
+sq AS MATERIALIZED (SELECT m.geom, ST_PointOnSurface(m.geom) pt
+       FROM (SELECT ST_CollectionExtract(ST_Union(ST_MakeValid(geom)), 3) geom
+             FROM (SELECT geom, ST_ClusterDBSCAN(geom, eps := 15, minpoints := 1) OVER () cid
+                   FROM fortaleza.pracas) f GROUP BY cid) m)
 """
+PT = f"round((ST_X(pt)-{OX})*10)::int x, round((ST_Y(pt)-{OY})*10)::int y"
 
 # Rings with fewer than 4 points after snapping are dropped before ST_MakePolygon (it errors on them).
-BUILDINGS = AREA + """,
+BUILDINGS = AREA + f""",
 b AS (SELECT DISTINCT ON (e.gid) e.gid, e.geom, e.altura,
              ST_RemoveRepeatedPoints(ST_SnapToGrid(ST_ExteriorRing(d.geom), 0.1)) r
       FROM fortaleza.edificacoes e, area, LATERAL ST_Dump(e.geom) d
@@ -24,23 +31,20 @@ b AS (SELECT DISTINCT ON (e.gid) e.gid, e.geom, e.altura,
       ORDER BY e.gid, ST_Area(d.geom) DESC),
 c AS (SELECT gid, geom, altura, ST_ExteriorRing(ST_ForcePolygonCCW(ST_MakePolygon(r))) ring
       FROM b WHERE ST_NPoints(r) >= 4 AND ST_IsClosed(r)),
-res AS (SELECT c.gid, round(c.altura*10)::int h, n.gid sq, n.d,
-               (SELECT array_agg(round((CASE k WHEN 1 THEN ST_X(p.geom)-o.ox ELSE ST_Y(p.geom)-o.oy END)*10)::int
+res AS (SELECT c.gid, round(c.altura*10)::int h, n.x, n.y, n.d,
+               (SELECT array_agg(round((CASE k WHEN 1 THEN ST_X(p.geom)-{OX} ELSE ST_Y(p.geom)-{OY} END)*10)::int
                                  ORDER BY p.path[1], k)
                 FROM ST_DumpPoints(c.ring) p, generate_series(1, 2) k
                 WHERE p.path[1] < ST_NPoints(c.ring)) xy
-        FROM c, o CROSS JOIN LATERAL (SELECT p.gid, ST_Distance(c.geom, p.geom) d
-                                      FROM fortaleza.pracas p ORDER BY c.geom <-> p.geom LIMIT 1) n)
-SELECT gid, h, sq, round(d)::int, xy, (SELECT percentile_cont(0.95) WITHIN GROUP (ORDER BY d) FROM res)
+        FROM c CROSS JOIN LATERAL (SELECT {PT}, ST_Distance(c.geom, sq.geom) d
+                                   FROM sq ORDER BY ST_Distance(c.geom, sq.geom) LIMIT 1) n)
+SELECT gid, h, x, y, round(d)::int, xy, (SELECT percentile_cont(0.95) WITHIN GROUP (ORDER BY d) FROM res)
 FROM res ORDER BY gid
 """
 
-SQUARES = AREA + """
-SELECT p.gid, round((ST_X(ST_PointOnSurface(p.geom))-o.ox)*10)::int, round((ST_Y(ST_PointOnSurface(p.geom))-o.oy)*10)::int,
-       (SELECT ox FROM o), (SELECT oy FROM o)
-FROM fortaleza.pracas p, area, o
-WHERE p.gid = ANY(%s) OR ST_Intersects(area.g, ST_PointOnSurface(p.geom))
-ORDER BY p.gid
+# Merged squares whose point is inside the rectangle (the nearest squares of buildings are added in Python).
+SQUARES = AREA + f"""
+SELECT {PT} FROM sq, area WHERE ST_Intersects(area.g, pt)
 """
 
 ap = argparse.ArgumentParser()
@@ -52,26 +56,26 @@ with psycopg2.connect(a.target + " options='-c jit=off'") as con, con.cursor() a
     con.set_session(readonly=True)
     cur.execute(BUILDINGS)
     rows = cur.fetchall()
-    cur.execute(SQUARES, ([r[2] for r in rows],))
-    squares = cur.fetchall()
+    cur.execute(SQUARES)
+    squares = sorted(set(cur.fetchall()) | {(r[2], r[3]) for r in rows})   # in-rectangle plus nearest of any building
 
-index = {s[0]: i for i, s in enumerate(squares)}
+index = {s: i for i, s in enumerate(squares)}
 ringStart, xy = array.array("I", [0]), array.array("i")
 height, nearest, dist = array.array("H"), array.array("H"), array.array("H")
-for _, h, sq, d, ring, _p95 in rows:
+for _, h, sx, sy, d, ring, _p95 in rows:
     assert h > 0, "building with zero height"
     # delta-encode: first vertex absolute, the rest relative to the previous vertex of the ring
     xy.extend(ring[:2] + [ring[i] - ring[i - 2] for i in range(2, len(ring))])
     ringStart.append(len(xy) // 2)
     height.append(h)
-    nearest.append(index[sq])
+    nearest.append(index[sx, sy])
     dist.append(d)
-squareXY = array.array("i", [v for s in squares for v in (s[1], s[2])])
-origin = [int(squares[0][3]), int(squares[0][4])]
+squareXY = array.array("i", [v for s in squares for v in s])
+origin = [OX, OY]
 
 arrays = [("ringStart", "Uint32", ringStart), ("xy", "Int32", xy), ("height", "Uint16", height),
           ("nearest", "Uint16", nearest), ("dist", "Uint16", dist), ("squareXY", "Int32", squareXY)]
-head = json.dumps({"version": 2, "srid": 31984, "origin": origin, "unit": "dm", "distP95": float(rows[0][5]),
+head = json.dumps({"version": 2, "srid": 31984, "origin": origin, "unit": "dm", "distP95": float(rows[0][6]),
                    "arrays": [{"name": n, "type": t, "length": len(v)} for n, t, v in arrays]}).encode()
 head += b" " * (-(4 + len(head)) % 4)
 out = bytearray(len(head).to_bytes(4, "little") + head)
