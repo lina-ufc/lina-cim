@@ -14,14 +14,6 @@ const next = chapters[i + 1];
 
 <nav class="cnav not-content" aria-label={t(`cim.essay.nav${where}`)}>
 	{prev ? <a href={href(prev.slug)}>‹ {i} · {t('cim.essay.prev')}</a> : <span />}
-	<details>
-		<summary>{t('cim.essay.chapters')}</summary>
-		<ol>
-			{chapters.map((c, n) => (
-				<li><a href={href(c.slug)} aria-current={c.slug === chapter ? 'page' : undefined}>{n + 1} · {c.title[locale]}</a></li>
-			))}
-		</ol>
-	</details>
 	{next ? <a href={href(next.slug)} class="next">{t('cim.essay.next')} · {i + 2} ›</a> : <span />}
 </nav>
 
@@ -29,16 +21,10 @@ const next = chapters[i + 1];
 	.cnav {
 		display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
 		font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em;
+		max-width: calc(68ch + 3rem + 16rem); margin-inline: auto; padding-top: 1.5rem; border-top: 1px solid var(--cim-hairline);
 	}
 	a { color: var(--cim-magenta-deep); text-decoration: none; }
 	a:hover { color: var(--cim-magenta); }
 	a[aria-current] { color: var(--cim-ink); font-weight: 700; }
-	details { position: relative; text-align: center; }
-	summary { cursor: pointer; color: var(--cim-gray); }
-	ol {
-		position: absolute; left: 50%; transform: translateX(-50%); z-index: 2; margin: 0.4rem 0 0; padding: 0.6rem 1rem;
-		list-style: none; text-align: left; white-space: nowrap; background: var(--cim-panel); border: 1px solid var(--cim-hairline);
-	}
-	li { margin: 0.25rem 0; }
 	.next { text-align: right; }
 </style>

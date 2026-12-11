@@ -1,5 +1,6 @@
 ---
 import ChapterNav from './ChapterNav.astro';
+import { localeHref } from '../../lib/href.mjs';
 import { essays } from './chapters.mjs';
 
 const { chapter, lede, essay = 'carcara' } = Astro.props as { chapter: string; lede?: string; essay?: keyof typeof essays };
@@ -13,9 +14,15 @@ if (n < 0) throw new Error(`Unknown essay chapter "${chapter}"`);
 <article class="essay cim-band">
 	<div class="cim-wrap">
 		{essays[essay].draft && <p class="draft">{t('cim.essay.draft')}</p>}
-		<ChapterNav essay={essay} chapter={chapter} where="Top" />
 		<header class="head">
-			<p class="cim-eyebrow">{t('cim.essay.chapter')} {n + 1}</p>
+			<details class="cmenu">
+				<summary><span class="cim-eyebrow">{t('cim.essay.chapter')} {n + 1} {t('cim.essay.of')} {chapters.length}</span></summary>
+				<ol>
+					{chapters.map((c, k) => (
+						<li><a href={localeHref(import.meta.env.BASE_URL, locale, `${essays[essay].base}${c.slug}/`)} aria-current={k === n ? 'page' : undefined}><span>{k + 1}</span>{c.title[locale]}</a></li>
+					))}
+				</ol>
+			</details>
 			<p class="title" aria-hidden="true">{chapters[n].title[locale]}</p>
 			{lede && <p class="lede">{lede}</p>}
 		</header>
@@ -30,9 +37,26 @@ if (n < 0) throw new Error(`Unknown essay chapter "${chapter}"`);
 		display: inline-block; margin: 0 0 1.5rem; padding: 0.2rem 0.65rem; border: 1px solid var(--cim-orange); color: var(--cim-orange);
 		border-radius: 999px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
 	}
-	.head { max-width: 68ch; margin: 2.5rem auto 2rem; }
+	/* Chapter menu: the eyebrow opens the list of chapters, aligned with the header. */
+	.cmenu { position: relative; display: inline-block; margin: 0; padding: 0; border: 0; background: none; }
+	.cmenu summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.4rem; color: var(--cim-magenta-deep); font-size: 0.74rem; }
+	.cmenu summary::-webkit-details-marker, .cmenu summary::marker { display: none; content: ''; }
+	.cmenu summary::before { content: none !important; }
+	.cmenu summary::after { content: '▾'; transition: transform 0.2s; }
+	.cmenu[open] summary::after { transform: rotate(180deg); }
+	.cmenu ol {
+		position: absolute; left: 0; top: calc(100% + 0.6rem); z-index: 3; margin: 0; padding: 0.5rem; min-width: 20rem;
+		list-style: none; background: var(--cim-page); border: 1px solid var(--cim-hairline); border-radius: 8px;
+		box-shadow: 0 8px 24px rgb(0 0 0 / 0.08);
+	}
+	.cmenu a { display: flex; gap: 0.75rem; padding: 0.45rem 0.6rem; border-radius: 6px; color: var(--cim-ink); text-decoration: none; font-size: 0.95rem; line-height: 1.3; }
+	.cmenu a:hover { background: var(--cim-panel); }
+	.cmenu a span { font-family: var(--font-mono); color: var(--cim-gray); min-width: 1ch; }
+	.cmenu a[aria-current] { font-weight: 700; }
+	.cmenu a[aria-current] span { color: var(--cim-magenta-deep); }
+	.head { max-width: calc(68ch + 3rem + 16rem); margin: 0 auto 2rem; }
 	.title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0.8rem 0 1rem; }
-	.lede { font-size: 1.3rem; font-weight: 300; line-height: 1.45; color: var(--cim-gray); margin: 0; }
+	.lede { font-size: 1.3rem; font-weight: 300; line-height: 1.45; color: var(--cim-gray); margin: 0; max-width: 52ch; }
 	.body {
 		display: grid; grid-template-columns: minmax(0, 68ch) minmax(0, 16rem); column-gap: 3rem; justify-content: center;
 		line-height: 1.75; margin-bottom: 3rem;
