@@ -82,7 +82,14 @@ const delay = (s: number) => `animation-delay:${s}s`;
 				]);
 				const res = await fetch(dataUrl);
 				if (!res.ok) throw new Error('hero data');
-				const data = parseHeroData(await new Response(res.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+				// Some hosts send the .gz with Content-Encoding: gzip (the browser already inflated it), others do not.
+				const raw = await res.arrayBuffer();
+				const gz = new Uint8Array(raw, 0, 2);
+				const data = parseHeroData(
+					gz[0] === 0x1f && gz[1] === 0x8b
+						? await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+						: raw,
+				);
 				const scene = createHero(canvas, data, getComputedStyle(hero).getPropertyValue('--cim-panel').trim());
 				new ResizeObserver(() => scene.resize()).observe(canvas.parentElement!);
 				let t0 = 0;
