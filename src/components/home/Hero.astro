@@ -78,9 +78,11 @@ const delay = (s: number) => `animation-delay:${s}s`;
 					import('../../lib/hero/scene.mjs'),
 					import('../../lib/hero/data.mjs'),
 					import('../../lib/hero/timeline.mjs'),
-					import('../../assets/hero/fortaleza.bin?url'),
+					import('../../assets/hero/fortaleza.bin.gz?url'),
 				]);
-				const data = parseHeroData(await (await fetch(dataUrl)).arrayBuffer());
+				const res = await fetch(dataUrl);
+				if (!res.ok) throw new Error('hero data');
+				const data = parseHeroData(await new Response(res.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 				const scene = createHero(canvas, data, getComputedStyle(hero).getPropertyValue('--cim-panel').trim());
 				canvas.classList.add('on');
 				new ResizeObserver(() => scene.resize()).observe(canvas.parentElement!);
@@ -163,7 +165,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 		/* Text first, render after it in normal flow: nothing overlaps. */
 		.cim-hero { min-height: auto; display: flex; flex-direction: column; }
 		.cim-wrap { order: 1; grid-template-columns: 1fr; padding-bottom: 2rem; }
-		.render { order: 2; position: relative; width: 180%; height: auto; transform: none; }
+		.render { order: 2; position: relative; bottom: auto; left: auto; width: 180%; height: auto; transform: none; }
 		.render :global(img) { height: auto; }
 		.halo { display: none; }
 		.copy { grid-column: 1; }

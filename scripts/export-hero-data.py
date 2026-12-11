@@ -45,7 +45,7 @@ ORDER BY p.gid
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--target", required=True, help="libpq conninfo, no password")
-ap.add_argument("--out", default="src/assets/hero/fortaleza.bin")
+ap.add_argument("--out", default="src/assets/hero/fortaleza.bin.gz")
 a = ap.parse_args()
 
 with psycopg2.connect(a.target + " options='-c jit=off'") as con, con.cursor() as cur:
@@ -78,7 +78,8 @@ out = bytearray(len(head).to_bytes(4, "little") + head)
 for _, _, v in arrays:
     out += v.tobytes()
     out += b"\0" * (-len(out) % 4)
+packed = gzip.compress(bytes(out), mtime=0)  # shipped pre-gzipped: Pages does not compress octet-stream
 with open(a.out, "wb") as f:
-    f.write(out)
+    f.write(packed)
 print(f"buildings {len(rows)}\nsquares {len(squares)}\nvertices {len(xy) // 2}\n"
-      f"raw {len(out)} bytes\ngzip {len(gzip.compress(bytes(out)))} bytes")
+      f"raw {len(out)} bytes\ngzip {len(packed)} bytes")

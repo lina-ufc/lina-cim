@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync } from 'node:zlib';
 import { parseHeroData } from './data.mjs';
 
 test('hero data invariants', () => {
-  const file = readFileSync(new URL('../../assets/hero/fortaleza.bin', import.meta.url));
+  const file = gunzipSync(readFileSync(new URL('../../assets/hero/fortaleza.bin.gz', import.meta.url)));
   const d = parseHeroData(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
   const nB = d.height.length, nS = d.squareXY.length / 2;
   assert.ok(nB >= 20000 && nB <= 30000);
@@ -20,11 +20,11 @@ test('hero data invariants', () => {
   assert.equal(d.nearest.length, nB);
   assert.equal(d.dist.length, nB);
   assert.ok(d.distP95 > 0);
-  assert.ok(gzipSync(file).length < 1_000_000);
+  assert.ok(readFileSync(new URL('../../assets/hero/fortaleza.bin.gz', import.meta.url)).length < 1_000_000);
 });
 
 test('hero data: xy is decoded to absolute coordinates, rings CCW', () => {
-  const file = readFileSync(new URL('../../assets/hero/fortaleza.bin', import.meta.url));
+  const file = gunzipSync(readFileSync(new URL('../../assets/hero/fortaleza.bin.gz', import.meta.url)));
   const d = parseHeroData(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
   for (const v of d.xy) assert.ok(Math.abs(v) <= 40000);   // dm; the extent is ~5.7 x 4.9 km around the origin
   for (let r = 0; r < d.height.length; r++) {
