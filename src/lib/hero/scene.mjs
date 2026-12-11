@@ -98,6 +98,7 @@ export function createHero(canvas, data, background) {
   );
   ground.position.set(cx, 0, cz);
   ground.receiveShadow = true;
+  ground.userData.treatAsOpaque = true; // shadow-only mesh: N8AO must still give it contact AO
   scene.add(ground);
 
   // Footprints.
@@ -201,7 +202,8 @@ export function createHero(canvas, data, background) {
   ao.configuration.halfRes = true;
   ao.configuration.gammaCorrection = false; // OutputPass does the colour-space conversion
   composer.addPass(ao);
-  composer.addPass(new OutputPass());
+  const outPass = new OutputPass();
+  composer.addPass(outPass);
 
   const render = () => composer.render();
   const resize = () => {
@@ -224,6 +226,10 @@ export function createHero(canvas, data, background) {
   const dispose = () => {
     scene.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); });
     depth.dispose();
+    sun.shadow.dispose();
+    // N8AOPass has no dispose of its own (Pass.dispose is a no-op): free its targets, quads and textures.
+    for (const v of Object.values(ao)) if (typeof v?.dispose === 'function') v.dispose();
+    outPass.dispose();
     composer.dispose();
     renderer.dispose();
   };
