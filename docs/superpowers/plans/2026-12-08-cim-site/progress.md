@@ -31,6 +31,7 @@ Index and reading order: [`README.md`](README.md).
 | 10 — site-layout | `[██████████]` | 5/5 | Done 2026-12-09; merge pending |
 | 11 — carcara-essay | `[█████░░░░░]` | 3/6 | In progress; owner review on the site |
 | 12 — diagram-port | `[██████████]` | 7/7 | Done 2026-12-10; merge pending (`plan/12-diagram-port`) |
+| 13 — animated-hero | `[░░░░░░░░░░]` | 0/5 | Written 2026-12-11 |
 
 ## Plan 01 — workspace-setup
 
@@ -164,8 +165,21 @@ Branch `plan/12-diagram-port`, base `a56288d`. Spec approved 2026-12-10.
 6. ~~OK the plan 03 merge~~ — done 2026-12-08. Windows run of `npm test` unverified (plan 09 CI).
 7. Review drafted pages as they land (plan 06 onward). Drafts are flagged `rascunho — revisar`.
 
+## Plan 13 — animated-hero
+
+`[░░░░░░░░░░]` 0% — 0 of 5 tasks.
+
+Spec approved 2026-12-11. Branches (worktrees): lina-cim `plan/13-animated-hero` from `plan/12-diagram-port`; carcara `plan/13-hero-pracas` from `master`.
+
+- [ ] **Task 1**: `fortaleza.pracas` in the course DB (carcara)
+- [ ] **Task 2**: Export script and binary reader
+- [ ] **Task 3**: Timeline
+- [ ] **Task 4**: Three.js scene module
+- [ ] **Task 5**: Hero integration and browser check
+
 ## Changelog
 
+- 2026-12-11 — Plan 13 animated-hero written (5 tasks) from the approved spec `2026-12-11-animated-hero-design.md`.
 - 2026-12-10 — Plan 12 done: `cycle` figure with icons approved and on `o-processo` (PT). Old `CycleDiagram.astro` kept, unused. Next: one plan per remaining figure, starting with the hub.
 - 2026-12-10 — Plan 12 diagram-port written (7 tasks) from the approved spec `2026-12-10-diagram-skill-port-design.md`; design-system updates applied the same day (phases rounded, split hexagon, rounded branches, labels inside nodes, icons §3.1).
 
