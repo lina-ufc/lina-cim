@@ -9,10 +9,9 @@ export const RAMP = ['#d40e4d', '#d64a34', '#dd6c25', '#e39c0d', '#c0a519', '#7e
 const M = 0.1; // decimetres to metres
 // Oblique orthographic camera, north up, seen from the south at ELEVATION degrees above the horizon.
 // Desktop framing, fractions of the data rectangle: the view is spanX / zoom wide, its left edge is x of the way east, and
-// the ground point on the screen line 0.6 of the way down is y of the way south. That line is the coast: everything above it
-// is sea, so the title (x 0.55-1, y 0-0.6 of the canvas) sits over empty space while the city fills the rest. Checked
-// offline with roof heights: no building vertex in that region for canvas aspects 1.4-1.93.
-const VIEW = { zoom: 2, x: 0.02, y: 0.46 };
+// the ground point on the screen line `line` of the way down is y of the way south. Near that line is the coast, just
+// under the title's buttons: the sea above it keeps the title clear while the city fills the rest.
+const VIEW = { zoom: 2, x: 0.02, y: 0.46, line: 0.45 };
 const ELEVATION = (50 * Math.PI) / 180;
 const INK = '#1f1a17';
 
@@ -220,8 +219,8 @@ export function createHero(canvas, data, background) {
   const fit = () => {
     const narrow = globalThis.matchMedia?.('(max-width: 860px)').matches;
     const hw = (narrow ? Math.min(spanX, spanZ * sinE * camera.aspect) : spanX / VIEW.zoom) / 2, hh = hw / camera.aspect;
-    // Ground point at the screen centre; the VIEW line sits 0.1 of the height below it.
-    const mx = narrow ? cx : minX + VIEW.x * spanX + hw, mz = narrow ? cz : minZ + VIEW.y * spanZ - (0.2 * hh) / sinE;
+    // Ground point at the screen centre; the VIEW line sits (line - 0.5) of the height below it.
+    const mx = narrow ? cx : minX + VIEW.x * spanX + hw, mz = narrow ? cz : minZ + VIEW.y * spanZ - ((VIEW.line - 0.5) * 2 * hh) / sinE;
     Object.assign(camera, { left: -hw, right: hw, top: hh, bottom: -hh, near: 1, far: 2 * D });
     camera.position.set(mx, sinE * D, mz + cosE * D);
     camera.lookAt(mx, 0, mz);
