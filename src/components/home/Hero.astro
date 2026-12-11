@@ -31,8 +31,8 @@ const delay = (s: number) => `animation-delay:${s}s`;
 			fetchpriority="high"
 			alt=""
 		/>
-		<canvas class="hero3d" aria-hidden="true"></canvas>
 	</div>
+	<canvas class="hero3d" aria-hidden="true"></canvas>
 	<div class="halo"></div>
 	<div class="cim-wrap">
 		<div class="copy">
@@ -98,7 +98,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 				);
 				const scene = createHero(canvas, data, getComputedStyle(hero).getPropertyValue('--cim-panel').trim());
 				canvas.classList.add('on');
-				new ResizeObserver(() => scene.resize()).observe(canvas.parentElement!);
+				new ResizeObserver(() => scene.resize()).observe(canvas);
 				let t0 = 0;
 				const frame = (now: number) => {
 					t0 ||= now;
@@ -131,7 +131,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 	.render :global(img) { display: block; width: 100%; height: auto; }
 	.hero3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
 	.hero3d.on { opacity: 1; }
-	.cim-hero.hero-3d .render :global(picture) { visibility: hidden; }
+	.cim-hero.hero-3d .render { display: none; }
 	.halo {
 		position: absolute; inset: 0; pointer-events: none;
 		background: radial-gradient(ellipse 52% 50% at 80% 20%, var(--cim-panel) 50%, color-mix(in srgb, var(--cim-panel) 0%, transparent) 100%);
@@ -183,6 +183,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 		.cim-wrap { order: 1; grid-template-columns: 1fr; padding-bottom: 2rem; }
 		.render { order: 2; position: relative; bottom: auto; left: auto; width: 180%; height: auto; transform: none; }
 		.render :global(img) { height: auto; }
+		.hero3d { position: static; order: 2; width: 180%; height: auto; aspect-ratio: 2499 / 1295; }
 		.halo { display: none; }
 		.copy { grid-column: 1; }
 		.credit { left: 1rem; right: auto; }
