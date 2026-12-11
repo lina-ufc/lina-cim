@@ -7,6 +7,11 @@ import { N8AOPass } from 'n8ao';
 export const RAMP = ['#d40e4d', '#d64a34', '#dd6c25', '#e39c0d', '#c0a519', '#7e9d40', '#3a9572', '#067780'];
 
 const M = 0.1; // decimetres to metres
+// Desktop framing, fractions of the data rectangle: the view's bottom-left corner sits x of the way east and y of the way
+// south (so left and bottom stay filled with city) and the view is spanX / zoom wide. The view then reaches past the
+// data to the north and east, leaving sea and beige for the title in the upper right (checked offline: no footprint in
+// x 0.55-1, y 0-0.6 of the canvas for aspects 1.4-1.93).
+const VIEW = { zoom: 1, x: 0.5, y: 1 };
 const INK = '#1f1a17';
 
 
@@ -187,16 +192,18 @@ export function createHero(canvas, data, background) {
   links.frustumCulled = false;
   scene.add(links);
 
-  // Top orthographic view, north up. Cover fit: the frustum is as large as the data bbox allows with no empty band, centred on it.
+  // Top orthographic view, north up. Desktop: VIEW. Narrow screens: cover fit, as large as the data bbox allows, centred.
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 1);
   const D = 4000;
   camera.aspect = 1;
   camera.up.set(0, 0, -1);
   const fit = () => {
-    const hw = Math.min(spanX, spanZ * camera.aspect) / 2, hh = hw / camera.aspect;
+    const narrow = globalThis.matchMedia?.('(max-width: 860px)').matches;
+    const hw = (narrow ? Math.min(spanX, spanZ * camera.aspect) : spanX / VIEW.zoom) / 2, hh = hw / camera.aspect;
+    const mx = narrow ? cx : minX + VIEW.x * spanX + hw, mz = narrow ? cz : minZ + VIEW.y * spanZ - hh;
     Object.assign(camera, { left: -hw, right: hw, top: hh, bottom: -hh, near: 1, far: 2 * D });
-    camera.position.set(cx, D, cz);
-    camera.lookAt(cx, 0, cz);
+    camera.position.set(mx, D, mz);
+    camera.lookAt(mx, 0, mz);
     camera.updateProjectionMatrix();
   };
 
