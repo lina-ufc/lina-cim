@@ -12,7 +12,7 @@ if (n < 0) throw new Error(`Unknown essay chapter "${chapter}"`);
 
 <article class="essay cim-band">
 	<div class="cim-wrap">
-		<p class="draft">{t('cim.essay.draft')}</p>
+		{essays[essay].draft && <p class="draft">{t('cim.essay.draft')}</p>}
 		<ChapterNav essay={essay} chapter={chapter} where="Top" />
 		<header class="head">
 			<p class="cim-eyebrow">{t('cim.essay.chapter')} {n + 1}</p>

@@ -2,6 +2,7 @@
 export const essays = {
 	carcara: {
 		base: 'tools/carcara/ensaio/',
+		draft: true,
 		chapters: [
 			{ slug: 'a-logica', title: { 'pt-br': 'A lógica', en: 'The logic' } },
 			{ slug: 'as-consultas', title: { 'pt-br': 'As consultas', en: 'The queries' } },
