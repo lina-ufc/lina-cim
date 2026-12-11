@@ -64,7 +64,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 </div>
 
 <script>
-	// Parallax: the render scrolls at 55% of page speed, the title drifts up at 25% and fades, once the pin (if any) is over.
+	// Parallax: the render (or the 3D model) scrolls at 55% of page speed, the title drifts up at 25% and fades, once the pin (if any) is over.
 	// Off under reduced motion and below 860 px (--py/--ty/--op stay unset).
 	const hero = document.querySelector<HTMLElement>('.cim-hero')!;
 	const pin = hero.parentElement!;
@@ -177,7 +177,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 	/* Anchored 9vh below the fold edge so the title block clears the rooftops at common viewport heights. */
 	.render { position: absolute; left: 0; bottom: -9vh; width: 94%; transform: translateY(calc(var(--py, 0) * 1px)); }
 	.render :global(img) { display: block; width: 100%; height: auto; }
-	.hero3d { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; }
+	.hero3d { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; transform: translateY(calc(var(--py, 0) * 1px)); }
 	.hero3d.on { opacity: 1; }
 	.hero3d canvas, .hero3d svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 	.hero3d svg { pointer-events: none; opacity: 0; }
