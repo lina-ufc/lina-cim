@@ -84,13 +84,15 @@ const delay = (s: number) => `animation-delay:${s}s`;
 				if (!res.ok) throw new Error('hero data');
 				const data = parseHeroData(await new Response(res.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 				const scene = createHero(canvas, data, getComputedStyle(hero).getPropertyValue('--cim-panel').trim());
-				canvas.classList.add('on');
 				new ResizeObserver(() => scene.resize()).observe(canvas.parentElement!);
 				let t0 = 0;
 				const frame = (now: number) => {
 					t0 ||= now;
 					const elapsed = (now - t0) / 1000;
-					scene.update(stageValues(Math.min(elapsed, TOTAL)));
+					const v = stageValues(Math.min(elapsed, TOTAL));
+					scene.update(v);
+					// Reveal the canvas once the footprints read; until then the static render stays visible.
+					if (v.footprints > 0.3) canvas.classList.add('on');
 					if (elapsed <= TOTAL) requestAnimationFrame(frame);
 				};
 				requestAnimationFrame(frame);
