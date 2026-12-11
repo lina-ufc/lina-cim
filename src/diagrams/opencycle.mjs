@@ -1,5 +1,6 @@
 // Open cycle: formulate, generate and evaluate around one shared database, each stage branching under its
-// question to an open set of possible theories (pills; the last pill "…" keeps the set open).
+// question to an open set of choices (pills; the last pill "…" keeps the set open): problem concepts,
+// kinds of proposal, families of measure (owner, 2026-12-11).
 // Source: chapter 4 text (o-processo.mdx); arrangement from the `cycle` figure (Duarte et al., 2012, p. 84;
 // Moreira, 2018, p. 69); the opening of the cycle is our proposal, from Duarte et al. (2012, p. 88–89, 96).
 // Owner tuning (2026-12-11): src/diagrams/opencycle.notes.md.
@@ -10,8 +11,8 @@ import { canvas, svg, phase, server, option, conn, port, text } from '../lib/dia
 export const meta = {
 	id: 'n1',
 	legend: {
-		'pt-br': [['phase', 'etapa do ciclo'], ['server', 'banco compartilhado'], ['opt', 'teoria possível'], ['rel', 'escolha da teoria'], ['flow', 'fluxo de informação'], ['loop', 'volta seguinte']],
-		en: [['phase', 'cycle stage'], ['server', 'shared database'], ['opt', 'possible theory'], ['rel', 'choice of theory'], ['flow', 'information flow'], ['loop', 'next round']],
+		'pt-br': [['phase', 'etapa do ciclo'], ['server', 'banco compartilhado'], ['opt', 'escolha aberta'], ['rel', 'escolha da etapa'], ['flow', 'fluxo de informação'], ['loop', 'volta seguinte']],
+		en: [['phase', 'cycle stage'], ['server', 'shared database'], ['opt', 'open choice'], ['rel', 'choice of the stage'], ['flow', 'information flow'], ['loop', 'next round']],
 	},
 };
 
@@ -19,21 +20,21 @@ const L = {
 	'pt-br': {
 		f: 'FORMULAR', g: 'GERAR', e: 'AVALIAR',
 		qf: 'qual é o problema?', qg: 'que proposta responde?', qe: 'o que medir?', loop: 'refaz a pergunta',
-		tf: ['linguagem de padrões', 'habitabilidade', 'risco', '…'],
-		tg: ['gramática da forma', 'regra', 'desenho', '…'],
-		te: ['sintaxe espacial', 'Spacematrix', 'alcançabilidade', '…'],
+		tf: ['habitabilidade', 'risco', 'ambiência', '…'],
+		tg: ['regra', 'desenho', 'decisão', '…'],
+		te: ['configuração', 'acesso', 'densidade', '…'],
 	},
 	en: {
 		f: 'FORMULATE', g: 'GENERATE', e: 'EVALUATE',
 		qf: 'what is the problem?', qg: 'what proposal answers it?', qe: 'what to measure?', loop: 'reframes the question',
-		tf: ['pattern language', 'habitability', 'risk', '…'],
-		tg: ['shape grammar', 'rule', 'design', '…'],
-		te: ['space syntax', 'Spacematrix', 'reachability', '…'],
+		tf: ['habitability', 'risk', 'ambience', '…'],
+		tg: ['rule', 'design', 'decision', '…'],
+		te: ['configuration', 'access', 'density', '…'],
 	},
 };
 const ARIA = {
-	'pt-br': 'Ciclo aberto em triângulo: avaliar no alto, formular embaixo à esquerda e gerar embaixo à direita, em volta de um banco compartilhado ligado às três etapas. Formular leva a gerar, gerar leva a avaliar, e avaliar refaz a pergunta da volta seguinte. Cada etapa escolhe uma teoria numa lista aberta: linguagem de padrões, habitabilidade, risco e outras; gramática da forma, regra, desenho e outras; sintaxe espacial, Spacematrix, alcançabilidade e outras.',
-	en: 'Open cycle as a triangle: evaluate on top, formulate below left and generate below right, around a shared database linked to all three stages. Formulating leads to generating, generating to evaluating, and evaluating reframes the question of the next round. Each stage chooses a theory from an open list: pattern language, habitability, risk and others; shape grammar, rule, design and others; space syntax, Spacematrix, reachability and others.',
+	'pt-br': 'Ciclo aberto em triângulo: avaliar no alto, formular embaixo à esquerda e gerar embaixo à direita, em volta de um banco compartilhado ligado às três etapas. Formular leva a gerar, gerar leva a avaliar, e avaliar refaz a pergunta da volta seguinte. Cada etapa faz uma escolha numa lista aberta: formular, o conceito do problema, como habitabilidade, risco, ambiência e outros; gerar, o tipo de proposta, regra, desenho, decisão ou combinações; avaliar, a família de medidas, como configuração, acesso, densidade e forma e outras.',
+	en: 'Open cycle as a triangle: evaluate on top, formulate below left and generate below right, around a shared database linked to all three stages. Formulating leads to generating, generating to evaluating, and evaluating reframes the question of the next round. Each stage makes a choice from an open list: formulating, the concept of the problem, such as habitability, risk, ambience and others; generating, the kind of proposal, rule, design, decision or combinations; evaluating, the family of measures, such as configuration, access, density and form and others.',
 };
 
 // The cycle of the chosen arrangement (variant B, owner 2026-12-11): evaluation on top, database at the centre,
