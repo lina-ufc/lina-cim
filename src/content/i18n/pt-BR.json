@@ -120,5 +120,8 @@
   "cim.essay.publication": "Publicação",
   "cim.essay.placeholder": "diagrama em preparação",
   "cim.essay.start": "comece a ler",
+  "cim.carcara.docs": "Documentação",
+  "cim.carcara.installSum": "Copie uma pasta para o Rhino 8 e os componentes aparecem na barra do Grasshopper.",
+  "cim.carcara.setupSum": "Prepare o PostgreSQL com PostGIS e carregue os dados do curso.",
   "cim.carcara.essay": "Leia o ensaio"
 }

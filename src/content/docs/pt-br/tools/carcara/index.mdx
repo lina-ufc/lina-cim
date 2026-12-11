@@ -1,10 +1,24 @@
 ---
 title: Carcará
+description: Ensaio em três capítulos sobre o Carcará, o plugin que leva ao Grasshopper um banco de dados espacial compartilhado, e a documentação do plugin.
 template: splash
+pagination: false
 sidebar:
   order: 0
 ---
 
+import EssayFront from '../../../../../components/essay/EssayFront.astro';
 import ToolFront from '../../../../../components/ToolFront.astro';
+import logo from '../../../../../assets/carcara/logo_carcara.svg';
 
-<ToolFront id="carcara" />
+<EssayFront icon essay="carcara" eyebrow="Ensaio · a ferramenta" title="Carcará: o banco no canvas">
+
+O Carcará é um plugin para o Grasshopper que dá acesso a um banco de dados espacial compartilhado, em PostgreSQL com PostGIS. A cidade fica guardada no banco, e cada componente leva ao canvas só a parte que o desenho precisa: consulta, filtra, desenha e grava de volta.
+
+Ele trabalha dentro da [abordagem](../../approach/). O banco é o nó em que as plataformas se encontram, e o Carcará é um dos caminhos até ele, o de quem projeta no Grasshopper. O ensaio abre o plugin em três capítulos: a lógica, as consultas e o que há por dentro.
+
+<div slot="figure"><img src={logo.src} width="160" height="160" alt="Carcará" /></div>
+
+<ToolFront slot="after" id="carcara" />
+
+</EssayFront>

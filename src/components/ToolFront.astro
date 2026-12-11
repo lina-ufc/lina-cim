@@ -1,8 +1,9 @@
 ---
+// Documentation block of a tool's front page: status, version, then one card per reference page and the
+// applications built on the tool. On the Carcará front it sits under the essay's chapter cards.
 import { getEntry, getCollection } from 'astro:content';
 import { localeHref } from '../lib/href.mjs';
 import { groupCounts } from '../lib/carcara.mjs';
-import head from '../assets/carcara/logo_carcara.svg';
 import carcaraData from '../data/carcara-components.json';
 
 const { id } = Astro.props as { id: string };
@@ -11,62 +12,57 @@ const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
 const href = (path: string) => localeHref(import.meta.env.BASE_URL, locale, path);
 const tool = await getEntry('tools', id);
 if (!tool) throw new Error(`Tool "${id}" is not in the tools collection`);
-const { summary, chips } = tool.data.text[locale];
+const { chips } = tool.data.text[locale];
 // Component counts come from the vendored Carcará data; other tools have none.
 const groups = id === 'carcara' ? groupCounts(carcaraData.components) : [];
 const apps = id === 'carcara' ? (await getCollection('applications')).sort((a, b) => a.data.order - b.data.order) : [];
+const cards = id === 'carcara' ? [
+	{ path: 'tools/carcara/install/', name: t('cim.carcara.install'), sum: t('cim.carcara.installSum') },
+	{ path: 'tools/carcara/components/', name: t('cim.carcara.components'), sum: `${carcaraData.components.length} ${t('cim.tools.components')}: ${groups.map((g) => `${g.count} ${t(`cim.tools.sub.${g.subcategory}`)}`).join(' · ')}` },
+	{ path: 'setup/', name: t('cim.carcara.setup'), sum: t('cim.carcara.setupSum') },
+] : [];
 ---
 
-<header class="front not-content">
-	{id === 'carcara' && <img class="head" src={head.src} width="160" height="160" alt="Carcará" />}
+<section class="docs not-content">
+	<p class="cim-eyebrow">{t('cim.carcara.docs')}</p>
 	<p class="meta">
 		<span class="status">{t(tool.data.status === 'available' ? 'cim.tools.available' : 'cim.tools.inDevelopment')}</span>
+		{groups.length > 0 && <span class="chip">{t('cim.tool.version')} {carcaraData.pluginVersion}</span>}
 		{chips.map((c) => <span class="chip">{c}</span>)}
 	</p>
-	<p class="summary">{summary}</p>
-	{groups.length > 0 && (
-		<>
-			<p class="version">{t('cim.tool.version')} {carcaraData.pluginVersion}</p>
-			<ul class="groups">
-				{groups.map((g) => <li><strong>{g.count}</strong> {t(`cim.tools.sub.${g.subcategory}`)}</li>)}
-				<li><strong>{carcaraData.components.length}</strong> {t('cim.tools.components')}</li>
-			</ul>
-		</>
-	)}
-	{id === 'carcara' && (
-		<ul class="apps links">
-			<li><a class="link" href={href('tools/carcara/ensaio/a-logica/')}>{t('cim.carcara.essay')} →</a></li>
-			<li><a class="link" href={href('tools/carcara/install/')}>{t('cim.carcara.install')} →</a></li>
-			<li><a class="link" href={href('tools/carcara/components/')}>{t('cim.carcara.components')} →</a></li>
-			<li><a class="link" href={href('setup/')}>{t('cim.carcara.setup')} →</a></li>
-		</ul>
-	)}
+	<ul class="cards">
+		{cards.map((c) => (
+			<li><a href={href(c.path)}><span class="name">{c.name} →</span><span class="sum">{c.sum}</span></a></li>
+		))}
+	</ul>
 	{apps.length > 0 && (
 		<>
 			<h2>{t('cim.tool.apps')}</h2>
 			<ul class="apps">
-				{apps.map((a) => <li><a class="link" href={href(`applications/${a.id}/`)}>{a.data.text[locale].name}</a></li>)}
+				{apps.map((a) => <li><a href={href(`applications/${a.id}/`)}>{a.data.text[locale].name}</a></li>)}
 			</ul>
 		</>
 	)}
-</header>
+</section>
 
 <style>
-	.front { margin-bottom: 2rem; }
-	.head { float: right; width: 160px; height: auto; margin: 0 0 1rem 1.5rem; }
-	.meta { margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.docs { margin-top: clamp(3rem, 7vw, 5rem); padding-top: 2rem; border-top: 1px solid var(--cim-hairline); }
+	.meta { margin: 1rem 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 	.status, .chip {
 		font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
 		padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid var(--cim-hairline);
 	}
 	.status { border-color: var(--cim-magenta); color: var(--cim-magenta); }
-	.summary { font-size: 1.15rem; font-weight: 300; max-width: 60ch; }
-	.version { font-family: var(--font-mono); font-size: 0.8rem; color: var(--cim-gray); margin: 1.5rem 0 0.5rem; }
-	.groups, .apps { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-	.groups strong { font-size: 1.3rem; }
-	.link { color: var(--cim-magenta); font-weight: 500; text-decoration: none; }
-	.link:hover { color: var(--cim-magenta-deep); }
-	.links { margin-top: 1.25rem; }
-	@media (max-width: 860px) { .head { float: none; display: block; width: 120px; margin: 0 0 1rem; } }
-	h2 { font-size: 1.1rem; margin: 2rem 0 0.6rem; }
+	.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+	.cards a {
+		display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.25rem 1.5rem; border: 1px solid var(--cim-hairline);
+		border-radius: 6px; color: inherit; text-decoration: none; transition: border-color 0.15s;
+	}
+	.cards a:hover, .cards a:focus-visible { border-color: var(--cim-magenta); }
+	.name { font-size: 1.15rem; font-weight: 800; color: var(--cim-magenta-deep); }
+	.sum { color: var(--cim-gray); font-weight: 300; line-height: 1.5; }
+	h2 { font-size: 1.1rem; margin: 2.5rem 0 0.75rem; }
+	.apps { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+	.apps a { color: var(--cim-magenta); font-weight: 500; text-decoration: none; }
+	.apps a:hover { color: var(--cim-magenta-deep); }
 </style>

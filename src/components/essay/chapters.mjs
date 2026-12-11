@@ -4,9 +4,9 @@ export const essays = {
 		base: 'tools/carcara/ensaio/',
 		draft: true,
 		chapters: [
-			{ slug: 'a-logica', title: { 'pt-br': 'A lógica', en: 'The logic' } },
-			{ slug: 'as-consultas', title: { 'pt-br': 'As consultas', en: 'The queries' } },
-			{ slug: 'por-dentro', title: { 'pt-br': 'Por dentro', en: 'Inside' } },
+			{ slug: 'a-logica', title: { 'pt-br': 'A lógica', en: 'The logic' }, summary: { 'pt-br': 'O lugar do plugin na abordagem, por que o Grasshopper, a conexão por CString e o código lido por padrões.', en: 'Where the plug-in sits in the approach, why Grasshopper, the CString connection and the code read as patterns.' } },
+			{ slug: 'as-consultas', title: { 'pt-br': 'As consultas', en: 'The queries' }, summary: { 'pt-br': 'SQL fixo com lacunas: navegar, trazer geometria, filtrar no espaço, gravar de volta e a origem falsa.', en: 'Fixed SQL with gaps: browsing, bringing geometry, spatial filters, writing back and the false origin.' } },
+			{ slug: 'por-dentro', title: { 'pt-br': 'Por dentro', en: 'Inside' }, summary: { 'pt-br': 'A biblioteca Python, as regras das funções, da pasta ao .ghuser, os testes e a instalação.', en: 'The Python library, the rules its functions follow, from folder to .ghuser, the tests and installation.' } },
 		],
 	},
 	abordagem: {

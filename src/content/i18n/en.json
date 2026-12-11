@@ -120,5 +120,8 @@
   "cim.essay.publication": "Publication",
   "cim.essay.placeholder": "diagram in preparation",
   "cim.essay.start": "start reading",
+  "cim.carcara.docs": "Documentation",
+  "cim.carcara.installSum": "Copy one folder into Rhino 8 and the components appear on the Grasshopper toolbar.",
+  "cim.carcara.setupSum": "Set up PostgreSQL with PostGIS and load the course data.",
   "cim.carcara.essay": "Read the essay"
 }

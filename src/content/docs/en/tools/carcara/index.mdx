@@ -1,10 +1,24 @@
 ---
 title: Carcará
+description: A three-chapter essay on Carcará, the plug-in that brings a shared spatial database into Grasshopper, and the plug-in's documentation.
 template: splash
+pagination: false
 sidebar:
   order: 0
 ---
 
+import EssayFront from '../../../../../components/essay/EssayFront.astro';
 import ToolFront from '../../../../../components/ToolFront.astro';
+import logo from '../../../../../assets/carcara/logo_carcara.svg';
 
-<ToolFront id="carcara" />
+<EssayFront icon essay="carcara" eyebrow="Essay · the tool" title="Carcará: the database on the canvas">
+
+Carcará is a Grasshopper plug-in that gives access to a shared spatial database in PostgreSQL with PostGIS. The city stays in the database, and each component brings to the canvas only the part the drawing needs: it queries, filters, draws and writes back.
+
+It works within the [approach](../../approach/). The database is the node where platforms meet, and Carcará is one way to reach it, the one for people who design in Grasshopper. The essay opens the plug-in in three chapters: the logic, the queries and what is inside.
+
+<div slot="figure"><img src={logo.src} width="160" height="160" alt="Carcará" /></div>
+
+<ToolFront slot="after" id="carcara" />
+
+</EssayFront>

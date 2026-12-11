@@ -3,7 +3,8 @@
 import { localeHref } from '../../lib/href.mjs';
 import { essays } from './chapters.mjs';
 
-const { essay, eyebrow, title } = Astro.props as { essay: keyof typeof essays; eyebrow: string; title: string };
+// icon: the figure is a logo and sits between the eyebrow and the title instead of under the text.
+const { essay, eyebrow, title, icon = false } = Astro.props as { essay: keyof typeof essays; eyebrow: string; title: string; icon?: boolean };
 const t = Astro.locals.t;
 const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
 const { base, chapters } = essays[essay];
@@ -14,14 +15,15 @@ const href = (slug: string) => localeHref(import.meta.env.BASE_URL, locale, `${b
 <article class="front cim-band not-content">
 	<div class="cim-wrap">
 		{essays[essay].draft && <p class="draft">{t('cim.essay.draft')}</p>}
-		<div class:list={['top', { figure }]}>
+		<div class:list={['top', { figure, icon }]}>
 		<header>
 			<p class="cim-eyebrow">{eyebrow}</p>
+			{figure && icon && <div class="fig"><slot name="figure" /></div>}
 			<p class="title">{title}</p>
 			<div class="thesis"><slot /></div>
 			<a class="start" href={href(chapters[0].slug)}>{t('cim.essay.start')} →</a>
 		</header>
-		{figure && <div class="fig"><slot name="figure" /></div>}
+		{figure && !icon && <div class="fig"><slot name="figure" /></div>}
 		</div>
 		<ol class="chapters">
 			{chapters.map((c, n) => (
@@ -34,6 +36,7 @@ const href = (slug: string) => localeHref(import.meta.env.BASE_URL, locale, `${b
 				</li>
 			))}
 		</ol>
+		<slot name="after" />
 	</div>
 </article>
 
@@ -46,6 +49,8 @@ const href = (slug: string) => localeHref(import.meta.env.BASE_URL, locale, `${b
 	header { max-width: 68ch; margin: 2rem 0 3.5rem; }
 	/* The figure sits under the text at full width: the hub figure is a wide, 768-unit canvas. */
 	.fig { margin-bottom: 3.5rem; max-width: 52rem; }
+	.icon .fig { margin: 1.5rem 0 0.5rem; }
+	.icon .fig :global(img) { width: clamp(140px, 18vw, 220px); height: auto; display: block; }
 	.title { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 0.8rem 0 1.4rem; }
 	.thesis :global(p) { font-size: 1.25rem; font-weight: 300; line-height: 1.55; color: var(--cim-gray); margin: 0 0 1rem; }
 	.thesis :global(a) { color: var(--cim-magenta-deep); }
