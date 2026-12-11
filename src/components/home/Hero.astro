@@ -15,6 +15,12 @@ const delay = (s: number) => `animation-delay:${s}s`;
 
 <section class="cim-hero not-content">
 	<div class="render">
+		<script is:inline>
+			// With motion and WebGL2 the animation replaces the static render: hide it from first paint (the 3D script
+			// removes this class again if it fails).
+			if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2'))
+				document.currentScript.closest('.cim-hero').classList.add('hero-3d');
+		</script>
 		<Picture
 			src={render}
 			formats={['avif', 'webp']}
@@ -69,7 +75,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 	addEventListener('scroll', () => queued || ((queued = true), requestAnimationFrame(go)), { passive: true });
 	go();
 
-	// Animated 3D hero over the static render. Any failure removes the canvas and leaves the render alone.
+	// Animated 3D hero in place of the static render. Any failure removes the canvas and brings the render back.
 	const canvas = hero.querySelector<HTMLCanvasElement>('.hero3d')!;
 	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 		addEventListener('load', async () => {
@@ -91,6 +97,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 						: raw,
 				);
 				const scene = createHero(canvas, data, getComputedStyle(hero).getPropertyValue('--cim-panel').trim());
+				canvas.classList.add('on');
 				new ResizeObserver(() => scene.resize()).observe(canvas.parentElement!);
 				let t0 = 0;
 				const frame = (now: number) => {
@@ -98,13 +105,12 @@ const delay = (s: number) => `animation-delay:${s}s`;
 					const elapsed = (now - t0) / 1000;
 					const v = stageValues(Math.min(elapsed, TOTAL));
 					scene.update(v);
-					// Reveal the canvas once the footprints read; until then the static render stays visible.
-					if (v.footprints > 0.3) canvas.classList.add('on');
 					if (elapsed <= TOTAL) requestAnimationFrame(frame);
 				};
 				requestAnimationFrame(frame);
 			} catch {
 				canvas.remove();
+				hero.classList.remove('hero-3d');
 			}
 		});
 	}
@@ -125,6 +131,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 	.render :global(img) { display: block; width: 100%; height: auto; }
 	.hero3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
 	.hero3d.on { opacity: 1; }
+	.cim-hero.hero-3d .render :global(picture) { visibility: hidden; }
 	.halo {
 		position: absolute; inset: 0; pointer-events: none;
 		background: radial-gradient(ellipse 52% 50% at 80% 20%, var(--cim-panel) 50%, color-mix(in srgb, var(--cim-panel) 0%, transparent) 100%);

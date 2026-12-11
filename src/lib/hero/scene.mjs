@@ -8,9 +8,7 @@ export const RAMP = ['#d40e4d', '#d64a34', '#dd6c25', '#e39c0d', '#c0a519', '#7e
 
 const M = 0.1; // decimetres to metres
 const INK = '#1f1a17';
-// Camera frame in metres: centre (scene x, z = -north) and visible width. Chosen so the coast crosses the upper part of the
-// canvas box with the city below it, like the static render; the box aspect is fixed by the render image.
-const FRAME = { x: -1500, z: 420, width: 2400 };
+
 
 // Data (x east, y north, dm) maps to scene (x, -z) in metres; ring b spans vertices ringStart[b]..ringStart[b+1].
 
@@ -82,15 +80,16 @@ export function createHero(canvas, data, background) {
   }
   const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
   const spanX = maxX - minX, spanZ = maxZ - minZ, R = Math.hypot(spanX, spanZ) / 2 + 100;
-  const RS = 1800; // shadow box half-size: only the framed area, so texels stay ~1.8 m
 
   // Lights.
   const sun = new THREE.DirectionalLight('#fff4e6', 2.4);
-  sun.position.set(FRAME.x + 0.6 * 1.5 * RS, 0.8 * 1.5 * RS, FRAME.z + 0.5 * 1.5 * RS);
-  sun.target.position.set(FRAME.x, 0, FRAME.z);
+  // Low sun from the north-west (40 degrees up): shadows fall to the lower right and carry the depth of the plan view.
+  const SUN = (40 * Math.PI) / 180, L = 1.5 * R;
+  sun.position.set(cx - L * Math.cos(SUN) * Math.SQRT1_2, L * Math.sin(SUN), cz - L * Math.cos(SUN) * Math.SQRT1_2);
+  sun.target.position.set(cx, 0, cz);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -RS, right: RS, top: RS, bottom: -RS, near: 1, far: 4 * RS });
+  sun.shadow.mapSize.set(4096, 4096);
+  Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 4 * R });
   sun.shadow.bias = -0.0005;
   sun.shadow.normalBias = 1;
   scene.add(sun, sun.target, new THREE.HemisphereLight('#ffffff', '#c9b9a6', 1.1));
@@ -169,17 +168,17 @@ export function createHero(canvas, data, background) {
     const start = [squareXY[2 * sqi] * M, 0.3, -squareXY[2 * sqi + 1] * M];
     lp.set(start, 6 * b); lp.set(start, 6 * b + 3); le.set(end, 6 * b); le.set(end, 6 * b + 3); lt[2 * b + 1] = 1;
   }
-  const uLinks = { value: 0 };
+  const uLinks = { value: 0 }, uAlpha = { value: 1 };
   const links = new THREE.LineSegments(
     new THREE.BufferGeometry()
       .setAttribute('position', new THREE.BufferAttribute(lp, 3))
       .setAttribute('aEnd', new THREE.BufferAttribute(le, 3))
       .setAttribute('aT', new THREE.BufferAttribute(lt, 1)),
     new THREE.ShaderMaterial({
-      uniforms: { uLinks, uColor: { value: new THREE.Color(INK) } },
+      uniforms: { uLinks, uAlpha, uColor: { value: new THREE.Color(INK) } },
       vertexShader: `attribute vec3 aEnd; attribute float aT; uniform float uLinks;
         void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(mix(position, aEnd, aT * uLinks), 1.0); }`,
-      fragmentShader: 'uniform vec3 uColor; void main() { gl_FragColor = vec4(uColor, 0.5); }',
+      fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; void main() { gl_FragColor = vec4(uColor, 0.5 * uAlpha); }',
       transparent: true,
       depthTest: false, // links stay visible over roofs
       depthWrite: false,
@@ -188,15 +187,16 @@ export function createHero(canvas, data, background) {
   links.frustumCulled = false;
   scene.add(links);
 
-  // Fixed oblique orthographic camera, north up, looking from the south; FRAME.width is always the visible width.
+  // Top orthographic view, north up. Cover fit: the frustum is as large as the data bbox allows with no empty band, centred on it.
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 1);
-  const ELEVATION = (40 * Math.PI) / 180, D = 4000;
+  const D = 4000;
   camera.aspect = 1;
+  camera.up.set(0, 0, -1);
   const fit = () => {
-    const hw = FRAME.width / 2, hh = hw / camera.aspect;
+    const hw = Math.min(spanX, spanZ * camera.aspect) / 2, hh = hw / camera.aspect;
     Object.assign(camera, { left: -hw, right: hw, top: hh, bottom: -hh, near: 1, far: 2 * D });
-    camera.position.set(FRAME.x, Math.sin(ELEVATION) * D, FRAME.z + Math.cos(ELEVATION) * D);
-    camera.lookAt(FRAME.x, 0, FRAME.z);
+    camera.position.set(cx, D, cz);
+    camera.lookAt(cx, 0, cz);
     camera.updateProjectionMatrix();
   };
 
@@ -222,9 +222,11 @@ export function createHero(canvas, data, background) {
   const update = (v) => {
     footprints.material.opacity = 0.85 * v.footprints;
     uRise.value = v.rise;
-    squares.material.opacity = v.squares;
-    squares.material.size = 8 * v.squares; // CSS px (three multiplies by the pixel ratio)
+    const keep = 1 - v.fade; // squares and links fade out at the end
+    squares.material.opacity = v.squares * keep;
+    squares.material.size = 8 * v.squares * keep; // CSS px (three multiplies by the pixel ratio)
     uLinks.value = v.links;
+    uAlpha.value = keep;
     uColour.value = v.colour;
     render();
   };
