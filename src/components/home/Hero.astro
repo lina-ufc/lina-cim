@@ -32,7 +32,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 			alt=""
 		/>
 	</div>
-	<canvas class="hero3d" aria-hidden="true"></canvas>
+	<div class="hero3d" aria-hidden="true"><canvas></canvas><svg></svg></div>
 	<div class="halo"></div>
 	<div class="cim-wrap">
 		<div class="copy">
@@ -76,14 +76,18 @@ const delay = (s: number) => `animation-delay:${s}s`;
 	go();
 
 	// Animated 3D hero in place of the static render. Any failure removes the canvas and brings the render back.
-	const canvas = hero.querySelector<HTMLCanvasElement>('.hero3d')!;
+	const stage = hero.querySelector<HTMLElement>('.hero3d')!;
+	const canvas = stage.querySelector('canvas')!;
+	const labels = stage.querySelector('svg')!;
+	const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 		addEventListener('load', async () => {
 			try {
-				const [{ createHero }, { parseHeroData }, { stageValues, TOTAL }, { default: dataUrl }] = await Promise.all([
+				const [{ createHero }, { parseHeroData }, { stageValues, TOTAL }, { layoutLabels }, { default: dataUrl }] = await Promise.all([
 					import('../../lib/hero/scene.mjs'),
 					import('../../lib/hero/data.mjs'),
 					import('../../lib/hero/timeline.mjs'),
+					import('../../lib/hero/labels.mjs'),
 					import('../../assets/hero/fortaleza.bin.gz?url'),
 				]);
 				const res = await fetch(dataUrl);
@@ -97,19 +101,25 @@ const delay = (s: number) => `animation-delay:${s}s`;
 						: raw,
 				);
 				const scene = createHero(canvas, data, getComputedStyle(hero).getPropertyValue('--cim-panel').trim());
-				canvas.classList.add('on');
-				new ResizeObserver(() => scene.resize()).observe(canvas);
+				stage.classList.add('on');
+				const place = () => {
+					labels.innerHTML = layoutLabels(data, scene.squareScreen(), canvas.clientWidth, canvas.clientHeight)
+						.map((l) => `<line x1="${l.x}" y1="${l.y}" x2="${l.lx}" y2="${l.ly}"/><text x="${l.tx}" y="${l.ty}">${esc(l.text)}</text>`)
+						.join('');
+				};
+				new ResizeObserver(() => (scene.resize(), place())).observe(canvas);
 				let t0 = 0;
 				const frame = (now: number) => {
 					t0 ||= now;
 					const elapsed = (now - t0) / 1000;
 					const v = stageValues(Math.min(elapsed, TOTAL));
 					scene.update(v);
+					labels.style.opacity = String(v.labels * (1 - v.fade));
 					if (elapsed <= TOTAL) requestAnimationFrame(frame);
 				};
 				requestAnimationFrame(frame);
 			} catch {
-				canvas.remove();
+				stage.remove();
 				hero.classList.remove('hero-3d');
 			}
 		});
@@ -129,8 +139,14 @@ const delay = (s: number) => `animation-delay:${s}s`;
 	/* Anchored 9vh below the fold edge so the title block clears the rooftops at common viewport heights. */
 	.render { position: absolute; left: 0; bottom: -9vh; width: 94%; transform: translateY(calc(var(--py, 0) * 1px)); }
 	.render :global(img) { display: block; width: 100%; height: auto; }
-	.hero3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+	.hero3d { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s; }
 	.hero3d.on { opacity: 1; }
+	.hero3d canvas, .hero3d svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+	.hero3d svg { pointer-events: none; opacity: 0; }
+	.hero3d :global(line) { stroke: var(--cim-ink); stroke-width: 1; }
+	.hero3d :global(text) {
+		font: 11px/1 var(--font-mono); fill: var(--cim-ink); paint-order: stroke; stroke: var(--cim-panel); stroke-width: 3px; stroke-linejoin: round;
+	}
 	.cim-hero.hero-3d .render { display: none; }
 	.halo {
 		position: absolute; inset: 0; pointer-events: none;
@@ -183,7 +199,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 		.cim-wrap { order: 1; grid-template-columns: 1fr; padding-bottom: 2rem; }
 		.render { order: 2; position: relative; bottom: auto; left: auto; width: 180%; height: auto; transform: none; }
 		.render :global(img) { height: auto; }
-		.hero3d { position: static; order: 2; width: 180%; height: auto; aspect-ratio: 2499 / 1295; }
+		.hero3d { position: relative; inset: auto; order: 2; width: 180%; aspect-ratio: 2499 / 1295; }
 		.halo { display: none; }
 		.copy { grid-column: 1; }
 		.credit { left: 1rem; right: auto; }

@@ -1,11 +1,13 @@
 // Stage windows in seconds. Each stage eases 0 -> 1 between its start and end.
 export const STAGES = {
-  footprints: { start: 0, end: 1.5 },
-  rise: { start: 1.2, end: 4.0 },
-  squares: { start: 3.8, end: 4.8 },
-  links: { start: 4.6, end: 6.8 },
-  colour: { start: 6.4, end: 8.6 },
-  fade: { start: 8.6, end: 9.6 }, // squares and links fade out
+  outlines: { start: 0, end: 1.0 },
+  labels: { start: 0.8, end: 2.0 },
+  dots: { start: 1.8, end: 2.6 },
+  footprints: { start: 2.4, end: 3.6 },
+  links: { start: 3.4, end: 5.2 },
+  colour: { start: 5.0, end: 6.8 },
+  fade: { start: 7.0, end: 8.0 }, // dots, links and labels fade out; the outlines stay
+  rise: { start: 7.0, end: 9.6 },
 };
 
 export const TOTAL = 9.6;

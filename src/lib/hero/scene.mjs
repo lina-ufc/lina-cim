@@ -7,11 +7,13 @@ import { N8AOPass } from 'n8ao';
 export const RAMP = ['#d40e4d', '#d64a34', '#dd6c25', '#e39c0d', '#c0a519', '#7e9d40', '#3a9572', '#067780'];
 
 const M = 0.1; // decimetres to metres
-// Desktop framing, fractions of the data rectangle: the view's bottom-left corner sits x of the way east and y of the way
-// south (so left and bottom stay filled with city) and the view is spanX / zoom wide. The view then reaches past the
-// data to the north and east, leaving sea and beige for the title in the upper right (checked offline: no footprint in
-// x 0.55-1, y 0-0.6 of the canvas for aspects 1.4-1.93).
-const VIEW = { zoom: 1, x: 0.5, y: 1 };
+// Oblique orthographic camera, north up, seen from the south at ELEVATION degrees above the horizon.
+// Desktop framing, fractions of the data rectangle: the view is spanX / zoom wide, its left edge is x of the way east, and
+// the ground point on the screen line 0.6 of the way down is y of the way south. That line is the coast: everything above it
+// is sea, so the title (x 0.55-1, y 0-0.6 of the canvas) sits over empty space while the city fills the rest. Checked
+// offline with roof heights: no building vertex in that region for canvas aspects 1.4-1.93.
+const VIEW = { zoom: 2, x: 0.02, y: 0.46 };
+const ELEVATION = (50 * Math.PI) / 180;
 const INK = '#1f1a17';
 
 
@@ -67,7 +69,7 @@ export function createHero(canvas, data, background) {
   const gl = canvas.getContext('webgl2');
   if (!gl) throw new Error('WebGL2 unavailable');
 
-  const { ringStart, xy, squareXY, nearest, height } = data;
+  const { ringStart, xy, squareXY, nearest, height, sqRingStart, sqXY } = data;
   const renderer = new THREE.WebGLRenderer({ canvas, context: gl });
   renderer.setPixelRatio(Math.min(globalThis.devicePixelRatio || 1, 1.5));
   renderer.shadowMap.enabled = true;
@@ -109,13 +111,27 @@ export function createHero(canvas, data, background) {
   ground.userData.treatAsOpaque = true; // shadow-only mesh: N8AO must still give it contact AO
   scene.add(ground);
 
+  // Square outlines: ink lines plus a faint tint on the ground.
+  const ol = [], fill = [];
+  for (let r = 0; r + 1 < sqRingStart.length; r++) {
+    const s0 = sqRingStart[r], n = sqRingStart[r + 1] - s0;
+    const pt = (i) => [sqXY[2 * (s0 + (i % n))] * M, -sqXY[2 * (s0 + (i % n)) + 1] * M];
+    for (let i = 0; i < n; i++) ol.push(pt(i)[0], 0.12, pt(i)[1], pt(i + 1)[0], 0.12, pt(i + 1)[1]);
+    const contour = Array.from({ length: n }, (_, i) => new THREE.Vector2(pt(i)[0], -pt(i)[1]));
+    for (const tri of THREE.ShapeUtils.triangulateShape(contour, [])) for (const i of tri) fill.push(pt(i)[0], 0.08, pt(i)[1]);
+  }
+  const geom = (a) => new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(a, 3));
+  const outlineLines = new THREE.LineSegments(geom(ol), new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0, depthWrite: false }));
+  const outlineFill = new THREE.Mesh(geom(fill), new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  scene.add(outlineLines, outlineFill);
+
   // Footprints.
   const fp = [];
   for (let b = 0; b + 1 < ringStart.length; b++) {
     const s = ringStart[b], n = ringStart[b + 1] - s;
     for (let i = 0; i < n && n >= 3; i++) {
       const p = s + i, q = s + ((i + 1) % n);
-      fp.push(xy[2 * p] * M, 0.05, -xy[2 * p + 1] * M, xy[2 * q] * M, 0.05, -xy[2 * q + 1] * M);
+      fp.push(xy[2 * p] * M, 0.15, -xy[2 * p + 1] * M, xy[2 * q] * M, 0.15, -xy[2 * q + 1] * M);
     }
   }
   const footprints = new THREE.LineSegments(
@@ -128,7 +144,7 @@ export function createHero(canvas, data, background) {
   const uRise = { value: 0 }, uColour = { value: 0 }, uRamp = { value: RAMP.map((c) => new THREE.Color(c)) };
   const heightGlsl = (s) => s
     .replace('#include <common>', '#include <common>\nattribute float aHeight;\nattribute float aDist;\nuniform float uRise;\nvarying float vDist;')
-    .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y *= aHeight * uRise;\nvDist = aDist;');
+    .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y = transformed.y * aHeight * uRise + 0.1;\nvDist = aDist;');
   const material = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, metalness: 0 });
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, { uRise, uColour, uRamp });
@@ -147,6 +163,7 @@ export function createHero(canvas, data, background) {
   buildings.customDepthMaterial = depth;
   buildings.castShadow = buildings.receiveShadow = true;
   buildings.frustumCulled = false; // the shader moves vertices well above the bounding box
+  buildings.visible = false; // shown with the footprints, flat until the rise
   scene.add(buildings);
 
   // Squares.
@@ -180,9 +197,13 @@ export function createHero(canvas, data, background) {
       .setAttribute('aEnd', new THREE.BufferAttribute(le, 3))
       .setAttribute('aT', new THREE.BufferAttribute(lt, 1)),
     new THREE.ShaderMaterial({
-      uniforms: { uLinks, uAlpha, uColor: { value: new THREE.Color(INK) } },
-      vertexShader: `attribute vec3 aEnd; attribute float aT; uniform float uLinks;
-        void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(mix(position, aEnd, aT * uLinks), 1.0); }`,
+      uniforms: { uLinks, uAlpha, uRise, uColor: { value: new THREE.Color(INK) } },
+      // The building end follows the roof: it sits on the ground until the rise.
+      vertexShader: `attribute vec3 aEnd; attribute float aT; uniform float uLinks; uniform float uRise;
+        void main() {
+          vec3 e = vec3(aEnd.x, aEnd.y * uRise + 0.1, aEnd.z);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(mix(position, e, aT * uLinks), 1.0);
+        }`,
       fragmentShader: 'uniform vec3 uColor; uniform float uAlpha; void main() { gl_FragColor = vec4(uColor, 0.5 * uAlpha); }',
       transparent: true,
       depthTest: false, // links stay visible over roofs
@@ -192,26 +213,29 @@ export function createHero(canvas, data, background) {
   links.frustumCulled = false;
   scene.add(links);
 
-  // Top orthographic view, north up. Desktop: VIEW. Narrow screens: cover fit, as large as the data bbox allows, centred.
+  // Desktop: VIEW. Narrow screens: cover fit, as large as the data bbox allows, centred.
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 1);
-  const D = 4000;
+  const D = 4000, sinE = Math.sin(ELEVATION), cosE = Math.cos(ELEVATION);
   camera.aspect = 1;
-  camera.up.set(0, 0, -1);
   const fit = () => {
     const narrow = globalThis.matchMedia?.('(max-width: 860px)').matches;
-    const hw = (narrow ? Math.min(spanX, spanZ * camera.aspect) : spanX / VIEW.zoom) / 2, hh = hw / camera.aspect;
-    const mx = narrow ? cx : minX + VIEW.x * spanX + hw, mz = narrow ? cz : minZ + VIEW.y * spanZ - hh;
+    const hw = (narrow ? Math.min(spanX, spanZ * sinE * camera.aspect) : spanX / VIEW.zoom) / 2, hh = hw / camera.aspect;
+    // Ground point at the screen centre; the VIEW line sits 0.1 of the height below it.
+    const mx = narrow ? cx : minX + VIEW.x * spanX + hw, mz = narrow ? cz : minZ + VIEW.y * spanZ - (0.2 * hh) / sinE;
     Object.assign(camera, { left: -hw, right: hw, top: hh, bottom: -hh, near: 1, far: 2 * D });
-    camera.position.set(mx, D, mz);
+    camera.position.set(mx, sinE * D, mz + cosE * D);
     camera.lookAt(mx, 0, mz);
     camera.updateProjectionMatrix();
   };
 
   const composer = new EffectComposer(renderer);
   const ao = new N8AOPass(scene, camera, 1, 1);
-  ao.configuration.aoRadius = 20;
-  ao.configuration.intensity = 3;
-  ao.configuration.halfRes = true;
+  // World-unit radius for metre-scale blocks: dark bases and narrow streets, full resolution.
+  ao.configuration.aoRadius = 25;
+  ao.configuration.distanceFalloff = 1;
+  ao.configuration.intensity = 5;
+  ao.configuration.denoiseRadius = 12;
+  ao.configuration.halfRes = false;
   ao.configuration.gammaCorrection = false; // OutputPass does the colour-space conversion
   composer.addPass(ao);
   const outPass = new OutputPass();
@@ -226,12 +250,25 @@ export function createHero(canvas, data, background) {
     fit();
     render();
   };
+  // CSS px (x, y per square point) relative to the canvas, for the HTML name tags.
+  const squareScreen = () => {
+    const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1, out = new Float32Array(squareXY.length), p = new THREE.Vector3();
+    camera.updateMatrixWorld();
+    for (let i = 0; i < out.length / 2; i++) {
+      p.set(sq[3 * i], sq[3 * i + 1], sq[3 * i + 2]).project(camera);
+      out[2 * i] = ((p.x + 1) / 2) * w; out[2 * i + 1] = ((1 - p.y) / 2) * h;
+    }
+    return out;
+  };
   const update = (v) => {
+    outlineLines.material.opacity = 0.9 * v.outlines;
+    outlineFill.material.opacity = 0.1 * v.outlines;
     footprints.material.opacity = 0.85 * v.footprints;
+    buildings.visible = v.footprints > 0;
     uRise.value = v.rise;
-    const keep = 1 - v.fade; // squares and links fade out at the end
-    squares.material.opacity = v.squares * keep;
-    squares.material.size = 8 * v.squares * keep; // CSS px (three multiplies by the pixel ratio)
+    const keep = 1 - v.fade; // dots, links and labels fade out before the rise
+    squares.material.opacity = v.dots * keep;
+    squares.material.size = 8 * v.dots * keep; // CSS px (three multiplies by the pixel ratio)
     uLinks.value = v.links;
     uAlpha.value = keep;
     uColour.value = v.colour;
@@ -249,6 +286,6 @@ export function createHero(canvas, data, background) {
   };
 
   resize();
-  update({ footprints: 0, rise: 0, squares: 0, links: 0, colour: 0 });
-  return { update, resize, dispose };
+  update({ outlines: 0, footprints: 0, dots: 0, links: 0, colour: 0, fade: 0, rise: 0 });
+  return { update, resize, dispose, squareScreen };
 }
