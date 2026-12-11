@@ -12,19 +12,20 @@ assert sys.byteorder == "little"
 # Camera rectangle: fixed origin (metres, SRID 31984) and size; W/H keep the canvas aspect (1.93).
 OX, OY, W, H = 556951, 9588462, 5800, 3004
 
-# Square fragments within 15 m are merged into one square (992 city-wide); its point is ST_PointOnSurface
-# (x, y in dm from the origin) and its name the distinct fragment names, largest fragment first.
+# One URBIFOR square per name and neighbourhood (quadrant pieces of one square share both); its point is ST_PointOnSurface (x, y in dm from the origin) and its name
+# the popular name (nome_pop), else the official one; placeholders ("sem informação", "Sem Denominação") are no name.
 AREA = f"""
 WITH area AS (SELECT ST_MakeEnvelope({OX - W // 2}, {OY - H // 2}, {OX + W // 2}, {OY + H // 2}, 31984) g),
-cl AS MATERIALIZED (SELECT geom, nome, ST_Area(geom) a, ST_ClusterDBSCAN(geom, eps := 15, minpoints := 1) OVER () cid
-                    FROM fortaleza.pracas),
+n AS (SELECT gid, geom, bairro, regexp_replace(coalesce(
+              CASE WHEN nome_pop !~* '^(sem informa|$)' THEN trim(nome_pop) END,
+              CASE WHEN nome !~* '(sem denomina|^$)' THEN trim(nome) END), ' \(Quadrante \d\)$', '') nm
+      FROM fortaleza.pracas),
 sq AS MATERIALIZED (
   SELECT m.geom, ST_PointOnSurface(m.geom) pt,
          round((ST_X(ST_PointOnSurface(m.geom))-{OX})*10)::int x, round((ST_Y(ST_PointOnSurface(m.geom))-{OY})*10)::int y,
-         (SELECT string_agg(t.nome, ' / ' ORDER BY t.a DESC, t.nome)
-          FROM (SELECT nullif(trim(f.nome), '') nome, max(f.a) a FROM cl f WHERE f.cid = m.cid GROUP BY 1) t
-          WHERE t.nome IS NOT NULL) names
-  FROM (SELECT cid, ST_CollectionExtract(ST_Union(ST_MakeValid(geom)), 3) geom FROM cl GROUP BY cid) m)
+         m.nm names
+  FROM (SELECT nm, ST_CollectionExtract(ST_Union(ST_MakeValid(geom)), 3) geom FROM n
+        GROUP BY coalesce(nm, gid::text), bairro, nm) m)
 """
 
 # Rings with fewer than 4 points after snapping are dropped before ST_MakePolygon (it errors on them).

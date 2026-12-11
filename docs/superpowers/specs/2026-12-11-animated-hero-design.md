@@ -60,10 +60,13 @@ hand-made file. The owner cleared the geometry for the browser on 2026-12-11.
 - Buildings: `fortaleza.edificacoes` (footprint; height in `altura`, metres, present on every row).
 - Neighbourhoods: `fortaleza.bairros`, used only to clip the extent.
 - Public squares: not in the course today. They are added as a new course table
-  `fortaleza.pracas` from the SEFIN GeoServer WFS layer `AEROLEVANTAMENTO:PRACAS_2023` ("Praças -
-  2023": 3,362 polygons, EPSG:31984, attributes `NOME` and `CLASSE`), through
+  `fortaleza.pracas` from the URBIFOR 2019 layer "Praças e Áreas Verdes - Praças de Fortaleza"
+  (Fortaleza em Mapas; 484 polygons, reprojected to EPSG:31984, attributes `nome`, `nome_pop`,
+  `bairro`, `area`), through
   `tools/setup_course_db.py` in the carcara repo (committed there, per the two-repo rule). The table
-  is useful to the course on its own. A square's point is `ST_PointOnSurface` of its polygon.
+  is useful to the course on its own. Pieces sharing a name and neighbourhood (the four quadrants of
+  Praça Portugal) are one square; its name is `nome_pop`, else `nome`, with the placeholders
+  "sem informação" and "Sem Denominação" read as no name. A square's point is `ST_PointOnSurface`.
 
 ### 5.2 Extent
 
@@ -121,8 +124,8 @@ summary ".../postgis-3.index.bc"`).
 ## 8. Decisions
 
 None open. Resolved on 2026-12-11: extent (five neighbourhoods, §5.2); database access (existing `~/.pgpass` entry, user `eugenio_moreira`);
-heights (`altura`); squares source (SEFIN `PRACAS_2023`, chosen by the assistant at the owner's
-request).
+heights (`altura`); squares source (URBIFOR 2019, chosen by the owner on 2026-12-11 over SEFIN `PRACAS_2023`, whose
+polygons split each square into fragments).
 
 ## 9. Out of scope
 
