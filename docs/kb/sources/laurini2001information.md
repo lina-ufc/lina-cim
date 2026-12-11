@@ -1,0 +1,25 @@
+---
+citekey: laurini2001information
+zotero: unknown
+pdf: none
+type: book
+pages: not recorded
+---
+
+# Laurini (2001)
+
+LAURINI, R. (2001). Title to confirm. [Full reference to confirm in Zotero; the synthesis note gives only author, year and, where shown, title.]
+
+Minimal card: cited by the author's papers, no page-cited claim recorded yet.
+
+## Excerpts
+
+No page-cited excerpt recorded yet.
+
+## Analysis
+
+- Idea used (synthesis note §3): ISUP: governance, controlled and informational subsystems (via Le Moigne); holistic, with participation. Cited in: P2017.
+
+## Used in
+
+- Analysis: `docs/notes/cim-view-synthesis.md` (§3 table of references the author leans on).

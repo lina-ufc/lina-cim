@@ -1,6 +1,6 @@
 ---
 title: O processo
-description: O projeto urbano em ciclos de formulação, geração e avaliação, abertos a teorias diversas, em torno do banco compartilhado.
+description: Um quadro metodológico para o projeto urbano em torno do banco compartilhado, com três perguntas, formular, gerar e avaliar, e teorias abertas.
 template: splash
 pagination: false
 sidebar:
@@ -14,139 +14,43 @@ import Note from '../../../../components/essay/Note.astro';
 import Publication from '../../../../components/essay/Publication.astro';
 import { localeHref } from '../../../../lib/href.mjs';
 
-<Essay essay="abordagem" chapter="o-processo" lede="O projeto é pensado em ciclos de formulação, geração e avaliação. Cada etapa é uma pergunta, e as teorias que a respondem mudam com o problema. O banco é o lugar em que as etapas se encontram.">
+<Essay essay="abordagem" chapter="o-processo" lede="Propomos um quadro metodológico para o projeto urbano apoiado em dados. Três perguntas o organizam: formular, gerar e avaliar. Cada uma fixa o que a sua resposta deixa no banco compartilhado e deixa aberta a teoria que a produz.">
 
-## O ciclo de projeto
+## Três perguntas e um banco
 
-O capítulo anterior tratou do que o banco guarda no CIM. Este trata do que se faz com ele ao projetar. Nosso ponto de partida é o modelo City Induction, que divide o projeto urbano em três submodelos, representados na figura <a href={localeHref(import.meta.env.BASE_URL, 'pt-br', 'approach/dois-sentidos/#formular-gerar-avaliar')}>Formular, gerar, avaliar</a>, no capítulo 2. A formulação deriva um programa a partir do contexto, a geração produz planos urbanos que atendem ao programa e a avaliação analisa, compara e ordena as alternativas.
+O capítulo anterior tratou do que o banco guarda no CIM. Este trata do que se faz com ele ao projetar. Propomos que o processo de apoio ao projeto se organize por três perguntas. Formular: qual é o problema aqui, e o que contaria como resposta adequada? Gerar: que tipo de proposta responde a ele, e que alternativas vale comparar? Avaliar: o que medir em cada alternativa para compará-la com o que foi pedido, com a cidade existente e com as demais, e o que a comparação diz?
 
-<Note>
-
-Duarte et al. (2012, p. 79–83).
-
-</Note>
-
-Os três submodelos se repetem em ciclos. O desenvolvimento urbano compõe vários ciclos de formulação, geração e avaliação distribuídos no tempo e na escala. A mesma ideia aparece na descrição do projeto como negociação entre análise, síntese e avaliação, sem ordem fixa, em que a síntese deve mobilizar as três tanto quanto possível.
+Cada pergunta fixa o que a sua resposta deve deixar no banco compartilhado. A teoria e as ferramentas que produzem a resposta ficam abertas. As três são perguntas, e não etapas: voltam em todas as escalas, e qualquer uma delas pode abrir o ciclo. Partimos do ciclo de formulação, geração e avaliação do City Induction, apresentado na figura <a href={localeHref(import.meta.env.BASE_URL, 'pt-br', 'approach/dois-sentidos/#formular-gerar-avaliar')}>Formular, gerar, avaliar</a>, no capítulo 2. A generalização é nossa. O projeto como negociação entre análise, síntese e avaliação, sem ordem obrigatória, já aparece em Lawson.
 
 <Note>
 
-Duarte et al. (2012, p. 101); Beirão (2012, p. 39).
+Duarte et al. (2012, p. 79–83, 101); Lawson (2006 apud Beirão, 2012, p. 39, 75).
 
 </Note>
 
-No City Induction, cada submodelo se apoia numa teoria. A formulação usa a linguagem de padrões de Alexander et al. (1977 apud Duarte et al., 2012, p. 80), uma rede de soluções recorrentes de projeto ligadas entre si, da escala da região à do detalhe. A geração usa gramáticas de forma, regras que transformam formas passo a passo (Stiny; Gips, 1972 apud Duarte et al., 2012, p. 80), e gramáticas de descrição (Stiny, 1981 apud Duarte et al., 2012, p. 80). A avaliação parte da sintaxe espacial de Hillier (1984 apud Duarte et al., 2012, p. 81), que mede a configuração da rede de espaços, e da teoria da forma urbana sustentável. A ideia de padrão volta no ensaio do Carcará, em [O código lido por padrões](../../tools/carcara/ensaio/a-logica/#o-código-lido-por-padrões).
-
-Os próprios autores tratam essas teorias como escolhas. Duarte et al. (2012) escrevem que o modelo de formulação depende dos paradigmas sobre os quais é construído, e que acrescentar ou retirar padrões ajusta a linguagem a outro contexto ou ao modelo de cidade que o projetista prefere. Na avaliação, os critérios e os pesos também podem ser escolhidos.
+As três perguntas cobrem as etapas do planejamento descritas no capítulo 1. Formular é identificar o problema e definir objetivos. Gerar é produzir as alternativas. Avaliar é apoiar a escolha e, depois da obra, monitorar. Só a implementação fica fora: o processo de apoio ao projeto termina numa escolha informada.
 
 <Note>
 
-Duarte et al. (2012, p. 80–81, 88–89, 96).
+Moreira e Andrade (2018, p. 12009–12011).
 
 </Note>
 
-Nós tomamos essa abertura como princípio. O ciclo fixa, em cada etapa, uma pergunta, e deixa aberta a teoria que a responde. Formular é perguntar qual é o problema e o que contaria como resposta adequada. Gerar é perguntar que tipo de proposta responde a ele. Avaliar é perguntar o que medir para comparar as propostas com o que a formulação pediu. A linguagem de padrões, as gramáticas de forma e a sintaxe espacial passam a ser uma combinação entre muitas possíveis. As seções seguintes percorrem as três perguntas e o leque de respostas que cada uma admite.
-
-## Formular: do contexto ao problema
-
-Formular é formalizar um problema a partir de uma leitura do contexto. Os problemas de planejamento são indomáveis, no sentido de Rittel e Webber (1973 apud Batty, 2007, p. 25), e não têm formulação definitiva. A formulação faz parte do projeto, portanto: é refeita a cada ciclo, e cada tipo de problema pede a sua.
+Uma operação é comum às três perguntas: medir. O mesmo indicador, calculado pela mesma função sobre o mesmo tipo de objeto, é uma leitura quando roda sobre a cidade existente, uma avaliação quando roda sobre uma proposta e é confrontado com o que se pediu, e um monitoramento quando roda sobre a cidade já transformada. O que separa a análise da avaliação é o valor de comparação e o julgamento.
 
 <Note>
 
-Rittel e Webber (1973 apud Batty, 2007, p. 25).
+Gil e Duarte (2008, p. 261); Nourian (2016, p. 61).
 
 </Note>
 
-O que uma formulação entrega pode ser descrito de modo geral. A estrutura de avaliação do City Induction desce das dimensões do problema às questões urbanas, aos critérios, aos indicadores, com método de cálculo e unidade, e aos valores de referência, que dizem que desempenho se espera em cada indicador. Formular é escolher, antes de medir, o recorte do problema, as questões, os critérios e esses valores.
+Em cada pergunta há duas escolhas abertas, de natureza diferente. Na formulação, o conceito que nomeia o problema e a fonte do que se considera adequado. Na geração, o objeto proposto e o meio de produzir alternativas. Na avaliação, o aspecto da cidade que se mede e aquilo com que a medida é comparada. O City Induction é um percurso por essas escolhas: um programa composto a partir de um repertório de padrões, planos gerados por gramáticas de forma e de descrição, e uma avaliação pela configuração da rede e pela forma urbana sustentável. A história do próprio projeto mostra as escolhas mudando enquanto as perguntas ficavam. A formulação implementada apoiou-se em ontologias e em normas de equipamentos, a geração passou das gramáticas à modelagem paramétrica, e a revisão das ferramentas de avaliação concluiu que nenhuma basta e que convém combiná-las.
 
 <Note>
 
-Duarte et al. (2012, p. 96).
+Duarte et al. (2012, p. 79–83); Montenegro (2015, p. 119–121, 163–164); Beirão e Duarte (2018, p. 237); Gil (2016, p. 94–96).
 
 </Note>
-
-A teoria que orienta essa escolha muda com o problema. A linguagem de padrões serve a quem compõe um programa a partir de um repertório de soluções recorrentes. Nos assentamentos precários, o problema pode ser formulado como habitabilidade, e a formulação, como uma classificação em três grupos: quem já tem as condições mínimas de moradia, quem pode alcançá-las com alguma intervenção e quem precisa ser reassentado. No risco, a formulação decompõe o problema em perigo, exposição e vulnerabilidade, de cuja interação resulta o risco (IPCC, 2014). Na preservação do patrimônio edificado, o que se protege é a ambiência do bem, a relação dele com o entorno, e a formulação precisa dizer que aspectos dessa relação contam, como o acesso visual ao bem e o equilíbrio entre ele e as edificações ao redor. No conforto ambiental, o problema se formula pelo clima e pelas condições que a forma urbana deve assegurar, como o sombreamento e a ventilação natural.
-
-<Note>
-
-IPCC (2014, p. 5).
-
-</Note>
-
-A lista segue aberta. Em todos os casos, a formulação entrega o mesmo tipo de coisa: um recorte, critérios e valores de referência. No banco, ela ocupa o esquema do processo de projeto descrito no capítulo anterior, e pode ser revista sem que os dados do contexto mudem.
-
-## Avaliar: o que a formulação pede
-
-A avaliação merece atenção, porque é a etapa mais fácil de confundir com outra. Gil e Duarte (2008) distinguem análise de avaliação: um número produzido por uma ferramenta de análise só adquire sentido diante de um programa, de normas e de parâmetros de referência. Avaliar exige, além disso, uma saída quantitativa, que possa alimentar a geração e os relatórios, e uma saída qualitativa, de retorno visual ao projetista. Em City Induction a avaliação foi concebida para ocorrer no início do projeto, com informação limitada, e devolver resultados enquanto as alternativas ainda mudam.
-
-<Note>
-
-Gil e Duarte (2008, p. 257, 261); Duarte et al. (2012, p. 95, 99).
-
-</Note>
-
-Se avaliar é confrontar medidas com o que foi pedido, as medidas decorrem da formulação, e o leque de métodos é tão aberto quanto o de problemas. A sintaxe espacial mede a configuração da rede de espaços, como a integração das vias. Os indicadores do Spacematrix descrevem a densidade por três medidas de base, a intensidade construída (FSI), a ocupação do solo (GSI) e a densidade da rede (N), das quais derivam a altura média (L) e a espaciosidade (OSR). A alcançabilidade mede a acessibilidade na escala do lote: traça pela malha viária o percurso mais curto entre o lote e os destinos de uma classe, como escolas ou pontos de ônibus, e o compara com a distância adequada àquela classe. Medidas de visibilidade dizem quanto de um bem se vê a partir dos espaços públicos, e indicadores de conforto, como a radiação solar e a ventilação, dizem como a forma urbana responde ao clima.
-
-<Note>
-
-Berghauser Pont e Haupt (2023, p. 89, 96–97); Cavalcante et al. (2022, p. 300–301).
-
-</Note>
-
-Nenhum método basta sozinho. Ye e van Nes (2014) observam que nenhum dá um quadro completo das propriedades espaciais do ambiente construído, e combinam num SIG a sintaxe espacial, o Spacematrix e um índice de mistura de usos. A combinação depende, de novo, do que a formulação pediu.
-
-<Note>
-
-Ye e van Nes (2014, p. 98).
-
-</Note>
-
-Berghauser Pont e Haupt (2023) definem o desempenho como a combinação das propriedades objetivas dadas pela densidade com padrões que dependem do contexto. Os desempenhos, para os autores, são negociáveis e permitem formular a tarefa de projeto com mais precisão. A avaliação devolve, assim, algo à formulação: o que se mede ajuda a refazer a pergunta no ciclo seguinte.
-
-<Note>
-
-Berghauser Pont e Haupt (2023, p. 207).
-
-</Note>
-
-Os indicadores de densidade calculados durante o projeto mostram a divisão de trabalho: a parte determinada do problema é recalculada a cada gesto e devolvida ao projetista, e a parte indeterminada continua com ele.
-
-<Note>
-
-Beirão, Nourian e Mashhoodi (2011, p. 281); Beirão e Duarte (2018, p. 237).
-
-</Note>
-
-## Gerar: regra, desenho, decisão
-
-A geração depende do tipo de proposta que o problema pede. No City Induction, gerar é produzir planos, e as gramáticas de forma são o meio. Beirão e Duarte (2018) lembram que as gramáticas têm outros usos: servem à análise e à síntese, funcionam como dispositivos regulatórios, que mantêm os novos projetos dentro dos limites de um domínio, e servem à predição.
-
-<Note>
-
-Beirão e Duarte (2018, p. 225).
-
-</Note>
-
-Quando a proposta é uma regulação, o que se gera é a regra, e a forma urbana vem depois, construída por muitos agentes ao longo do tempo. Os códigos baseados na forma partem dessa ideia: em lugar do controle de usos e de intensidades, regulam a forma para antever o ambiente construído (Zhang; Schnabel, 2016). Em Beirão e Duarte (2018), as regras geradas pelo algoritmo voltam ao banco como uma tabela, sujeita a análise. Gerar a regra permite simular, antes de aprová-la, a cidade que ela produziria.
-
-<Note>
-
-Zhang e Schnabel (2016, p. 33–34); Beirão e Duarte (2018, p. 234).
-
-</Note>
-
-Quando a proposta é uma mudança física, o que se gera é o desenho: o traçado de uma via nova, o alargamento de outra, um reservatório, uma praça, a substituição de edificações. Há ainda propostas de outra natureza, como o perímetro de uma área de intervenção, a ordem de prioridade das obras ou a escolha de quem reassentar e para onde. Os tipos se combinam, e um plano de urbanização traz obras, regras e prioridades.
-
-O que o ciclo pede da geração é o mesmo em todos os casos: que cada alternativa fique registrada no banco, em seu próprio esquema, para que a avaliação a leia e a compare com as demais.
-
-<Note>
-
-Gil, Almeida e Duarte (2011, p. 145–146).
-
-</Note>
-
-## Um esquema aberto
-
-O resultado é um esquema de pensamento, mais do que um método. As três perguntas ficam, e as respostas mudam com o problema e se combinam. Uma formulação de habitabilidade pode ser avaliada pela alcançabilidade e pelos indicadores de densidade, e respondida com uma regulação por tecido e com obras pontuais. A ambiência do patrimônio pode ser medida pela visibilidade e respondida com regras para a forma do entorno. Um problema de risco pode pedir, ao mesmo tempo, uma obra e uma restrição de ocupação. Os ciclos se repetem no tempo e na escala, e o que se aprende ao avaliar volta a formular o problema. O banco é o que permite que as três etapas, feitas com teorias e ferramentas diferentes, falem dos mesmos objetos.
 
 <Panel wide id="ciclo-aberto" eyebrow="Processo" title="Ciclo aberto" alt="Avaliar no alto, formular e gerar embaixo, em volta do banco compartilhado ligado às três etapas; avaliar refaz a pergunta da volta seguinte. De cada etapa saem ramos para as teorias possíveis.">
 
@@ -155,19 +59,254 @@ De cada etapa saem ramos para as teorias que podem responder à sua pergunta; o 
 <div slot="diagram"><Diagram slug="opencycle" source="Fonte: elaboração nossa, a partir de Duarte et al. (2012, p. 84, 88–89, 96) e Moreira (2018, p. 69)." /></div>
 </Panel>
 
+## Formular: o enunciado do problema
+
+Os problemas de planejamento são indomáveis, no sentido de Rittel e Webber, e não têm formulação definitiva. A formulação faz parte do projeto: é refeita a cada ciclo, e cada tipo de problema pede a sua.
+
+<Note>
+
+Rittel e Webber (1973 apud Batty, 2007, p. 25).
+
+</Note>
+
+Formular faz duas coisas. Enquadra, isto é, diz o que conta como adequado. E lê, isto é, mede a cidade existente com os indicadores que o enquadramento escolheu. A ordem entre as duas é livre: uma leitura pode sugerir o enquadramento, e um enquadramento decide o que vale a pena ler. Montenegro descreve a formulação em duas fases, a reunião de estratégias, normas e dados do contexto e a elaboração de propostas, com retorno à comunidade e aos especialistas. Nourian defende a análise que vem antes e orienta o projeto.
+
+<Note>
+
+Montenegro (2015, p. 73–74); Nourian (2016, p. 64).
+
+</Note>
+
+O produto da formulação é um enunciado, gravado no esquema do processo de projeto. Ele reúne o recorte do problema, isto é, a área e os objetos envolvidos; os critérios; os indicadores, cada um com método de cálculo e unidade; e o valor de comparação de cada indicador, isto é, o valor diante do qual uma medida diz algo. A estrutura desce das dimensões do problema às questões, aos critérios, aos indicadores e a esses valores. No City Induction, os parâmetros de desempenho já resultam da formulação, que fixa o programa com metas de desempenho, e os pesos dos indicadores entram na etapa de formulação. Mantemos esse lugar e acrescentamos o registro do papel e da fonte de cada valor.
+
+<Note>
+
+Gil (2016, p. 78); Duarte et al. (2012, p. 97); Gil e Duarte (2008, p. 258–259); Gil, Almeida e Duarte (2011, p. 148–149).
+
+</Note>
+
+Acrescentamos três partes ao enunciado. A primeira é a unidade de decisão, o objeto sobre o qual algo será decidido: a moradia, o lote, o trecho de via, a quadra. Ela muitas vezes difere do objeto sobre o qual o indicador é medido, e o banco precisa guardar a relação entre os dois. A segunda é a margem de ação: o que pode mudar, quem pode mudá-lo e o que fica fixo. É o campo que a geração recebe. No City Induction, o equivalente são os parâmetros que a formulação fixa e que o projetista pode refazer. A terceira é a linha de base, os indicadores medidos na cidade existente.
+
+<Note>
+
+Duarte et al. (2012, p. 94); Beirão (2012, p. 124–126).
+
+</Note>
+
+Escolher o problema, os critérios e os valores é um julgamento, e pertence a quem negocia o plano, moradores incluídos. O cálculo contribui com a linha de base e mostra o que cada valor candidato implicaria antes de ser adotado: quantas moradias ficariam abaixo de um mínimo, que trecho deixaria de ser alcançável. Com o banco compartilhado, o valor de comparação se negocia com as suas consequências à vista.
+
+As teorias de formulação se distinguem pela fonte do que se considera adequado. Um repertório trata o problema como situação recorrente, com soluções já julgadas boas. A linguagem de padrões, escolha do City Induction, é desse tipo, e serve quando se conhece o tipo de lugar e a tarefa é compor um programa. Quando há um direito em jogo, a fonte é uma norma que fixa o que toda unidade deve atender, e o produto da formulação é uma classificação das unidades. Um modelo do fenômeno decompõe o problema em fatores, como o risco em perigo, exposição e vulnerabilidade, o que ajuda quando cada fator responde a uma alavanca diferente. Se nenhuma norma dá um número, o lugar pode ser situado diante de outros do mesmo tipo. E há problemas em que a legitimidade do valor importa mais que a sua precisão: aí o adequado é o que as pessoas afetadas aceitam, e a fonte é a negociação.
+
+<Note>
+
+Duarte et al. (2012, p. 80, 88–89); IPCC (2014, p. 5); Gil (2016, p. 48, 78).
+
+</Note>
+
+As fontes se combinam, e a maioria das formulações usa duas ou três. A escolha depende do que a formulação precisa sustentar, um direito, uma qualidade, um nível de segurança; de quem precisa aceitar o valor; dos dados disponíveis na unidade de decisão; e da escala da pergunta. Os conceitos que nomeiam o problema variam do mesmo modo. Nos assentamentos precários, o problema pode ser formulado como habitabilidade. No risco, como a interação entre perigo, exposição e vulnerabilidade. Na preservação do patrimônio edificado, como a ambiência do bem, a relação dele com o entorno, que inclui o acesso visual ao bem e o equilíbrio entre ele e as edificações ao redor. No conforto ambiental, pelo clima e pelas condições que a forma urbana deve assegurar, como o sombreamento e a ventilação natural.
+
+## Gerar: regra, desenho, decisão
+
+A geração recebe o enunciado, sobretudo a margem de ação e os valores de comparação, lidos como requisitos, e devolve alternativas. Cada alternativa fica registrada de modo que os indicadores da formulação possam ser calculados sobre ela exatamente como foram sobre a cidade existente. O que significa registrar depende do objeto proposto.
+
+Um desenho é um estado modificado da cidade: o traçado de uma via nova, o alargamento de outra, um reservatório, uma praça, a substituição de edificações. Ocupa um esquema próprio, com a estrutura do contrato descrito no capítulo 3. Uma regra é uma tabela no esquema do processo de projeto. Ela não tem forma própria: define um espaço de formas admissíveis, e o plano é uma instância dele. Para ser avaliada, a regra precisa de um ou mais estados que ela permitiria, cada um num esquema como qualquer desenho. Os códigos baseados na forma partem dessa ideia: regulam a forma para antever o ambiente construído, e gerar a regra permite simular, antes de aprová-la, a cidade que ela produziria. Uma decisão, como o perímetro de uma área de intervenção, a ordem de prioridade das obras ou a escolha de quem reassentar e para onde, é uma seleção ou um atributo sobre objetos que já existem, e não acrescenta geometria. Os tipos se combinam: um plano de urbanização traz obras, regras e prioridades, e um desenho que remove moradias é também uma decisão.
+
+<Note>
+
+Gil, Almeida e Duarte (2011, p. 145–146); Beirão e Duarte (2018, p. 234); Beirão (2012, p. 36–38); Zhang e Schnabel (2016, p. 33–34).
+
+</Note>
+
+Com cada alternativa vai a sua receita: os parâmetros e a sequência de regras que a produziram, para que possa ser refeita e variada.
+
+<Note>
+
+Beirão (2012, p. 125).
+
+</Note>
+
+O projetista escolhe o objeto da proposta e quais alternativas diferem na estrutura. O cálculo as detalha, as varia e mantém atualizada, a cada gesto, a parte determinada do problema. Uma proposta desenhada à mão vale tanto quanto uma gerada; o quadro pede dela apenas o registro. Uma proposta pode também vir primeiro, como gerador primário, e obrigar a formulação a se ajustar.
+
+<Note>
+
+Harris e Batty (1993, p. 195); Beirão, Nourian e Mashhoodi (2011, p. 281); Darke (1979 apud Beirão, 2012, p. 39).
+
+</Note>
+
+O meio de produzir alternativas é a segunda escolha. O projetista pode desenhar diretamente, com o sistema apenas registrando e medindo, o que basta quando o problema é sobretudo indeterminado ou as alternativas são poucas. Na variação paramétrica, ele fixa a estrutura e explora os parâmetros, com retorno imediato. Um sistema de regras, como as gramáticas de forma, escolha do City Induction, transforma um estado passo a passo dentro de uma linguagem, e convém quando a proposta deve permanecer num domínio reconhecível ou quando o produto é ele mesmo um conjunto de regras. A busca seleciona entre muitos candidatos por uma função objetivo, e só cabe quando os objetivos são poucos, calculáveis e acordados. Na simulação de muitos agentes, a forma resulta de atores que respondem a uma regra ao longo do tempo, como acontece quando outros construirão a forma. Por fim, a seleção escolhe objetos existentes por uma consulta, um limiar ou uma ordenação, e é o meio natural quando a proposta é uma decisão.
+
+<Note>
+
+Beirão e Duarte (2018, p. 225, 237); Duarte et al. (2012, p. 82, 98); Montenegro (2015, p. 122–123).
+
+</Note>
+
+A escolha do meio depende do objeto proposto, de quanto do problema é determinado, de se as alternativas devem diferir na estrutura ou só nos parâmetros, de quem produzirá a forma final e de se as pessoas que discutirão as alternativas conseguem acompanhar como elas surgiram. Montenegro prefere, por isso, uma boa solução ajustável interativamente a uma solução ótima rígida, com pequenas mudanças nos dados produzindo pequenas mudanças no resultado.
+
+<Note>
+
+Montenegro (2015, p. 119–120).
+
+</Note>
+
+## Avaliar: medir, comparar, julgar
+
+Gil e Duarte distinguem análise de avaliação: um número produzido por uma ferramenta de análise só adquire sentido diante de um programa, de normas e de parâmetros de referência. Avaliar soma, portanto, três coisas: a medida, o valor de comparação e o julgamento. A avaliação recebe o enunciado, a linha de base e as alternativas, e deve acontecer cedo, com informação limitada, devolvendo resultados enquanto as alternativas ainda mudam.
+
+<Note>
+
+Gil e Duarte (2008, p. 260–261); Duarte et al. (2012, p. 95, 99).
+
+</Note>
+
+O que a avaliação devolve ao banco tem cinco partes: o valor de cada indicador, por alternativa e por unidade de decisão; a distância desse valor ao valor de comparação; a diferença em relação à linha de base; uma comparação entre as alternativas, mantida como perfil por critério, e não reduzida a uma nota única; e o registro do julgamento, isto é, que alternativa segue e que critérios ou valores foram revistos ao ver os resultados. A diferença em relação à linha de base inclui o custo da mudança: o que a alternativa remove, desloca ou demole, medido como diferença entre a proposta e o contrato.
+
+<Note>
+
+Gil (2016, p. 80).
+
+</Note>
+
+Medir se calcula. Pesar os critérios e escolher se faz entre pessoas, em discussão. Só parte do que importa é medida, e o julgamento discricionário permanece mesmo com um sistema completo.
+
+<Note>
+
+Nourian (2016, p. 61, 111); Harris e Batty (1993, p. 195); Moreira (2018, p. 125).
+
+</Note>
+
+As medidas se agrupam pela parte da cidade que leem. A configuração lê a rede de espaços como grafo; a sintaxe espacial, escolha do City Induction, mede por exemplo a integração das vias. O acesso lê a rede, os destinos e uma distância tida como adequada: a alcançabilidade traça pela malha viária o percurso mais curto entre o lote e os destinos de uma classe, como escolas ou pontos de ônibus, e o compara com a distância adequada àquela classe. A densidade e a forma leem o volume construído, os lotes e a rede: os indicadores do Spacematrix partem de três medidas de base, a intensidade construída (FSI), a ocupação do solo (GSI) e a densidade da rede (N), das quais derivam a altura média (L) e a espaciosidade (OSR). A visibilidade lê a forma tridimensional vista dos espaços públicos, e diz quanto de um bem se vê. O clima lê a forma sob o sol e o vento, como a radiação solar e a ventilação. O uso lê as atividades nos lotes, e as pessoas, quem mora onde e em que condição. O custo da mudança lê a diferença entre a proposta e a cidade existente.
+
+<Note>
+
+Duarte et al. (2012, p. 81); Cavalcante et al. (2022, p. 300–301); Berghauser Pont e Haupt (2023, p. 89, 96–97).
+
+</Note>
+
+Uma medida entra na avaliação quando responde a um critério da formulação; sem isso, é análise sem avaliação. Precisa chegar à unidade de decisão e ser calculável sobre uma proposta: indicadores de resultado, que dependem de pesquisas ou de monitoramento, não o são. O custo decide a sua posição no ciclo: algumas medidas se atualizam a cada gesto, outras esperam uma rodada à parte. A unidade deve ser legível por quem não é especialista, como minutos de caminhada. A medida descreve o que uma forma permite, e não prevê o que acontecerá nela. Nenhum método dá o quadro completo das propriedades espaciais do ambiente construído, e por isso as medidas se combinam, de acordo com o que a formulação pediu.
+
+<Note>
+
+Gil e Duarte (2008, p. 261); Gil (2016, p. 80, 91); Beirão (2012, p. 234); Nourian (2016, p. 32, 67); Ye e van Nes (2014, p. 98).
+
+</Note>
+
+## O que atravessa as três perguntas
+
+Seis princípios atravessam as três perguntas e as ligam.
+
+A pergunta é fixa; a teoria e a fronteira entre as etapas são escolhas. Onde termina uma pergunta e começa a outra se decide caso a caso. Montenegro deixou a geometria e a acessibilidade fora da formulação porque pertenciam à geração; outro problema pode pedir o contrário.
+
+<Note>
+
+Montenegro (2015, p. 122).
+
+</Note>
+
+Uma medida, três posições. Sobre a cidade existente, antes de qualquer proposta, medir alimenta a formulação e orienta o que se vai propor. Sobre as propostas, alimenta a comparação e volta à geração e à formulação. Depois da transformação, monitora e abre o ciclo seguinte. A leitura da cidade existente pode também alimentar a geração diretamente, quando tipos encontrados no tecido existente se tornam padrões para o projeto novo.
+
+<Note>
+
+Nourian (2016, p. 64); Gil (2016, p. 111, 193); Duarte et al. (2012, p. 95, 99).
+
+</Note>
+
+Todo valor de comparação tem um papel e uma fonte, e os dois ficam registrados. Gil separa os valores de referência, que vêm de casos semelhantes, das metas, que vêm de uma visão normativa. Um terceiro papel é o mínimo, a condição mínima aceitável, que toda unidade deve atender e que classifica as unidades, enquanto os outros dois ordenam alternativas. Um valor se julga diante de lugares do mesmo tipo e na escala da pergunta, e deve trazer a sua evidência. Os valores se negociam e mudam quando as propostas aparecem: a definição desses valores pode ficar presa num círculo com o programa, e os desempenhos, para Berghauser Pont e Haupt, são negociáveis e permitem formular a tarefa de projeto com mais precisão. No banco, isso pede uma fonte em cada valor e uma versão em cada formulação.
+
+<Note>
+
+Gil (2016, p. 48, 78); Beirão (2012, p. 42); Berghauser Pont e Haupt (2023, p. 207).
+
+</Note>
+
+Os ciclos se aninham, e qualquer pergunta pode abrir um deles. O desenvolvimento urbano compõe vários ciclos de formulação, geração e avaliação distribuídos no tempo e na escala. O ciclo também ocorre dentro de um único gesto de projeto, que reconhece uma situação, gera e verifica o resultado. O que um ciclo escolhe passa a fazer parte do que o seguinte formula.
+
+<Note>
+
+Duarte et al. (2012, p. 101); Beirão (2012, p. 111).
+
+</Note>
+
+O cálculo fica com a parte determinada; o julgamento fica com o resto, e tem lugar em cada pergunta. Na formulação, a escolha dos critérios e dos valores. Na geração, a escolha do tipo de proposta e das alternativas estruturais. Na avaliação, a ponderação e a escolha. Os indicadores de densidade calculados durante o projeto mostram essa divisão: a parte determinada do problema é recalculada a cada gesto e devolvida ao projetista, e a parte indeterminada continua com ele. Por isso a máquina não fecha o laço entre gerar e avaliar, e o modelo informa, como pedia o capítulo 1, em lugar de predizer.
+
+<Note>
+
+Harris e Batty (1993, p. 195); Beirão, Nourian e Mashhoodi (2011, p. 281); Nourian (2016, p. 62).
+
+</Note>
+
+As perguntas se encontram no banco, sobre os mesmos objetos. As teorias podem diferir de uma etapa a outra só se falam dos mesmos objetos: o que a formulação entrega é a condição de que a geração parte. O contrato do capítulo 3 é esse vocabulário comum. Cada teoria acrescenta leituras, atributos e tabelas derivadas a objetos compartilhados, sem duplicá-los, e o mesmo objeto pode precisar de mais de uma representação ao longo do processo, como grafo, como mapa e como geometria. Tudo o que uma pergunta produz é dado com ligação de volta. Cada formulação é guardada com as suas versões e com a formulação de que deriva. Cada indicador é definido uma vez, com método e unidade, e roda sobre a cidade existente e sobre qualquer proposta. Cada valor de comparação traz o seu papel e a sua fonte. Cada alternativa aponta para a formulação que responde e guarda a receita que a produziu. Cada resultado aponta para a sua alternativa, o seu indicador e o seu valor de comparação, e cada escolha fica registrada com o que revisou. Essa cadeia permite que um ciclo posterior, ou outro participante, reabra uma decisão. Ela responde às quatro exigências do capítulo 1: guardar dados para a descrição, sustentar a comparação entre alternativas, admitir revisão a cada volta e ser compartilhado por quem negocia o plano.
+
+<Note>
+
+Beirão (2012, p. 87); Gil (2016, p. 221–222); Nourian (2016, p. 65, 93, 95).
+
+</Note>
+
+<Panel wide id="leitura-e-gravacao" eyebrow="Banco de dados" title="As perguntas leem e gravam no mesmo banco" alt="Formular, gerar e avaliar no alto, sobre um banco em camadas: fontes, contrato e leituras à esquerda; propostas e processo à direita. Formular lê as leituras e grava o enunciado no processo; gerar lê o enunciado e grava alternativas nas propostas; avaliar lê as propostas e grava os resultados no processo.">
+
+Cada pergunta lê e grava camadas do mesmo banco. As fontes passam pelo tratamento e formam o contrato; as leituras são vistas sobre ele. Formular mede a cidade existente pelas leituras e grava o enunciado no processo. Gerar parte do enunciado e grava alternativas nas propostas, cada uma com a estrutura do contrato. Avaliar mede as propostas, lê os valores de comparação e grava os resultados no processo.
+
+<div slot="diagram"><Diagram slug="readwrite" source="Fonte: elaboração nossa; os esquemas do processo e das propostas partem de Gil, Almeida e Duarte (2011, p. 145–150)." /></div>
+</Panel>
+
+## Diante de um problema novo
+
+O quadro se usa como uma sequência de perguntas. Na formulação: o que está em jogo, e para quem? Sobre que objeto algo será decidido, sobre que objeto se pode medir, e como os dois se relacionam no banco? O que contaria como adequado: para cada critério, que indicador, com que método e unidade, que valor, em que papel e de que fonte? O que pode mudar, quem pode mudá-lo e o que fica fixo? Medida hoje, onde está a cidade existente?
+
+Na geração: a resposta é uma regra, um desenho, uma decisão, ou uma combinação? Por que meio surgirão as alternativas, e em que elas diferem? Como cada alternativa se registra para que a leitura da cidade existente possa ser repetida sobre ela?
+
+Na avaliação: que medidas acompanham cada gesto, quais pedem uma rodada à parte, e quais não se calculam sobre uma proposta? Comparadas com o quê: o valor pedido, a cidade existente, as outras alternativas, lugares comparáveis? Quanto cada alternativa custa no que remove ou desloca? Quem julga, e o que volta: um ajuste da proposta ou uma revisão do problema?
+
+Tome-se um assentamento precário hipotético, e a pergunta de quem pode permanecer como está, quem precisa de obras e quem precisa ser reassentado. A formulação nomeia o problema como habitabilidade: as condições mínimas da moradia e do acesso a ela. A unidade de decisão é a moradia, ou o seu lote. Parte dos indicadores se mede no trecho de via, como a largura, a extensão dos becos sem saída e a distância a uma via larga, e parte no lote, como a ocupação e a área livre; o banco precisa da relação entre trecho e lote. Os valores de comparação são mínimos, tirados da literatura sobre urbanização de assentamentos e ajustados com os moradores, que veem quantas moradias cada valor candidato deixa abaixo dele. São duas fontes, a norma e a negociação, e um papel, o mínimo. A margem de ação diz que o traçado das vias pode mudar, que moradias podem ser removidas e que as áreas onde não se pode construir ficam fixas. A leitura mede os indicadores no assentamento existente, e as unidades acima de todos os mínimos formam o primeiro grupo.
+
+Para as unidades abaixo de algum mínimo, a geração propõe alternativas de obras mínimas: alargar esta via, abrir aquela ligação. O objeto é o desenho, e cada alternativa traz uma decisão, as moradias removidas para dar lugar à obra. Cada uma ocupa o seu esquema. A avaliação calcula os mesmos indicadores sobre cada alternativa, na mesma unidade, e depois o custo da mudança: quantas moradias cada alternativa remove. As unidades que atingem os mínimos em alguma alternativa formam o segundo grupo. As que não os atingem em nenhuma, ou que estão nas áreas fixas, formam o terceiro. Quantas remoções são aceitáveis para quantas unidades levadas acima do mínimo não se calcula: discute-se, com o mapa e as contagens à vista.
+
+A classificação em três grupos é, assim, o resultado de um ciclo completo, e é uma decisão. Ela formula três ciclos seguintes, cada um com outro objeto. Para o primeiro grupo, uma regra: parâmetros por tecido, como lote mínimo, área livre mínima e número de pavimentos, avaliada sobre os estados que permitiria e contra os mesmos mínimos, para que a regulação não devolva abaixo deles as unidades que protege. Para o segundo, um desenho, na escala da via e da quadra, com critérios mais finos. Para o terceiro, uma decisão sobre onde reassentar, cuja formulação trata do que a mudança não pode retirar, como o acesso aos destinos que a família Outros problemas hipotéticos mudam o objeto da proposta e o lugar da avaliação no ciclo. Suponha-se um bem tombado num bairro em transformação. A proposta seria uma regra para a forma do entorno, e cada regra alternativa se avaliaria sobre o entorno construído até o máximo que ela permite, comparado com o estado atual. Os lotes cuja substituição alterasse as medidas de visibilidade seriam os que compõem o entorno, e a avaliação produziria, ela mesma, uma proposta: o perímetro. Numa encosta ocupada e sujeita a deslizamentos, a decomposição do risco em perigo, exposição e vulnerabilidade já distribuiria as alavancas: obras agiriam sobre o perigo, restrições de ocupação e reassentamento sobre a exposição, melhorias nas edificações sobre a vulnerabilidade, e a formulação avisaria à geração que a resposta seria mista. Num bairro novo em clima quente e úmido, a medida de conforto seria uma simulação lenta demais para acompanhar cada gesto, e a decisão seria em que ponto do ciclo a avaliação roda. A lista de problemas, de propostas e de medidas segue aberta.gue aberta.
+
+<Note>
+
+IPCC (2014, p. 5).
+
+</Note>
+
+## O que vem do City Induction, e o que muda
+
+Do City Induction mantemos as três perguntas e os ciclos no tempo e na escala. As ferramentas que os autores construíram trabalharam cada uma o seu módulo: a formulação como sistema de informação geográfica apoiado em ontologias, a geração como ferramenta de projeto autônoma, a avaliação como revisão de ferramentas e de indicadores. A ligação entre os módulos foi proposta por uma ontologia comum e por um banco que serviria de ponte entre os três.
+
+<Note>
+
+Montenegro (2015, p. 17); Beirão (2012, p. 31, 108); Gil (2016, p. 46).
+
+</Note>
+
+Mudamos quatro coisas. As perguntas passam a se encontrar no banco, onde no City Induction se encontravam pela ontologia comum; a arquitetura de Beirão, Montenegro e Arrobas já punha o banco no centro do processo. Cada valor de comparação ganha papel e fonte registrados, e cada formulação, as suas versões. A medição é uma operação em três posições, leitura, avaliação e monitoramento. E o leque de problemas e de propostas se abre: além do plano físico, a regra e a decisão; além do programa, a habitabilidade, o risco, a ambiência e o conforto, e os que vierem.
+
+<Note>
+
+Beirão, Montenegro e Arrobas (2012, p. 1127).
+
+</Note>
+
 <Publication>
 
 - BATTY, M. *Complexity in city systems: understanding, evolution, and design*. London: UCL Centre for Advanced Spatial Analysis, 2007. (CASA Working Paper, 117).
 - BEIRÃO, J. N. *CItyMaker: designing grammars for urban design*. Tese (Doutorado), Delft University of Technology, Delft, 2012.
-- BEIRÃO, J.; NOURIAN, P.; MASHHOODI, B. Parametric urban design: an interactive sketching system for shaping neighborhoods. In: eCAADe CONFERENCE, 29., 2011, Ljubljana. *Respecting fragile places*. Ljubljana: University of Ljubljana, Faculty of Architecture, 2011. p. 279–287.
 - BEIRÃO, J. N.; DUARTE, J. P. Generic grammars for design domains. *Artificial Intelligence for Engineering Design, Analysis and Manufacturing*, v. 32, n. 2, p. 225–239, 2018. DOI 10.1017/S0890060417000452.
+- BEIRÃO, J. N.; MONTENEGRO, N.; ARROBAS, P. City information modelling: parametric urban models including design support data. In: CONFERÊNCIA INTERNACIONAL DA REDE PORTUGUESA DE MORFOLOGIA URBANA (PNUM), 2012, Lisboa. *Actas* [...]. Lisboa: ISCTE-IUL, 2012. p. 1122–1134.
+- BEIRÃO, J.; NOURIAN, P.; MASHHOODI, B. Parametric urban design: an interactive sketching system for shaping neighborhoods. In: eCAADe CONFERENCE, 29., 2011, Ljubljana. *Respecting fragile places*. Ljubljana: University of Ljubljana, Faculty of Architecture, 2011. p. 279–287.
 - BERGHAUSER PONT, M.; HAUPT, P. *Spacematrix: space, density and urban form*. Ed. rev. Delft: TU Delft OPEN Publishing, 2023. DOI 10.59490/mg.38.
 - CAVALCANTE, T. S.; CARDOSO, D. R.; MOREIRA, E.; ALEXANDRINO, J. V. M.; FIUZA, R. F. City information modeling (CIM) applied to urban planning: the urban indicator of reachness. In: CONGRESO DE LA SOCIEDAD IBEROAMERICANA DE GRÁFICA DIGITAL (SIGRADI), 26., 2022, Lima. *Blucher Design Proceedings*. São Paulo: Blucher, 2023. p. 297–308. DOI 10.5151/sigradi2022-sigradi2022_210.
 - DUARTE, J. P.; BEIRÃO, J. N.; MONTENEGRO, N.; GIL, J. City Induction: a model for formulating, generating, and evaluating urban designs. In: ARISONA, S. M. et al. (ed.). *Digital urban modeling and simulation*. Berlin: Springer, 2012. p. 79–104. (Communications in Computer and Information Science, 242).
+- GIL, J. *Urban modality: modelling and evaluating the sustainable mobility of urban areas in the city-region*. Tese (Doutorado), Delft University of Technology, Delft, 2016.
 - GIL, J.; ALMEIDA, J.; DUARTE, J. P. The backbone of a City Information Model (CIM): implementing a spatial data model for urban design. In: eCAADe CONFERENCE, 29., 2011, Ljubljana. *Respecting fragile places*. Ljubljana: University of Ljubljana, Faculty of Architecture, 2011. p. 143–150.
 - GIL, J.; DUARTE, J. P. Towards an urban design evaluation framework: integrating spatial analysis techniques in the parametric urban design process. In: eCAADe CONFERENCE, 26., 2008, Antwerp. *Architecture in computro*. Antwerp, 2008. p. 257–264.
+- HARRIS, B.; BATTY, M. Locational models, geographic information and planning support systems. *Journal of Planning Education and Research*, v. 12, n. 3, p. 184–198, 1993. DOI 10.1177/0739456X9301200302.
 - IPCC. Summary for policymakers. In: FIELD, C. B. et al. (ed.). *Climate change 2014: impacts, adaptation, and vulnerability. Part A: global and sectoral aspects. Contribution of Working Group II to the Fifth Assessment Report of the Intergovernmental Panel on Climate Change*. Cambridge: Cambridge University Press, 2014. p. 1–32.
+- MONTENEGRO, N. F. S. C. *CityPlan: contributo para o desenvolvimento de uma metodologia e ferramenta computacional para apoio ao desenho urbano*. Tese (Doutorado em Urbanismo), Faculdade de Arquitetura, Universidade de Lisboa, Lisboa, 2015.
 - MOREIRA, E. *Modelando a percepção: o ambiente do patrimônio cultural edificado na regulação da forma urbana*. Dissertação (Mestrado em Arquitetura e Urbanismo e Design), Programa de Pós-Graduação em Arquitetura, Urbanismo e Design, Universidade Federal do Ceará, Fortaleza, 2018. Orientador: Daniel Ribeiro Cardoso; coorientador: José Nuno Dinis Cabral Beirão.
+- MOREIRA, E.; ANDRADE, D. Construção e cidade: diferenças ontológicas na elaboração de um conceito de CIM. In: ENCONTRO DA ASSOCIAÇÃO NACIONAL DE PESQUISA E PÓS-GRADUAÇÃO EM ARQUITETURA E URBANISMO (ENANPARQ), 5., 2018, Salvador. *Anais* [...]. Salvador: FAUFBA, 2018. v. 8, p. 12003–12021.
+- NOURIAN, P. *Configraphics: graph theoretical methods for design and analysis of spatial configurations*. Tese (Doutorado), Delft University of Technology, Delft, 2016.
 - YE, Y.; NES, A. van. Quantitative tools in urban morphology: combining space syntax, spacematrix and mixed-use index in a GIS framework. *Urban Morphology*, v. 18, n. 2, p. 97–118, 2014.
 - ZHANG, Y.; SCHNABEL, M. A. Form-based code in parametric modelling for continuous urban design. In: INTERNATIONAL CONFERENCE OF THE ASSOCIATION FOR COMPUTER-AIDED ARCHITECTURAL DESIGN RESEARCH IN ASIA (CAADRIA), 21., 2016, Hong Kong. *Living systems and micro-utopias: towards continuous designing*. Hong Kong: CAADRIA, 2016. p. 33–42.
 </Publication>

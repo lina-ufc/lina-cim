@@ -76,6 +76,14 @@ Gil, Almeida e Duarte (2011, p. 145–146); Beirão (2012, p. 171, 173); Montene
 
 </Note>
 
+A variação das listas indica como guardá-las. Beirão e Duarte tratam cada sistema como um modo de ver a cidade, analisável de forma relativamente independente, e Duarte et al. registram, para a mesma rua, leituras funcionais e culturais. Os elementos de Lynch são do mesmo tipo, pois descrevem a imagem que os observadores formam da cidade. Propomos, por isso, guardar uma única vez os objetos de base, aqueles com identidade física ou legal que muitas leituras compartilham, como o lote, a edificação, o trecho de via, a quadra e a zona, e exprimir cada sistema ou leitura como vista sobre eles. Os sistemas de Beirão, os elementos de Lynch, as linhas axiais da sintaxe espacial e os agregados do Spacematrix passam a ser leituras dos mesmos objetos. O esquema em que um objeto está diz se ele é existente ou proposto, e a classe é a mesma nos dois casos: um ponto focal existente fica no ambiente urbano, um proposto, numa proposta.
+
+<Note>
+
+Beirão e Duarte (2018, p. 226); Duarte et al. (2012, p. 84–86); Lynch (1960 apud Duarte et al., 2012, p. 84–85).
+
+</Note>
+
 Ao lado da ontologia do ambiente, as fontes pedem uma do processo de projeto. Beirão (2012) prevê três tipos de banco, com os dados existentes, as metas e os requisitos, e os dados gerados, com o registro da sequência de projeto, e recomenda para o CIM uma ontologia do processo que traga as medidas de base dos indicadores. Como o capítulo 4 detalha, os números de uma análise só ganham sentido diante dessas referências (Gil e Duarte, 2008); por isso, concluímos, elas devem ficar no mesmo banco que os dados avaliados. No modelo de Duarte et al. (2012), os resultados da avaliação são guardados no banco do projeto e podem alimentar a geração.
 
 <Note>
@@ -117,7 +125,21 @@ Gil, Almeida e Duarte (2011, p. 148, 150); Batty (2013, p. 276); Beirão, Mendes
 
 </Note>
 
-O capítulo seguinte trata do processo de projeto que se apoia nesse nó e das plataformas que chegam a ele: o SIG e o CAD com interface visual de programação.
+## Das fontes ao contrato
+
+Esse trabalho de preparação pede um lugar próprio no banco. Propomos organizá-lo em camadas, segundo o papel de cada dado. As fontes guardam os arquivos originais tal como foram recebidos, sem edição, o que preserva a procedência de cada dado e o limite da licença de cada fonte. O contrato é o ambiente urbano em forma acordada: os dados oficiais são remapeados para os objetos de base, com nomes padronizados, um único sistema de referência, geometria válida, chaves estáveis construídas no próprio tratamento, e a fonte e a versão registradas em cada linha. As leituras são as vistas e tabelas derivadas de cada teoria ou sistema, substituíveis e nunca tomadas como fonte da verdade. O processo e as propostas seguem como no modelo de Gil, Almeida e Duarte, e cada proposta tem a estrutura do contrato. Uma proposta pode também guardar só os objetos que muda, compostos com o contrato numa vista; assim o custo da mudança se lê numa consulta direta.
+
+O tratamento que leva das fontes ao contrato fica no banco, como funções do PostGIS e consultas em SQL, do mesmo modo que as funções de indicadores de Gil, Almeida e Duarte. Ele roda de novo quando uma fonte se atualiza, e cada nova rodada gera uma versão do contrato. Com isso, toda ferramenta, seja o SIG, o ambiente de projeto, um programa de análise ou uma aplicação na web, fala com os mesmos nomes e as mesmas chaves, quaisquer que sejam as fontes. O mapeamento de atributos e a reclassificação de valores, que as fontes descrevem como trabalho de cada projeto, passam a ser feitos uma vez e reaproveitados.
+
+<Note>
+
+Gil, Almeida e Duarte (2011, p. 148–150).
+
+</Note>
+
+O contrato fixa apenas os objetos de base, e as teorias ficam nas leituras, onde podem mudar sem que as ferramentas percam a ligação com o banco. Essa estabilidade permite, no capítulo seguinte, calcular a mesma função sobre a cidade existente e sobre qualquer proposta.
+
+O capítulo seguinte trata do processo de projeto que se apoia nesse nó.
 
 <Publication>
 
