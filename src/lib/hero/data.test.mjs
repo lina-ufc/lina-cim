@@ -22,3 +22,18 @@ test('hero data invariants', () => {
   assert.ok(d.distP95 > 0);
   assert.ok(gzipSync(file).length < 1_000_000);
 });
+
+test('hero data: xy is decoded to absolute coordinates, rings CCW', () => {
+  const file = readFileSync(new URL('../../assets/hero/fortaleza.bin', import.meta.url));
+  const d = parseHeroData(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
+  for (const v of d.xy) assert.ok(Math.abs(v) <= 40000);   // dm; the extent is ~5.7 x 4.9 km around the origin
+  for (let r = 0; r < d.height.length; r++) {
+    const s = d.ringStart[r], e = d.ringStart[r + 1];
+    let a = 0;
+    for (let i = s; i < e; i++) {
+      const j = i + 1 < e ? i + 1 : s;
+      a += d.xy[2 * i] * d.xy[2 * j + 1] - d.xy[2 * j] * d.xy[2 * i + 1];
+    }
+    assert.ok(a > 0, `ring ${r} not CCW`);
+  }
+});
