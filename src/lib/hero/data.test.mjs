@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { parseHeroData } from './data.mjs';
+
+test('hero data invariants', () => {
+  const file = readFileSync(new URL('../../assets/hero/fortaleza.bin', import.meta.url));
+  const d = parseHeroData(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
+  const nB = d.height.length, nS = d.squareXY.length / 2;
+  assert.ok(nB >= 20000 && nB <= 30000);
+  assert.equal(d.ringStart.length, nB + 1);
+  assert.equal(d.ringStart[0], 0);
+  assert.equal(d.ringStart[nB], d.xy.length / 2);
+  for (let i = 0; i < nB; i++) {
+    assert.ok(d.ringStart[i + 1] - d.ringStart[i] >= 3);
+    assert.ok(d.height[i] > 0);
+    assert.ok(d.nearest[i] < nS);
+  }
+  assert.equal(d.nearest.length, nB);
+  assert.equal(d.dist.length, nB);
+  assert.ok(d.distP95 > 0);
+  assert.ok(gzipSync(file).length < 1_000_000);
+});
