@@ -56,6 +56,7 @@
   "cim.frame.legend.server": "servidor",
   "cim.frame.legend.tools": "ferramentas computacionais",
   "cim.frame.legend.background": "aplicações em segundo plano",
+  "cim.frame.legend.views": "visualização de informações",
   "cim.frame.legend.continuous": "fluxo contínuo",
   "cim.frame.legend.discontinuous": "fluxo descontínuo",
   "cim.frame.diagram.modeler": "MODELADOR ALGORÍTMICO",
@@ -117,5 +118,6 @@
   "cim.essay.note": "Nota",
   "cim.essay.publication": "Publicação",
   "cim.essay.placeholder": "diagrama em preparação",
+  "cim.essay.start": "comece a ler",
   "cim.carcara.essay": "Leia o ensaio"
 }

@@ -24,12 +24,13 @@ Index and reading order: [`README.md`](README.md).
 | 03 — site-skeleton | `[██████████]` | 3/3 | Done 2026-12-08 |
 | 04 — exercise-generator-spike | `[░░░░░░░░░░]` | — | Not written |
 | 05 — interactive-diagrams | `[░░░░░░░░░░]` | — | Not written |
-| 06 — content-approach-data | `[░░░░░░░░░░]` | — | Not written |
+| 06 — content-approach | `[██████░░░░]` | 4/6 | In progress (Abordagem; /data moved to a later plan) |
 | 07 — carcara-reference-and-setup | `[██████████]` | 5/5 | Done 2026-12-09; final review pending; merge pending |
 | 08 — exercises-ex00-ex05 | `[░░░░░░░░░░]` | — | Not written |
 | 09 — release | `[░░░░░░░░░░]` | — | Not written |
 | 10 — site-layout | `[██████████]` | 5/5 | Done 2026-12-09; merge pending |
 | 11 — carcara-essay | `[█████░░░░░]` | 3/6 | In progress; owner review on the site |
+| 12 — diagram-port | `[██████████]` | 7/7 | Done 2026-12-10; merge pending (`plan/12-diagram-port`) |
 
 ## Plan 01 — workspace-setup
 
@@ -124,6 +125,33 @@ Prerequisite done: carcara `766031e` (merge of `77c4eeb`): one `translate_expr`,
 - [ ] **Task 5**: EN version
 - [ ] **Task 6**: Diagrams (after the diagram rulebook)
 
+## Plan 06 — content-approach
+
+`[██████░░░░]` 66% — 4 of 6 tasks.
+
+Spec `specs/2026-12-09-approach-cim-design.md` approved 2026-12-09 (four chapters). Research records: `records/06-*.md`, `records/11-patterns-gamma-alexander.md`.
+
+- [x] **Task 1**: Pages and essay component — multi-essay `chapters.mjs`; `approach/` index + 4 chapters per locale; `npm test` pass, build green, browser check of `/pt-br/approach/dois-sentidos/`
+- [x] **Task 2**: Draft PT text (4 chapters + Carcará essay opening and patterns) — sonnet drafters, humanizer applied; build green
+- [x] **Task 3**: Fable review round — `records/06-fable-review.md` (61 items: 6 blocker, 23 major, 32 minor); Gil p. 144 dispute settled on the PDF
+- [x] **Task 4**: Opus revision — all items answered in the review's Responses section; deferred items listed there; `npm test` 17/17, build green, browser check
+- [ ] **Task 5**: Owner review on the site (with plan 11 Task 4)
+- [ ] **Task 6**: EN version
+
+## Plan 12 — diagram-port
+
+`[██████████]` 100% — 7 of 7 tasks. Done 2026-12-10.
+
+Branch `plan/12-diagram-port`, base `a56288d`. Spec approved 2026-12-10.
+
+- [x] **Task 1** — renderer core, label boxes, overflow check — `af45445`, review approved
+- [x] **Task 2** — node primitives, split server, Phosphor icons — `c3daf5a` (+ `d728be5` tracks shared helpers), review approved
+- [x] **Task 3** — connectors, rounded branches, crossing check — `ed2d315`, review approved
+- [x] **Task 4** — render command, stale test, Diagram.astro — `7055980`, `1a90e2b`, review approved after 1 fix round
+- [x] **Task 5** — cycle figure — `e00d6ed`, `11b71ae` (icons, aligned labels); owner approved 2026-12-10
+- [x] **Task 6** — cycle-b icon variant — folded into `cycle` (owner approved the icons); no `-b` file
+- [x] **Task 7** — site /diagram skill and examples index — `c591af4`, review approved
+
 ## Open owner actions
 
 1. ~~Go-ahead to commit the pending work; fresh-session check; merge OK~~ — done 2026-12-08.
@@ -137,6 +165,17 @@ Prerequisite done: carcara `766031e` (merge of `77c4eeb`): one `translate_expr`,
 7. Review drafted pages as they land (plan 06 onward). Drafts are flagged `rascunho — revisar`.
 
 ## Changelog
+
+- 2026-12-10 — Plan 12 done: `cycle` figure with icons approved and on `o-processo` (PT). Old `CycleDiagram.astro` kept, unused. Next: one plan per remaining figure, starting with the hub.
+- 2026-12-10 — Plan 12 diagram-port written (7 tasks) from the approved spec `2026-12-10-diagram-skill-port-design.md`; design-system updates applied the same day (phases rounded, split hexagon, rounded branches, labels inside nodes, icons §3.1).
+
+- 2026-12-09: diagram design system (`specs/2026-12-09-diagram-design-system.md`, `src/styles/lina/diagram.css`) derived from the 2018 thesis figures; five site diagrams reviewed and fixed (`records/diagram-review.md`); build green, browser 1280 / 375 px. Three visual changes await owner veto.
+
+- 2026-12-09: plan 06 — Abordagem front page in essay layout (`EssayFront`); four diagrams in the site language (hub; two meanings; Gil 2011 data model redraw; City Induction cycle after Moreira 2018 fig. 05) in wide panels; build green, browser 1280 / 375 px.
+
+- 2026-12-09: plan 06 Tasks 2–4 done — Abordagem PT text and Carcará essay ch. 1 revisions on the local site for owner review.
+
+- 2026-12-09: plan 06 written as content-approach (owner moved Abordagem ahead); Task 1 done. Plan 11 Task 4 waits for plan 06.
 
 - 2026-12-09: plan 11 Tasks 2–3 done — all three PT chapters on the local site for owner review.
 - 2026-12-09: plan 11 carcara-essay written and started (owner: content before exercises); carcara library refactor merged as prerequisite.

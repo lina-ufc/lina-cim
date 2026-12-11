@@ -21,7 +21,7 @@ export default defineConfig({
 		starlight({
 			title: { 'pt-BR': 'Modelagem da Informação da Cidade', en: 'City Information Modeling' },
 			customCss: [
-				...['colors', 'typography', 'spacing', 'radius', 'elevation', 'motion'].map(
+				...['colors', 'typography', 'spacing', 'radius', 'elevation', 'motion', 'diagram'].map(
 					(t) => `./src/styles/lina/${t}.css`,
 				),
 				'./src/styles/lina/fonts.css',

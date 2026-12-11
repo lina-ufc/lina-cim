@@ -1,0 +1,195 @@
+---
+title: Dois sentidos de CIM
+description: A Modelagem da Informação da Cidade, termo ainda em disputa, entre o BIM estendido à cidade e o apoio ao projeto urbano, e por que seguimos a segunda abordagem.
+template: splash
+pagination: false
+sidebar:
+  order: 2
+---
+
+import Essay from '../../../../components/essay/Essay.astro';
+import Panel from '../../../../components/essay/Panel.astro';
+import Quote from '../../../../components/essay/Quote.astro';
+import Diagram from '../../../../components/diagrams/Diagram.astro';
+import TwoMeaningsDiagram from '../../../../components/diagrams/TwoMeaningsDiagram.astro';
+import Note from '../../../../components/essay/Note.astro';
+import Publication from '../../../../components/essay/Publication.astro';
+
+<Essay essay="abordagem" chapter="dois-sentidos" lede="A Modelagem da Informação da Cidade é um termo ainda em disputa. Uma abordagem estende o BIM à cidade. A outra nasce do projeto urbano e trata o modelo como apoio ao processo de projeto. Este capítulo descreve as duas e explica por que seguimos a segunda.">
+
+## O CIM como BIM ampliado
+
+Um uso corrente da Modelagem da Informação da Cidade (CIM, do inglês *City Information Modeling*) parte do BIM (*Building Information Modeling*, modelagem da informação da construção) e o leva à escala urbana. Xu et al. (2014), num artigo que trata a passagem da modelagem da informação da construção à da cidade, propõem integrar o BIM e o sistema de informação geográfica (SIG) para a construção e a gestão da cidade. O capítulo introdutório do volume organizado por Cheshmehzangi et al. (2024) abre com uma seção intitulada "From BIM to CIM", em que o CIM aparece como desenvolvimento do BIM a partir da integração com o SIG.
+
+<Note>
+
+Xu et al. (2014, p. 293); Cheshmehzangi et al. (2024, cap. 1, p. 2).
+
+</Note>
+
+<Quote cite="Xu et al. (2014, p. 306, tradução nossa)" original="City information model (CIM) should include all aspects of city information, such as geographic information, buildings, infrastructure, property information, and so on. […] What should be emphasized is that CIM is an information integration framework, which is based on the optimization model of the digital city model and BIM-tech.">
+
+O modelo de informação da cidade (CIM) deve incluir todos os aspectos da informação da cidade, como informação geográfica, edificações, infraestrutura, informação sobre a propriedade e assim por diante. […] O que deve ser enfatizado é que o CIM é um arcabouço de integração de informação, baseado no modelo de otimização do modelo digital de cidade e na tecnologia BIM.
+
+</Quote>
+
+As variantes dessa leitura são muitas. Khemlani (2016) trata o CIM como extensão da modelagem de edifícios e de infraestrutura para a cidade e o distingue das cidades inteligentes. Corrêa e Santos (2015) descrevem, no contexto brasileiro, a combinação de BIM, do IFC (*Industry Foundation Classes*, o formato aberto de troca do BIM) estendido à infraestrutura e do SIG. Wang e Tian (2021) veem o CIM como o conjunto de tecnologias da cidade inteligente, assentado em BIM, SIG e internet das coisas, e Mozuriunaite e Haiyan (2021) o descrevem como modelo-base da cidade inteligente e do gêmeo digital, com plataformas em uso na China. O ganho dessa leitura é concreto: há padrões de troca de dados, como o IFC e o CityGML, o padrão para modelos tridimensionais de cidades, e uma arquitetura tecnológica reconhecível.
+
+<Note>
+
+Khemlani (2016); Corrêa e Santos (2015, p. 344–345); Wang e Tian (2021); Mozuriunaite e Haiyan (2021, p. 1). Caracterização a partir do resumo e das páginas iniciais de cada trabalho.
+
+</Note>
+
+O termo, porém, não tem definição acordada. Zhang (2024), no volume de Cheshmehzangi et al. (2024), registra a ausência de consenso acadêmico e lista leituras que convivem: uma analogia com o BIM adaptada à cidade, uma extensão tridimensional do SIG, a soma de BIM e SIG, e, mais recentemente, BIM, SIG, internet das coisas e inteligência artificial. Omrany et al. (2024) enumeram cinco leituras, e La Russa (2024) observa que o que distingue um CIM de um SIG 3D ou de um BIM em escala urbana é o sentido atribuído ao "I", a informação.
+
+<Note>
+
+Zhang, em Cheshmehzangi et al. (2024, cap. 4, p. 64); Omrany et al., em Cheshmehzangi et al. (2024, cap. 11, p. 223–224); La Russa, em Cheshmehzangi et al. (2024, cap. 8, p. 143–144).
+
+</Note>
+
+Essa leitura herda do edifício aquilo que o edifício faz bem: geometria, níveis de detalhe e dados de ativos. O modelo de trabalho de Zhang usa o BIM para o interior e o SIG para o exterior, com IFC e CityGML como padrões, e organiza a informação em módulos por tipo de elemento físico, como terreno, edificação, instalações, transporte e infraestrutura. Batty (2018), que não trata de CIM mas analisa o gêmeo digital urbano, descreve uma ascendência próxima: os gêmeos de cidade vieram do SIG, foram reduzidos à escala do edifício e estendidos pelo BIM para energia, materiais e manutenção. Moreira e Andrade (2018) já haviam notado, sobre protótipos baseados em IFC e CityGML, que eles se concentram em níveis de detalhe, geometria e mapeamento de coordenadas, sem apoio numa teoria da cidade.
+
+<Note>
+
+Zhang, em Cheshmehzangi et al. (2024, cap. 4, p. 64–67); Batty (2018, p. 818); Moreira e Andrade (2018, p. 12016–12017).
+
+</Note>
+
+## O CIM como apoio ao projeto urbano
+
+A outra leitura parte de uma constatação sistêmica. Para Moreira e Andrade (2018), a passagem do edifício à cidade não é uma mudança de escala física, e sim de escala de complexidade: mudam a descrição dos agregados que compõem o sistema, as relações entre eles e, no limite, a própria definição do sistema.
+
+<Note>
+
+Moreira e Andrade (2018, p. 12017).
+
+</Note>
+
+<Quote cite="Moreira e Andrade (2018, p. 12017)">
+
+[…] as diferenças entre “construção civil” e “cidade” estão além de uma simples mudança de escala física. Do ponto de vista ontológico (no sentido filosófico), a mudança se mostra na escala de complexidade do sistema, o que tem reflexos na sua representação.
+
+</Quote>
+
+O edifício tem poucos tipos de componentes, como vigas, pilares, paredes e tubulações, ligados por relações estáveis. A cidade reúne coisas físicas, coisas abstratas, como limites administrativos e zonas de restrição, e os próprios habitantes, ligados por relações topológicas, mas também econômicas, políticas e sociais, numa estrutura que muda com o tempo. A representação do edifício tem um código estável, construído ao longo de séculos; a da cidade não tem consenso. Um sistema assim definido não cabe na ontologia do edifício e demanda uma ontologia própria, aberta a representações divergentes. Os autores não propõem, com isso, separar o projeto urbano da arquitetura: há uma zona de sobreposição entre BIM e CIM, e convém manter tipos compatíveis para que a informação circule nos dois sentidos.
+
+<Note>
+
+Moreira e Andrade (2018, p. 12017–12019).
+
+</Note>
+
+É dessa exigência que parte a leitura do projeto urbano. O projeto City Induction responde a ela com duas ontologias (Duarte et al., 2012). A primeira é a do processo: descreve as etapas de pré-projeto, projeto e pós-projeto, os tipos de dado manipulados e os participantes envolvidos, e dá estrutura à plataforma, organizada em três módulos, de formulação, geração e avaliação. A segunda é a do novo sistema, o ambiente urbano: organiza as relações entre os objetos da cidade em cinco classes, redes, blocos, zonas, paisagens e pontos focais, inspiradas em parte nos elementos de Lynch, e descreve primeiro o contexto e depois o contexto com a solução proposta. Juntas, as duas ontologias fornecem os protocolos pelos quais os três módulos se comunicam. As listas de classes variam de uma fonte para outra; o capítulo seguinte as compara.
+
+<Note>
+
+Duarte et al. (2012, p. 79, 84–87); Lynch (1960 apud Duarte et al., 2012, p. 84).
+
+</Note>
+
+<Panel wide id="formular-gerar-avaliar" eyebrow="Processo" title="Formular, gerar, avaliar" alt="Formulação, geração e avaliação num ambiente SIG/CAD, cada fase com sua teoria; os dados existentes entram pela formulação e pela avaliação, a geração grava os dados produzidos, que viram o contexto da volta seguinte.">
+
+Os dados do contexto entram pela formulação e pela avaliação; a formulação produz o programa; a geração responde com o plano, que atualiza o contexto; a avaliação recebe programa e plano e devolve informação às duas fases. Cada fase se apoia numa teoria. Nas fontes, a avaliação ficou como proposta, sem integração completa.
+
+<div slot="diagram"><Diagram slug="cycle" source="Fonte: adaptado de Duarte et al. (2012, p. 84) e Moreira (2018, p. 69)." /></div>
+</Panel>
+
+Beirão (2012), no mesmo projeto, recorre a uma analogia com o BIM que diz respeito à estrutura, e não à tecnologia. Lembra que o BIM tem uma ontologia de paredes, janelas e cômodos, e que o CIM teria uma de eixos, ruas, componentes, quadras, edifícios e lotes. Uma ontologia, neste contexto, é um sistema de classes e relações que nomeia o que um domínio contém e como as partes se ligam. Para Beirão, Montenegro e Arrobas (2012), a ideia central é ligar um modelo paramétrico de uma área urbana, definido por regras e parâmetros que se podem alterar, aos dados que lhe dizem respeito, num único ambiente de projeto e de análise.
+
+<Note>
+
+Beirão (2012, p. 227); Beirão, Montenegro e Arrobas (2012, p. 1126).
+
+</Note>
+
+<Quote cite="Beirão (2012, p. 227, tradução nossa)" original="Whereas in BIM we find an ontology modelling concepts such as walls, windows, rooms and their components, in CIM we find an ontology modelling axes, streets, their components, blocks, buildings, plots, and so on.">
+
+Enquanto no BIM encontramos uma ontologia que modela conceitos como paredes, janelas, cômodos e seus componentes, no CIM encontramos uma ontologia que modela eixos, ruas, seus componentes, blocos, edifícios, lotes e assim por diante.
+
+</Quote>
+
+Beirão (2012) detalha essa ontologia. Às cinco classes de topo, que no anel abaixo aparecem como redes, blocos, zonas, paisagem e pontos focais, soma os sistemas de espaços públicos, de atividades e de detalhes, e cada sistema lê a cidade por um aspecto: a cidade como sistema de vias, como sistema construído, como sistema de propriedades, e assim por diante. Os oito sistemas reúnem 32 classes de objetos, ligadas por relações primárias e secundárias, que estabelecem dois níveis de prioridade para a manipulação das regras de projeto.
+
+<Note>
+
+Beirão (2012, p. 92–93).
+
+</Note>
+
+<Panel wide id="ontologia-da-cidade" eyebrow="Ontologia" title="A ontologia da cidade" alt="Anel com oito sistemas de classes: redes, blocos, zonas, paisagem, pontos focais, espaços públicos, atividades e detalhes. As 32 classes ligam-se por relações primárias e secundárias, coloridas pelo sistema de origem.">
+<div slot="diagram"><Diagram slug="ontology" source="Fonte: adaptado de Moreira (2018, p. 67), a partir de Beirão (2012, p. 93)." /></div>
+</Panel>
+
+Uma ontologia assim não se obtém de um padrão já disponível. Gil, Almeida e Duarte (2011) observam que o CityGML é voltado à troca de dados e à visualização tridimensional, estrutura-se por níveis de detalhe pensados para visualização e desce a componentes de edifícios e interiores de que o projeto urbano mal precisa. Beirão (2012) nota que o CityGML é extenso, mas não coincide com classificações de ruas como a de Marshall (2002); um padrão disponível, portanto, não resolve a ontologia de uma cidade projetada. Nenhum desses dois trabalhos dirige a crítica ao CIM como BIM ampliado. Moreira e Andrade (2018) o fazem: separam os protótipos de CIM em dois grupos, os que constroem uma ontologia própria a partir do domínio do planejamento e os que reaproveitam IFC e CityGML, e defendem o primeiro. Este ensaio retoma essa distinção e a estende à literatura posterior. As fontes da leitura de projeto urbano a apoiam no que dizem sobre o CityGML e sobre as ferramentas de CAD e de BIM (Gil e Duarte, 2008, p. 260–261).
+
+<Note>
+
+Gil, Almeida e Duarte (2011, p. 144); Beirão (2012, p. 78); Moreira e Andrade (2018, p. 12012, 12016–12017).
+
+</Note>
+
+Uma ontologia só opera no projeto quando ganha suporte computacional. No mesmo projeto, Gil, Almeida e Duarte (2011) propõem um modelo de dados que combina dois domínios de conhecimento, o do ambiente urbano e o do processo de projeto, e o implementam num banco de dados espacial.
+
+<Note>
+
+Gil, Almeida e Duarte (2011, p. 143, 145).
+
+</Note>
+
+<Quote cite="Gil, Almeida e Duarte (2011, p. 143, tradução nossa)" original="This data model is implemented in a spatial database that becomes the backbone of a City Information Model (CIM), integrating urban neighbourhood formulation, design, and evaluation methods into a comprehensive urban design support system.">
+
+Esse modelo de dados é implementado num banco de dados espacial que se torna a espinha dorsal de um Modelo de Informação da Cidade (CIM), integrando métodos de formulação, projeto e avaliação de bairros urbanos num sistema abrangente de apoio ao projeto urbano.
+
+</Quote>
+
+O banco guarda, além da cidade existente, as restrições, as normas, as metas de desempenho e as propostas alternativas de cada projeto. Os autores partem do SIG, usado no planejamento como apoio à decisão, e o integram ao CAD, para que o sistema sirva ao projeto e não só à análise. Beirão, Montenegro e Arrobas (2012) descrevem a arquitetura que resulta desse caminho: um banco PostgreSQL com a extensão espacial PostGIS no núcleo, lido e gravado pelo SIG e por um CAD com interface visual de programação. Beirão e Duarte (2018) chamam o conjunto de plataforma CIM e afirmam que ela não substitui o projetista. Os capítulos 3 e 4 detalham esse arranjo e o que dele foi de fato demonstrado.
+
+<Note>
+
+Gil, Almeida e Duarte (2011, p. 145–146); Beirão, Montenegro e Arrobas (2012, p. 1127); Beirão e Duarte (2018, p. 237–238).
+
+</Note>
+
+## O que distingue as duas leituras
+
+Um banco de dados aparece também na leitura do BIM ampliado. Schiefelbein et al. (2015) montam em PostgreSQL um modelo de cidade para sistemas de energia, e Omrany et al. (2024) registram que o CIM exige um banco dedicado. Cheshmehzangi et al. (2024) conhecem a leitura do projeto urbano, mas a citam como pano de fundo; sua definição operacional segue sendo a do BIM somado ao SIG. As duas leituras diferem, portanto, no que o banco guarda e para que serve. Na do BIM ampliado, ele reúne ativos físicos descritos por níveis de detalhe, para gestão e operação. Na do projeto urbano, reúne a cidade existente e os dados que apoiam o projeto (regras, metas, indicadores e propostas alternativas), estruturados pelas ontologias da cidade e do processo.
+
+<Note>
+
+Schiefelbein et al. (2015, p. 949); Omrany et al., em Cheshmehzangi et al. (2024, cap. 11, p. 224); Cheshmehzangi et al. (2024, cap. 1, p. 2; cap. 4, p. 64).
+
+</Note>
+
+<Panel wide eyebrow="Comparação" title="Dois sentidos de CIM" alt="Duas colunas: camadas somadas ao modelo do edifício; ferramentas em torno de um banco estruturado por uma ontologia da cidade.">
+
+No primeiro sentido, cada camada se soma ao modelo do edifício até chegar ao gêmeo digital. No segundo, o ponto de partida é o domínio do planejamento: uma ontologia da cidade estrutura um banco compartilhado, que o SIG e o modelador visual leem e gravam. Esquema deste ensaio.
+
+<div slot="diagram"><TwoMeaningsDiagram /></div>
+</Panel>
+
+Nós adotamos a segunda leitura. A cidade é complexa, sua representação não tem código estabelecido, e seu projeto precisa de dados organizados por uma ontologia própria, em que também cabem regras, metas e alternativas de projeto. Se o que define um CIM é o sentido dado à informação, o capítulo seguinte examina onde essa informação fica e como um banco de dados compartilhado a põe ao alcance das plataformas que a leem, analisam e gravam.
+
+<Publication>
+
+- BATTY, M. Digital twins. *Environment and Planning B: Urban Analytics and City Science*, v. 45, n. 5, p. 817–820, 2018. DOI 10.1177/2399808318796416.
+- BEIRÃO, J. N. *CItyMaker: designing grammars for urban design*. Tese (Doutorado), Delft University of Technology, Delft, 2012.
+- BEIRÃO, J.; MONTENEGRO, N.; ARROBAS, P. City information modelling: parametric urban models including design support data. In: PNUM 2012, PORTUGUESE NETWORK OF URBAN MORPHOLOGY, 2012, Lisboa. *Actas* [...]. Lisboa: ISCTE-IUL, 2012. p. 1122–1134.
+- BEIRÃO, J. N.; DUARTE, J. P. Generic grammars for design domains. *Artificial Intelligence for Engineering Design, Analysis and Manufacturing*, v. 32, n. 2, p. 225–239, 2018. DOI 10.1017/S0890060417000452.
+- CHESHMEHZANGI, A.; BATTY, M.; ALLAM, Z.; JONES, D. S. (org.). *City information modelling*. Singapore: Springer, 2024. (Urban Sustainability). DOI 10.1007/978-981-99-9014-6.
+- CORRÊA, F. R.; SANTOS, E. T. Na direção de uma modelagem da informação da cidade (CIM). In: ENCONTRO BRASILEIRO DE TECNOLOGIA DE INFORMAÇÃO E COMUNICAÇÃO NA CONSTRUÇÃO, 2015. *Anais* [...]. Porto Alegre: ANTAC, 2015. v. 2, p. 344–357. DOI 10.5151/engpro-tic2015-032.
+- DUARTE, J. P.; BEIRÃO, J. N.; MONTENEGRO, N.; GIL, J. City Induction: a model for formulating, generating, and evaluating urban designs. In: ARISONA, S. M. et al. (ed.). *Digital urban modeling and simulation*. Berlin: Springer, 2012. p. 79–104. (Communications in Computer and Information Science, 242).
+- GIL, J.; ALMEIDA, J.; DUARTE, J. P. The backbone of a City Information Model (CIM): implementing a spatial data model for urban design. In: eCAADe CONFERENCE, 29., 2011, Ljubljana. *Respecting fragile places*. Ljubljana: University of Ljubljana, Faculty of Architecture, 2011. p. 143–150.
+- GIL, J.; DUARTE, J. P. Towards an urban design evaluation framework: integrating spatial analysis techniques in the parametric urban design process. In: eCAADe CONFERENCE, 26., 2008, Antwerp. *Architecture in computro*. Antwerp, 2008. p. 257–264.
+- KHEMLANI, L. City information modeling. *AECbytes*, 22 set. 2016. Disponível em: http://www.aecbytes.com/feature/2016/CityInformationModeling.html. Acesso em: 10 abr. 2017.
+- MOREIRA, E. *Modelando a percepção: o ambiente do patrimônio cultural edificado na regulação da forma urbana*. Dissertação (Mestrado em Arquitetura e Urbanismo e Design), Programa de Pós-Graduação em Arquitetura, Urbanismo e Design, Universidade Federal do Ceará, Fortaleza, 2018.
+- MOREIRA, E.; ANDRADE, D. Construção e cidade: diferenças ontológicas na elaboração de um conceito de CIM. In: ENCONTRO DA ASSOCIAÇÃO NACIONAL DE PESQUISA E PÓS-GRADUAÇÃO EM ARQUITETURA E URBANISMO (ENANPARQ), 5., 2018, Salvador. *Anais* [...]. Salvador: FAUFBA, 2018. v. 8, p. 12003–12021.
+- MOZURIUNAITE, S.; HAIYAN, G. CIM and CIM platform practical use in China review. *IOP Conference Series: Materials Science and Engineering*, v. 1203, n. 2, 022143, 2021. DOI 10.1088/1757-899X/1203/2/022143.
+- SCHIEFELBEIN, J. et al. Development of a city information model to support data management and analysis of building energy systems within complex city districts. In: CISBAT 2015, Lausanne. *Proceedings* [...]. Lausanne: LESO-PB, EPFL, 2015. p. 949–954.
+- WANG, B.; TIAN, Y. Research on key technologies of city information modeling. *IOP Conference Series: Earth and Environmental Science*, v. 693, n. 1, 012129, 2021. DOI 10.1088/1755-1315/693/1/012129.
+- XU, X.; DING, L.; LUO, H.; MA, L. From building information modeling to city information modeling. *Journal of Information Technology in Construction*, v. 19, p. 292–307, 2014.
+
+</Publication>
+
+</Essay>

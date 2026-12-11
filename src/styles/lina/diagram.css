@@ -38,6 +38,16 @@
 	--dg-fs-label: 15px;
 	--dg-fs-text: 14px;
 	--dg-fs-small: 13px; /* the smallest size allowed */
+
+	/* ring figures (ontology): one colour per system, the line colour of the source system */
+	--dg-sys-01: var(--cim-cyan);
+	--dg-sys-02: var(--cim-magenta);
+	--dg-sys-03: var(--cim-orange);
+	--dg-sys-04: var(--cim-cyan-deep);
+	--dg-sys-05: var(--cim-yellow);
+	--dg-sys-06: var(--cim-magenta-deep);
+	--dg-sys-07: var(--cim-ink);
+	--dg-sys-08: var(--cim-gray);
 }
 
 /* Layout: the svg scrolls sideways below the width where 13-unit text would drop under 10px;
@@ -48,6 +58,7 @@
 .dg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
 .dg--wide { min-width: 37rem; } /* 768-unit canvas */
 .dg--square { min-width: 20.75rem; } /* 432-unit canvas */
+.dg--ring { min-width: 46rem; } /* ring figure: 10.5-unit codes stay at 10px or more; scrolls on phones */
 .dg-legend {
 	flex: 1 1 12rem; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem 1.5rem;
 	grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); font-size: 0.85rem; line-height: 1.3; color: var(--dg-muted);
@@ -76,6 +87,7 @@
 .dg-theory { fill: var(--dg-accent); } /* disc: supporting theory */
 .dg-decision { fill: var(--dg-ink); } /* diamond: decision, test */
 .dg-item { fill: var(--dg-surface); stroke: var(--dg-muted); stroke-width: var(--dg-sw-minor); rx: var(--dg-r-item); } /* rounded rectangle: data item */
+.dg-opt { fill: var(--dg-hatch); rx: 16px; } /* pill: one of an open set of alternatives (owner, 2026-12-11) */
 .dg-item--view { fill: var(--dg-muted); stroke: none; } /* view of the data: map, chart, 3D */
 .dg-item--geo { fill: var(--dg-out); stroke: none; } /* geometry */
 .dg-item--num { fill: var(--dg-flow-text); stroke: none; } /* alphanumeric data */
@@ -104,6 +116,21 @@
 .dg-rel { stroke: var(--dg-muted); stroke-width: var(--dg-sw-minor); stroke-dasharray: var(--dg-dash-rel); stroke-linecap: butt; } /* relation, derivation */
 .dg-loop { stroke: var(--dg-ink); stroke-width: var(--dg-sw-flow); stroke-dasharray: var(--dg-dash-loop); stroke-linecap: butt; } /* loop */
 .dg-rule { stroke: var(--dg-outline); stroke-width: var(--dg-sw-hair); } /* divider, leader line */
+
+/* Ring figures (ontology), spec §4.2: approved 2026-12-10; text 12 / 11.5 / 10.5, legible via .dg--ring. */
+.dg-sys-01 { --sys: var(--dg-sys-01); } .dg-sys-02 { --sys: var(--dg-sys-02); } .dg-sys-03 { --sys: var(--dg-sys-03); } .dg-sys-04 { --sys: var(--dg-sys-04); }
+.dg-sys-05 { --sys: var(--dg-sys-05); } .dg-sys-06 { --sys: var(--dg-sys-06); } .dg-sys-07 { --sys: var(--dg-sys-07); } .dg-sys-08 { --sys: var(--dg-sys-08); }
+.dg-orel { fill: none; stroke: var(--sys, var(--dg-ink)); stroke-width: var(--dg-sw-minor); stroke-linecap: round; stroke-linejoin: round; } /* primary relation */
+.dg-orel--sec { stroke-width: 1.1; stroke-dasharray: 4 3; stroke-linecap: butt; opacity: 0.85; } /* secondary relation */
+.dg-onto-panel { fill: var(--dg-surface); } /* system panel, lighter than the figure ground */
+.dg-onto-arc { fill: none; stroke: var(--sys); stroke-width: 4; } /* system colour on the panel's outer edge */
+.dg-onto-bar { fill: var(--sys); }
+.dg-onto-class { fill: var(--dg-surface); stroke: var(--dg-ink); stroke-width: var(--dg-sw-minor); } /* object class */
+.dg .dg-onto-name { font-size: 12px; font-weight: 400; }
+.dg .dg-onto-muted { fill: var(--dg-muted); }
+.dg .dg-onto-code { font-size: 11.5px; font-weight: 800; }
+.dg .dg-onto-code--3 { font-size: 10.5px; }
+.dg .dg-onto-sys { font-family: var(--font-mono); fill: var(--dg-muted); }
 
 /* Legend keys are 28 x 20: thinner server stroke, tighter item corners. */
 .dg-legend .dg-server { stroke-width: 2; }

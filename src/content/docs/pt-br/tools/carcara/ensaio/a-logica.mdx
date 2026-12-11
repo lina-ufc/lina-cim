@@ -9,18 +9,41 @@ import Note from '../../../../../../components/essay/Note.astro';
 import Panel from '../../../../../../components/essay/Panel.astro';
 import Publication from '../../../../../../components/essay/Publication.astro';
 
-<Essay chapter="a-logica" lede="O Carcará liga um banco de dados espacial ao Grasshopper. A cidade fica guardada no banco, e cada componente leva ao canvas só a parte que o desenho precisa.">
+<Essay chapter="a-logica" lede="O Carcará dá ao Grasshopper acesso a um banco de dados espacial compartilhado. A cidade fica guardada no banco, e cada componente leva ao canvas só a parte que o desenho precisa.">
+
+## O Carcará na abordagem
+
+A abordagem que este site defende entende a Modelagem da Informação da Cidade (CIM, do inglês *City Information Modeling*) como um processo de apoio ao projeto organizado em torno de dados. Os dados urbanos são compartilhados, organizados e geridos num sistema gerenciador de banco de dados relacional (SGBDR), que faz o papel de nó de interoperabilidade entre as plataformas que os leem, analisam e gravam. Gil, Almeida e Duarte (2011) propõem um banco de dados espacial como espinha dorsal do modelo de informação da cidade, e Beirão, Montenegro e Arrobas (2012) o descrevem como o núcleo do processo de projeto. A leitura completa está no ensaio [Abordagem](../../../../approach/).
+
+<Note>
+
+Gil, Almeida e Duarte (2011, p. 143); Beirão, Montenegro e Arrobas (2012, p. 1127), que também chamam o banco de denominador comum da interoperabilidade (p. 1131).
+
+</Note>
+
+O Carcará é o plugin que dá ao usuário do Grasshopper acesso a esse banco: ele lê os dados, filtra, manipula e grava de volta. Cobre um trecho do processo, o acesso a partir do Grasshopper, e trabalha dentro da abordagem. Outras plataformas, como um SIG, leem e gravam o mesmo banco.
+
+## Por que o Grasshopper
+
+O Grasshopper é uma interface visual de programação. O usuário monta o algoritmo ligando componentes por fios, e o processo aparece como um diagrama, que se lê sem passar por uma linguagem textual. Quando uma entrada muda, as saídas são recalculadas, e isso faz do Grasshopper um bom lugar para prototipar ideias com rapidez. Os trabalhos de projeto urbano paramétrico citados neste site o descrevem como ambiente fácil de estender, com atualização do modelo em tempo real (Beirão, 2012), e como fonte de retorno visual e numérico a cada movimento do projetista (Beirão, Nourian e Mashhoodi, 2011). A Abordagem trata do mesmo ponto em [O processo](../../../../approach/o-processo/).
+
+<Note>
+
+Beirão (2012, p. 222); Beirão, Nourian e Mashhoodi (2011, p. 281); Moreira (2018, p. 68) sobre o diagrama que quem não domina uma linguagem de programação ainda consegue montar e ler.
+
+</Note>
+
+Esse ganho tem um custo de escala: o Grasshopper fica lento com grandes volumes de dados e pesado com muitos componentes, e por isso convém consultar no banco só o que o desenho precisa (Beirão, Montenegro e Arrobas, 2012, p. 1132). A divisão entre o banco e a área de trabalho do Grasshopper, o canvas, descrita a seguir, responde a esse limite.
 
 ## O banco e o canvas
 
 Quem projeta a cidade trabalha com dois materiais. O primeiro é a informação: lotes, edificações,
 alturas, usos, vias, cada um com seus atributos e sua geometria. Esse material mora num banco de dados
-espacial, e no Carcará esse banco é o PostgreSQL com a extensão PostGIS. O segundo material é a forma:
+espacial, e o Carcará trabalha com o PostgreSQL com a extensão PostGIS. O segundo material é a forma:
 o modelo que se desenha, testa e redesenha. Ele mora no Rhino e no Grasshopper, cuja área de trabalho,
 onde os componentes são ligados por fios, se chama canvas.
 
-No Carcará, o banco é o repositório central da cidade. As aplicações se conectam a ele, pedem a porção
-de que precisam e devolvem a ele o que produzem. O Grasshopper não guarda a cidade. Ele lê uma parte,
+Na abordagem, o banco é o repositório central da cidade. O Grasshopper não o substitui: lê uma parte,
 trabalha sobre ela e pode gravar o resultado de volta, onde um SIG como o QGIS o encontra.
 
 <Note>
@@ -32,14 +55,7 @@ A ideia do banco como repositório central, com fluxo contínuo de informação 
 O PostgreSQL é livre, tem uma comunidade ativa e responde a SQL, a linguagem de consulta dos bancos
 relacionais. Com ela se pede só as linhas e colunas necessárias, sem carregar a cidade inteira. O
 PostGIS executa as operações espaciais, como interseções e distâncias, dentro do próprio banco, perto
-dos dados. O Grasshopper é uma interface de programação visual: o processo aparece como um diagrama, e
-quem não domina uma linguagem de programação ainda consegue montá-lo e lê-lo.
-
-<Note>
-
-Moreira (2018, p. 68, 74).
-
-</Note>
+dos dados.
 
 <Panel eyebrow="Fluxo" title="Do banco ao canvas" alt="canvas → componente → biblioteca crc_modules → PostgreSQL/PostGIS → linhas + WKT → biblioteca → listas e geometria no canvas; seta de volta para a escrita.">
 
@@ -98,9 +114,10 @@ usuário e senha, testa a conexão e devolve uma única string. Essa string segu
 componente de consulta, como qualquer outro dado do Grasshopper.
 
 A senha vai dentro da string codificada em base64, não criptografada. A codificação só impede a
-leitura de relance, e um único comando a desfaz: quem abrir um arquivo `.gh` salvo com a string
-recupera a senha. Por isso um `.gh` com uma conexão ativa não deve ser compartilhado nem enviado a um
-repositório, e o usuário do banco usado no Carcará deve ter só as permissões de que o trabalho precisa,
+leitura de relance, e um único comando a desfaz. O arquivo `.gh` não guarda a string: ela é
+recalculada a cada execução e a janela volta a pedir a senha. O risco aparece quando alguém fixa a
+string no arquivo (internalizando o dado ou copiando-a para um Panel) ou a cola em outro lugar. Por
+isso a string não deve ser copiada nem compartilhada, e o usuário do banco usado no Carcará deve ter só as permissões de que o trabalho precisa,
 de preferência somente leitura. O Carcará aceita esse custo em troca de uma conexão visível, que se
 liga com um fio.
 
@@ -120,83 +137,93 @@ Um banco PostgreSQL organiza as tabelas em esquemas, como pastas. `CRC_QuerySche
 
 </Panel>
 
-## Os padrões que o código segue
+## O código lido por padrões
 
-Padrões de projeto são soluções com nome para problemas que se repetem. Gamma et al. (1995)
-catalogaram 23 padrões de software orientado a objetos, inspirados na linguagem de padrões que
-Alexander et al. (1977) propuseram para a arquitetura e a cidade. Cada padrão descreve uma intenção,
-o problema que resolve. A especificação do Carcará não usa esses nomes. O artigo que apresentou o
-Carcará, em 2022, já o descrevia como apoiado em padrões de projeto; a leitura abaixo é deste ensaio,
-feita comparando o código atual com a intenção de cada padrão. Ela não prova que o código foi escrito
-a partir do catálogo. Serve para falar do plugin e para saber onde mexer quando ele precisar mudar.
-Onde o código só se aproxima da intenção, o texto diz.
+Falar em padrões é uma forma de descrever o código pelos problemas que se repetem nele e pelas soluções que o plugin lhes dá. A especificação do Carcará usa a palavra "padrão" no sentido corrente (padrão de componente, padrão de teste) e não remete a nenhum catálogo. O artigo que apresentou o Carcará (Moreira et al., 2022) já o descrevia como apoiado em padrões de projeto, com referência a Gamma et al. (1995), e a linguagem de padrões de Alexander já apareceu na Abordagem, como base da formulação em City Induction. O ensaio compara o código atual com a ideia de padrão nesses autores e diz, em cada caso, quanto a correspondência se sustenta. A comparação não prova que o código foi escrito a partir de um catálogo; serve para falar do plugin e para saber onde mexer quando ele precisar mudar.
 
 <Note>
 
-Artigo de origem do Carcará, SIGraDi 2022 (ver Publicação).
+Moreira et al. (2022).
 
 </Note>
 
+### O que é um padrão
+
+Alexander et al. (1977) definem o padrão como o enunciado de um problema que se repete no ambiente, seguido do núcleo da sua solução, de modo que a solução possa ser usada "a million times over" sem ser repetida de forma idêntica. Alexander (1979) o descreve como uma regra de três partes, que relaciona um contexto, um problema e uma solução: um sistema de forças que se repete naquele contexto e a configuração espacial que permite resolvê-las. Os padrões formam uma rede ordenada da região ao detalhe construtivo, em que cada padrão ajuda a completar os maiores e é completado pelos menores. Percorrida do maior ao menor, essa rede é o que os autores chamam de linguagem.
+
+<Note>
+
+Alexander et al. (1977, p. x, xii–xiii); Alexander (1979, p. 247).
+
+</Note>
+
+### Do padrão ao catálogo
+
+Gamma et al. (1995) abrem a definição de padrão de projeto com a de Alexander e dizem que ela vale para software, trocando paredes e portas por objetos e interfaces. O padrão de software tem quatro elementos: o nome, que dá um vocabulário comum; o problema, que diz quando aplicá-lo; a solução, um gabarito abstrato; e as consequências, as trocas pelas quais se julga se ele serve ao caso. Os autores reconhecem a dívida com Alexander e apontam quatro diferenças: o software não tem a tradição de exemplos clássicos da arquitetura, seus padrões não são ordenados, a solução é descrita com mais detalhe que o problema, e eles não afirmam que os padrões gerem programas completos. Concluem que o catálogo é um conjunto de padrões relacionados, sem formar uma linguagem.
+
+<Note>
+
+Gamma et al. (1995, p. 2–3, e a conclusão do livro).
+
+</Note>
+
+### Como o código foi lido
+
+Para cada padrão do catálogo, o código foi comparado com a intenção, com as condições de aplicação e com as consequências que Gamma et al. descrevem. O veredito tem quatro graus: presente, quando intenção e consequências batem; parcial, quando batem só numa parte do código; analogia, quando apenas a ideia se aproxima; ausente. Os padrões do catálogo falam de classes e objetos, as unidades em que programas orientados a objetos se organizam; o Carcará se organiza em funções, e é por isso que vários vereditos são de analogia. Os módulos citados ficam em `release/crc_modules/`, no repositório do plugin.
+
+| Padrão | Origem | Onde no código | Veredito |
+| --- | --- | --- | --- |
+| Fachada (Facade) | Gamma et al. (1995, p. 185) | `get_geometries`, `query_values`, `create_table_with_geometry` | presente, em escala de função |
+| Adaptador (Adapter) | Gamma et al. (1995, p. 139) | conversores WKT; funções auxiliares de entrada | analogia; parcial |
+| Decorador (Decorator) | Gamma et al. (1995, p. 175) | `translate_expr` | analogia |
+| Construtor (Builder) | Gamma et al. (1995, p. 97) | resultado de `viz/` e duas representações | analogia |
+| Template Method | Gamma et al. (1995, p. 325) | `executingcomponent`, do Grasshopper | presente no host, ausente no Carcará |
+| Objeto humilde (Humble Object) | Meszaros (2007) | `code.py` fino sobre a biblioteca | presente em 02 e 03, parcial em 01 e 04 |
+| Esqueleto SQL | nome deste ensaio | `db/query.py`, `db/spatial_query.py` | idioma próprio |
+
 ### Fachada (Facade)
 
-Intenção: oferecer uma interface simples a um subsistema complexo (Gamma et al., 1995). Os
-componentes de consulta chamam funções de entrada como `get_geometries`, que recebe a conexão, o
-esquema, a tabela e a correção de coordenadas. Por trás dela, a biblioteca encontra a coluna de
-geometria e a chave primária da tabela, monta o SQL e ordena o resultado pela chave, ou pela primeira
-coluna quando não há chave. O componente vê uma função. As peças internas continuam públicas e outras
-partes da biblioteca as reutilizam, o que a fachada permite.
+A fachada oferece uma interface única e mais simples a um conjunto de partes de um subsistema, sem impedir que essas partes continuem acessíveis. No Carcará, os componentes de consulta chamam funções de fachada como `get_geometries`, que recebe a conexão, o esquema, a tabela e a correção de coordenadas. Por trás dela, a biblioteca detecta a coluna de geometria e a chave primária, monta a expressão SQL e ordena o resultado pela chave. O componente vê uma função, e as peças internas continuam públicas e são reutilizadas por outras partes da biblioteca, como o catálogo prevê. A fachada esconde também um custo: cada detecção abre a própria conexão com o banco, e uma leitura de geometria usa quatro.
 
 ### Adaptador (Adapter)
 
-Intenção: converter a interface de uma classe na interface que o cliente espera (Gamma et al., 1995).
-O PostGIS entrega geometria em WKT; o Grasshopper trabalha com geometria do Rhino. O módulo
-`rhino/wkt_conversion.py` converte de um para o outro nos dois sentidos, usando `shapely` como passo
-intermediário, e é ele que os componentes `CRC_WKTtoGrasshopperGeometry` e
-`CRC_GrasshopperGeometryToWKT` chamam. O módulo `geometry/wkt.py`, em Python puro, não converte: ele
-manipula o texto WKT, separando e juntando geometrias de várias partes. A correspondência é de
-espírito. O padrão fala de classes, e o Carcará faz a adaptação com funções.
+O adaptador envolve um objeto existente numa interface que o cliente espera. O PostGIS entrega geometria em WKT, e o Grasshopper trabalha com geometria do Rhino. Os módulos `rhino/wkt_conversion.py` e `geometry/wkt.py` fazem a passagem nos dois sentidos, mas copiam dados de uma representação para outra sem envolver objeto algum, o que fica na analogia. Mais perto da intenção estão as funções auxiliares de entrada do `code.py` de cada componente, como `_unwrap`, `_in_item`, `_in_list` e `_in_tree`, que adaptam os objetos de parâmetro do Grasshopper a valores comuns de Python. Aqui o veredito é parcial, porque o texto dessas funções está copiado nos 32 componentes em vez de existir uma única vez.
 
 ### Decorador (Decorator)
 
-Intenção: acrescentar uma responsabilidade a um objeto sem mudar sua interface (Gamma et al., 1995).
-Coordenadas projetadas, como as UTM (o sistema métrico usado nos mapas de Fortaleza), têm valores
-grandes demais para o Rhino desenhar com precisão. O Carcará usa uma origem falsa: um ponto perto da
-área de estudo, subtraído na leitura e somado de volta na escrita. O deslocamento acontece dentro do
-SQL, com `ST_Translate`. Uma única função, `translate_expr`, envolve qualquer expressão de geometria
-nesse deslocamento: na leitura, leva a geometria para perto da origem; na escrita e no filtro espacial,
-leva a geometria do canvas de volta às coordenadas projetadas. A expressão envolvida continua sendo uma
-expressão de geometria, e é nisso que a função lembra o padrão. Ela compõe texto SQL, não objetos. O
-capítulo 2 trata a origem falsa em detalhe.
+O decorador acrescenta dinamicamente responsabilidades a um objeto sem mudar sua interface, e Gamma et al. lhe dão o nome alternativo de Wrapper, embrulho. No Carcará, toda a correção pela origem falsa passa por `translate_expr`, chamada em quatro pontos de `db/spatial_query.py` e `db/writer.py`, que recebe uma expressão de geometria e a devolve embrulhada em `ST_Translate`. Como a função compõe texto SQL e nada é acrescentado enquanto o programa roda, a correspondência fica na analogia. O capítulo 2 trata a origem falsa em detalhe.
 
 ### Construtor (Builder)
 
-Intenção: separar a construção de um objeto complexo da sua representação, para que o mesmo processo
-produza representações diferentes (Gamma et al., 1995). Os exportadores de SVG (polilinha, círculo,
-NURBS, texto e os quatro gráficos) produzem, cada um, um pedaço do desenho, e `CRC_SaveSVG` junta os
-pedaços num documento. Há montagem em etapas, mas há uma só representação, SVG, e nenhum diretor que
-conduza a montagem. A correspondência é fraca, e o nome serve mais para descrever a divisão do
-trabalho do que para afirmar o padrão.
+O construtor separa a construção de um objeto complexo da sua representação, de modo que o mesmo processo produza representações diferentes. Em `viz/histogram.py`, a biblioteca calcula um resultado que não depende de representação (barras, eixos, grade e rótulos), e o `code.py` de `CRC_Histogram` constrói a partir dele a geometria do viewport, a janela 3D do Rhino, e o texto SVG. Faltam a interface de construtor e o diretor que o padrão prevê, e cada componente monta as duas representações à mão.
+
+### Template Method
+
+O Template Method, ou método-modelo, define o esqueleto de um algoritmo numa operação e deixa alguns passos para as subclasses, as classes que herdam essa estrutura e redefinem os passos sem mudá-la. O padrão aparece nos dez componentes do modo SDK, os que desenham sua própria pré-visualização no Rhino, mas do lado do Grasshopper, o host que hospeda o plugin. Cada um desses componentes é uma subclasse de `executingcomponent` e redefine passos como `RunScript` e `DrawViewportWires`. No próprio plugin, o esqueleto de leitura (detectar a geometria e a chave, ordenar, selecionar) aparece três vezes em `db/spatial_query.py`, repetido por cópia, e o padrão ajudaria ali se o Carcará usasse classes.
 
 ### Objeto humilde (Humble Object)
 
-Visto acima: o componente fino, a biblioteca testável (Meszaros, 2007). É o padrão que o Carcará segue
-mais de perto, com as exceções já ditas nos componentes de gráficos.
+Este padrão vem de fora do catálogo. Meszaros (2007) o descreve entre os padrões de teste, a partir de uma ideia de Feathers (2002): o que só roda num ambiente difícil de testar é reduzido ao mínimo, e a lógica vai para um objeto que se testa sozinho. No Carcará, o ambiente difícil é o Grasshopper, e a especificação do plugin fixa a regra: um `code.py` não deve ter mais que umas cinco linhas além do encanamento de entradas e saídas. Nos grupos 02 e 03 a regra se cumpre quase sempre, com scripts de consulta de cerca de 60 linhas; a exceção é `CRC_GeometryEntities`, que carrega um laço de contagem no próprio script. Nos grupos 01 e 04, sete dos dez `code.py` do modo SDK têm entre 235 e 421 linhas. O capítulo 3 mostra como os testes simulam o banco.
 
-### Esqueleto SQL parametrizado
+### O esqueleto SQL
 
-Cada consulta de navegação e de geometria tem um esqueleto SQL fixo, e só as partes variáveis, como
-esquema, tabela e coluna, aparecem como entradas do componente. Quem usa essas consultas não escreve
-SQL. O nome mais próximo no catálogo seria Template Method, mas esse padrão depende de subclasses que
-redefinem passos de um algoritmo, e o Carcará resolve o mesmo problema com funções que montam texto.
-Quem precisa de SQL livre tem `CRC_RunQuery`, `CRC_RunCommand` e `CRC_SQLComposer`. A ideia do
-esqueleto já estava nos clusters do Grasshopper descritos na dissertação que deu origem ao plugin e é o
-assunto do próximo capítulo.
+O esqueleto SQL não vem de catálogo. É o nome que este ensaio dá a um idioma do código, isto é, a um modo recorrente de escrevê-lo. Cada consulta de navegação e de geometria tem um esqueleto SQL fixo, e só as partes variáveis, como esquema, tabela e coluna, aparecem como entradas do componente. Seguem esse desenho as funções de `db/query.py` e as leituras espaciais de `db/spatial_query.py`. O esqueleto fixo não é, por si, proteção contra injeção de SQL: as partes variáveis entram por técnicas que mudam de um módulo para outro, e o filtro `where` entra como o texto que o usuário escreveu. A ideia já estava nos clusters do Grasshopper descritos na dissertação que deu origem ao plugin, e o capítulo 2 a retoma em "O esqueleto e as lacunas".
 
 <Note>
 
 Moreira (2018, p. 77).
 
 </Note>
+
+### Uma linguagem de padrões?
+
+A leitura de Alexander se sustenta em alguns pontos. Os 32 componentes formam um vocabulário finito, e cada definição de Grasshopper é uma combinação que ninguém escreveu de antemão, como em Alexander et al. (1977, p. xi) e Alexander (1979, p. 372), com a ressalva de que o usuário liga operações sem que cada uma resolva um sistema de forças. Há também um núcleo que se repete com variação local, como pedem Alexander et al. (1977, p. x, xiii–xiv): `CString` na entrada, `CToggle` como porta e `report` na saída, nos 12 componentes que consultam ou gravam no banco; um décimo terceiro, `CRC_ConnectionString`, produz a `CString`. Esse núcleo se escreve como um padrão de Alexander.
+
+O contexto é o canvas do Grasshopper, que recalcula a definição sempre que um valor muda, inclusive ao abrir o arquivo. As forças são três. Uma consulta ao banco custa tempo e, em componentes como `CRC_RunCommand`, `CRC_CreateTable` e `CRC_CreateShapefile`, grava. A credencial precisa viajar sem um repositório global. E um componente que falha não pode derrubar o canvas. A solução é passar a `CString` pelo fio, executar só quando o booleano `CToggle` estiver ligado e devolver uma string `report` com três estados: não executado, sucesso e erro. A consequência, no sentido de Gamma et al., é um custo que a especificação declara: a senha vai codificada, sem criptografia, e pode ficar visível no canvas. A origem falsa tem a mesma forma: o contexto são coordenadas projetadas grandes demais para o Rhino representar com precisão, a força é a perda de precisão, e a solução é deslocar a geometria dentro do SQL, com o deslocamento mantido como texto numérico (`utils/correction.py`).
+
+A leitura quebra em três pontos. O `metadata.json` de um componente traz nome, grupo, descrição e parâmetros, sem contexto, problema ou forças, porque os componentes são operações, ao passo que os padrões de Alexander são pares de problema e solução. Também faltam escala e vínculos declarados: os quatro grupos dividem o plugin por domínio, a ordem natural é a do fluxo de dados, do `CString` à consulta, à conversão, ao modelo e à visualização, e quem liga um componente a outro é o usuário (Alexander et al., 1977, p. xii–xiii). Por fim, a linguagem não é generativa no sentido de Alexander (1979, p. 372), em que o todo se desdobra um padrão de cada vez, porque uma definição do Grasshopper é um grafo de fluxo de dados recalculado desde o topo.
+
+Vale para o Carcará a ressalva que Gamma et al. fizeram ao próprio catálogo: há soluções nomeadas e relacionadas, com um núcleo bem definido, e nenhuma linguagem de padrões. O plugin é uma biblioteca com idiomas. Para quem o estende, a leitura aponta onde há um desenho a respeitar: a guarda de execução, a origem falsa e a divisão entre componente fino e biblioteca testável.
 
 ## O que isso muda para quem usa
 
@@ -212,15 +239,32 @@ geometria em WKT e a origem falsa.
 
 - ALEXANDER, C. et al. *A pattern language: towns, buildings, construction*. New York: Oxford
   University Press, 1977.
+- ALEXANDER, C. *The timeless way of building*. New York: Oxford University Press, 1979.
+- BEIRÃO, J. N. *CItyMaker: designing grammars for urban design*. Tese (Doutorado), Delft
+  University of Technology, Delft, 2012.
+- BEIRÃO, J.; MONTENEGRO, N.; ARROBAS, P. City information modelling: parametric urban models
+  including design support data. In: PNUM 2012, PORTUGUESE NETWORK OF URBAN MORPHOLOGY, 2012,
+  Lisboa. *Actas* [...]. Lisboa: ISCTE-IUL, 2012. p. 1122–1134.
+- BEIRÃO, J.; NOURIAN, P.; MASHHOODI, B. Parametric urban design: an interactive sketching system
+  for shaping neighborhoods. In: eCAADe CONFERENCE, 29., 2011, Ljubljana. *Respecting fragile
+  places*. Ljubljana: University of Ljubljana, Faculty of Architecture, 2011. p. 279–287.
+- FEATHERS, M. *The humble dialog box*. Object Mentor, 2002.
 - GAMMA, E. et al. *Design patterns: elements of reusable object-oriented software*. Reading:
   Addison-Wesley, 1995.
+- GIL, J.; ALMEIDA, J.; DUARTE, J. P. The backbone of a City Information Model (CIM): implementing
+  a spatial data model for urban design. In: eCAADe CONFERENCE, 29., 2011, Ljubljana. *Respecting
+  fragile places*. Ljubljana: University of Ljubljana, Faculty of Architecture, 2011. p. 143–150.
 - MESZAROS, G. *xUnit test patterns: refactoring test code*. Upper Saddle River: Addison-Wesley,
   2007.
 - MOREIRA, E. *Modelando a percepção: o ambiente do patrimônio cultural edificado na regulação
-  da forma urbana*. Dissertação (Mestrado), Universidade Federal do Ceará, Fortaleza, 2018.
-- [AUTORES a confirmar]. The use of visual programming interface for structuring a generic digital
-  framework in a CIM workflow. In: SIGRADI, 2022. [verificar autoria, local, páginas e DOI na versão
-  publicada; o manuscrito lido é a versão cega]
+  da forma urbana*. Dissertação (Mestrado em Arquitetura e Urbanismo e Design), Programa de
+  Pós-Graduação em Arquitetura, Urbanismo e Design, Universidade Federal do Ceará, Fortaleza, 2018.
+  Orientador: Daniel Ribeiro Cardoso; coorientador: José Nuno Dinis Cabral Beirão.
+- MOREIRA, E.; ALEXANDRINO, J. V. M.; MUNIZ, V. F.; CARDOSO, D. The use of visual programming
+  interface for structuring a generic digital framework in a city information modeling workflow.
+  In: CONGRESO DE LA SOCIEDAD IBEROAMERICANA DE GRÁFICA DIGITAL (SIGRADI), 26., 2022, Lima.
+  *Blucher Design Proceedings*, v. 11. São Paulo: Blucher, 2023. p. 675–686. DOI
+  10.5151/sigradi2022-sigradi2022_200.
 
 </Publication>
 

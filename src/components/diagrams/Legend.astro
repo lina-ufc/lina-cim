@@ -15,6 +15,7 @@ const G: Record<string, string> = {
 	output: '<rect class="dg-output" x="6" y="2" width="16" height="16"/>',
 	theory: '<circle class="dg-theory" cx="14" cy="10" r="8"/>',
 	item: '<rect class="dg-item" x="2" y="4" width="24" height="12"/>',
+	opt: '<rect class="dg-opt" x="2" y="4" width="24" height="12" style="rx:6px"/>',
 	view: '<rect class="dg-item dg-item--view" x="2" y="4" width="24" height="12"/>',
 	band: '<rect class="dg-band" x="2" y="2" width="24" height="16"/>',
 	env: `<rect class="dg-box" x="2" y="2" width="24" height="16" style="fill:url(#${id}-hatch)"/>`,
@@ -22,6 +23,9 @@ const G: Record<string, string> = {
 	out: '<line class="dg-out" x1="2" y1="10" x2="26" y2="10"/>',
 	loop: '<line class="dg-loop" x1="2" y1="10" x2="26" y2="10"/>',
 	rel: '<line class="dg-rel" x1="1" y1="10" x2="27" y2="10"/>',
+	onto: '<circle class="dg-onto-class" cx="14" cy="10" r="8"/>',
+	prim: '<line class="dg-orel" x1="2" y1="10" x2="26" y2="10"/>',
+	sec: '<line class="dg-orel dg-orel--sec" x1="1" y1="10" x2="27" y2="10"/>',
 };
 ---
 

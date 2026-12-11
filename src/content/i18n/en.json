@@ -56,6 +56,7 @@
   "cim.frame.legend.server": "server",
   "cim.frame.legend.tools": "computational tools",
   "cim.frame.legend.background": "background applications",
+  "cim.frame.legend.views": "information views",
   "cim.frame.legend.continuous": "continuous flow",
   "cim.frame.legend.discontinuous": "discontinuous flow",
   "cim.frame.diagram.modeler": "ALGORITHMIC MODELER",
@@ -117,5 +118,6 @@
   "cim.essay.note": "Note",
   "cim.essay.publication": "Publication",
   "cim.essay.placeholder": "diagram in preparation",
+  "cim.essay.start": "start reading",
   "cim.carcara.essay": "Read the essay"
 }

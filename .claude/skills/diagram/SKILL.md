@@ -28,7 +28,7 @@ Never draw or review several figures in one pass (owner, 2026-12-10). Each figur
 
 One script per figure: `src/diagrams/<slug>.mjs`, exporting `meta` (id, canvas, legend keys per locale) and `draw(locale)`. Header comment: what it draws, source (page, or thesis figure with page), canvas, grid lines used. Labels live in a per-locale dictionary with the same keys in `pt-br` and `en`. Links go through `src/lib/href.mjs` with the base path.
 
-Draw only with the primitives exported by `src/lib/diagram/board.mjs`: `canvas`, `text`, `svg`, `phase`, `theory`, `server`, `splitServer`, `box`, `icon`, `conn` (`branch` is its alias for connectors that leave another connector), `port`, `link`. A missing primitive or option goes into `board.mjs` and the 2026-12-09 spec, never into one figure. Connector paths are never hand-written. Output is classes only (`dg-*`), no literal colour, width, dash, radius or font size; ids are prefixed with the figure id.
+Draw only with the primitives exported by `src/lib/diagram/board.mjs`: `canvas`, `text`, `svg`, `phase`, `theory`, `server`, `splitServer`, `box`, `band`, `item`, `icon`, `conn` (`branch` is its alias for connectors that leave another connector), `port`, `link`. A missing primitive or option goes into `board.mjs` and the 2026-12-09 spec, never into one figure. Connector paths are never hand-written. Output is classes only (`dg-*`), no literal colour, width, dash, radius or font size; ids are prefixed with the figure id.
 
 Hard rules, kept with their dates (the renderer throws on the first three):
 

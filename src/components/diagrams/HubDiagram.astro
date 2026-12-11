@@ -1,0 +1,83 @@
+---
+// The shared database as interoperability node: four platforms read and write it, it holds three
+// schemas (Gil, Almeida & Duarte 2011), and user profiles with differentiated access sit around it (p. 144).
+// Square-width canvas, 432 x 584 (grown in height by 8s so the line labels fit): axis x = 216.
+// Tools in one row (centres 60, 164, 268, 372, y = 56); each line jogs 32 left at y = 128 so its label fits on the right.
+import { localeHref } from '../../lib/href.mjs';
+import Defs from './Defs.astro';
+import Legend from './Legend.astro';
+import { hex, link, port } from './shapes.mjs';
+
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const L = {
+	'pt-br': {
+		aria: 'O banco de dados compartilhado ao centro, com três esquemas: ambiente urbano, processo de projeto e propostas. SIG, modelador visual, análise e CAD leem e gravam nele; planejadores, pesquisadores e comunidade o acessam por perfis.',
+		db: ['Banco', 'compartilhado'], sgbd: 'SGBDR', schemas: 'Esquemas', roles: 'Perfis de acesso', access: 'acesso por perfil',
+		schema: ['ambiente urbano', 'processo de projeto', 'propostas'], role: ['planejadores', 'pesquisadores', 'comunidade'],
+		gis: { n: 'SIG', w: ['camadas', 'e mapas'] }, vpi: { n: 'Modelador', s: 'visual', w: ['geometria', 'em WKT e', 'indicadores'] },
+		an: { n: 'Análise', w: ['consultas', 'SQL'] }, cad: { n: 'CAD', w: ['desenho'] },
+		k: ['ferramenta', 'banco de dados', 'esquema ou perfil', 'grupo de perfis', 'troca de dados nos dois sentidos', 'acesso por perfil'],
+	},
+	en: {
+		aria: 'The shared database at the centre, with three schemas: urban environment, design process and proposals. GIS, visual modeller, analysis and CAD read and write it; planners, researchers and the community reach it through user roles.',
+		db: ['Shared', 'database'], sgbd: 'RDBMS', schemas: 'Schemas', roles: 'Access roles', access: 'access by role',
+		schema: ['urban environment', 'design process', 'proposals'], role: ['planners', 'researchers', 'community'],
+		gis: { n: 'GIS', w: ['layers', 'and maps'] }, vpi: { n: 'Visual', s: 'modeller', w: ['geometry', 'in WKT and', 'indicators'] },
+		an: { n: 'Analysis', w: ['SQL', 'queries'] }, cad: { n: 'CAD', w: ['drawing'] },
+		k: ['tool', 'database', 'schema or role', 'group of roles', 'data exchanged both ways', 'access by role'],
+	},
+}[locale];
+const carcara = localeHref(import.meta.env.BASE_URL, locale, 'tools/carcara/');
+const tools = [[60, L.gis], [164, L.vpi], [268, L.an], [372, L.cad]] as const;
+const T = (x: number) => ({ kind: 'circle' as const, cx: x, cy: 56, r: 44 });
+const box = { kind: 'rect' as const, x: 8, y: 240, w: 416, h: 208 };
+const band = { kind: 'rect' as const, x: 8, y: 504, w: 416, h: 72 };
+const JOG = 32;
+// Tool S port, down 24 to the jog, left 32, straight down into the database box.
+const lines = tools.map(([x]) => link(port(T(x), 'S'), port(box, 'N', x - JOG - 216), { via: 128 }));
+const rel = link(port(box, 'S'), port(band, 'N'));
+---
+
+<div class="dg-figure not-content">
+	<div class="dg-scroll">
+		<svg class="dg dg--square" viewBox="0 0 432 584" role="group" aria-label={L.aria}>
+			<Defs id="hub" />
+			<rect class="dg-band" x={band.x} y={band.y} width={band.w} height={band.h} />
+			<rect class="dg-box" x={box.x} y={box.y} width={box.w} height={box.h} />
+			{lines.map((d) => <path class="dg-flow" d={d} marker-start="url(#hub-flow)" marker-end="url(#hub-flow)" />)}
+			<path class="dg-rel" d={rel} />
+			<text x="222" y="480" class="dg-sub">{L.access}</text>
+			{tools.map(([x, t]) => (
+				<g>
+					<circle class="dg-tool" cx={x} cy="56" r="44" />
+					<text x={x} y={'s' in t ? 55 : 61} text-anchor="middle">{t.n}</text>
+					{'s' in t && <text x={x} y="72" text-anchor="middle" class="dg-sub">{t.s}</text>}
+					{t.w.map((w, i) => <text x={x - JOG + 6} y={150 + i * 15} class="dg-sub">{w}</text>)}
+				</g>
+			))}
+			<a class="dg-link" href={carcara}>
+				<rect x="96" y="192" width="72" height="24" rx="12" />
+				<text x="132" y="208.5" text-anchor="middle" class="dg-sub dg-on-dark">Carcará</text>
+			</a>
+			<polygon class="dg-server" points={hex(112, 344, 69)} />
+			<text x="112" y="332" text-anchor="middle" class="dg-on-dark">{L.db[0]}</text>
+			<text x="112" y="350" text-anchor="middle" class="dg-on-dark">{L.db[1]}</text>
+			<text x="112" y="371" text-anchor="middle" class="dg-sub dg-on-dark">{L.sgbd}</text>
+			<text x="216" y="276" class="dg-caps">{L.schemas}</text>
+			{L.schema.map((s, i) => (
+				<g>
+					<rect class="dg-item" x="216" y={288 + i * 40} width="192" height="32" />
+					<text x="312" y={309 + i * 40} text-anchor="middle" class="dg-text">{s}</text>
+				</g>
+			))}
+			<text x="24" y="528" class="dg-caps">{L.roles}</text>
+			{L.role.map((r, i) => (
+				<g>
+					<rect class="dg-item" x={20 + i * 136} y="536" width="120" height="32" />
+					<text x={80 + i * 136} y="557" text-anchor="middle" class="dg-text">{r}</text>
+				</g>
+			))}
+		</svg>
+	</div>
+	<Legend id="hub" keys={[['tool', L.k[0]], ['server', L.k[1]], ['item', L.k[2]], ['band', L.k[3]], ['flow', L.k[4]], ['rel', L.k[5]]]} />
+</div>

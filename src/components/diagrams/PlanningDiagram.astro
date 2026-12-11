@@ -1,0 +1,66 @@
+---
+// Redraw of Moreira (2018, figs. 02 and 03), after Moreira and Andrade (2018): the six stages of planning as a linear chain
+// (classic regulatory planning) and as a ring (contemporary planning). The original links every stage to every other;
+// that graph cannot be drawn without crossings (design system 1.2, point 7), so the ring keeps the neighbour links.
+import Defs from './Defs.astro';
+import Legend from './Legend.astro';
+import { port, link } from './shapes.mjs';
+
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const L = {
+	'pt-br': {
+		aria: 'As mesmas seis etapas do planejamento, descrição do problema, definição de objetivos, geração de alternativas, escolha da melhor alternativa, implementação e monitoramento, em duas disposições. À esquerda, o planejamento regulatório clássico as encadeia numa linha, sem retorno. À direita, o planejamento contemporâneo as dispõe num anel em que as etapas vizinhas trocam informação nos dois sentidos, em torno das três contribuições científicas de Webster: descrição, predição e prescrição. No original cada etapa se liga a todas as outras; a figura mostra só as ligações entre vizinhas.',
+		stages: [['descrição', 'do problema'], ['definição', 'de objetivos'], ['geração de', 'alternativas'], ['escolha da melhor', 'alternativa'], ['implementação'], ['monitoramento']],
+		ta: 'Regulatório clássico', sa: 'cadeia linear, sem retorno', tb: 'Contemporâneo', sb: 'anel contínuo, com retroalimentação',
+		sci: ['descrição', 'predição', 'prescrição'],
+		k: ['etapa do planejamento', 'fluxo de informação', 'contribuições científicas (Webster)'],
+	},
+	en: {
+		aria: 'The same six planning stages, problem description, goal definition, generating alternatives, choosing the best alternative, implementation and monitoring, in two arrangements. On the left, classic regulatory planning chains them in a line, with no return. On the right, contemporary planning sets them in a ring where neighbouring stages exchange information both ways, around the three scientific contributions of Webster: description, prediction and prescription. In the original every stage links to every other; the figure shows only the links between neighbours.',
+		stages: [['problem', 'description'], ['goal', 'definition'], ['generating', 'alternatives'], ['choosing the best', 'alternative'], ['implementation'], ['monitoring']],
+		ta: 'Classic regulatory', sa: 'linear chain, no return', tb: 'Contemporary', sb: 'continuous ring with feedback',
+		sci: ['description', 'prediction', 'prescription'],
+		k: ['planning stage', 'information flow', 'scientific contributions (Webster)'],
+	},
+}[locale];
+const keys = ['phase', 'flow', 'band'].map((g, i) => [g, L.k[i]] as [string, string]);
+
+// Wide canvas, 768 x 544. Chain centred on x = 152 (y 96 to 496, step 80); ring centred on (520, 296), radius 184:
+// top, upper right, lower right, bottom, lower left, upper left, clockwise.
+const R = (cx: number, cy: number, w = 144, h = 48) => ({ kind: 'rect', x: cx - w / 2, y: cy - h / 2, w, h });
+const chain = L.stages.map((t, i) => ({ t, n: R(152, 96 + 80 * i) }));
+const ring = L.stages.map((t, i) => ({ t, n: R(...([[520, 112], [680, 204], [680, 388], [520, 480], [360, 388], [360, 204]][i] as [number, number])) }));
+const steps = chain.slice(1).map((c, i) => link(port(chain[i].n, 'S'), port(c.n, 'N')));
+const sides = [['E', 'N', 's'], ['S', 'N', 'elbow'], ['S', 'E', 's'], ['W', 'S', 's'], ['N', 'S', 'elbow'], ['N', 'W', 's']] as const;
+const loops = sides.map(([a, b, style], i) => link(port(ring[i].n, a), port(ring[(i + 1) % 6].n, b), { style }));
+const label = (n: any, t: string[]) => t.map((s, i) => ({ s, y: n.y + n.h / 2 + (t.length === 1 ? 5 : i ? 16 : -1) }));
+---
+
+<div class="dg-figure not-content">
+	<div class="dg-scroll">
+		<svg class="dg dg--wide" viewBox="0 0 768 544" role="img" aria-label={L.aria}>
+			<Defs id="pl" />
+			<line class="dg-rule" x1="264" y1="24" x2="264" y2="520" />
+			<text x="152" y="32" text-anchor="middle" class="dg-title">{L.ta}</text>
+			<text x="152" y="52" text-anchor="middle" class="dg-sub">{L.sa}</text>
+			<text x="520" y="32" text-anchor="middle" class="dg-title">{L.tb}</text>
+			<text x="520" y="52" text-anchor="middle" class="dg-sub">{L.sb}</text>
+			{steps.map((d) => <path class="dg-flow" d={d} marker-end="url(#pl-flow)" />)}
+			{loops.map((d) => <path class="dg-flow" d={d} marker-start="url(#pl-flow)" marker-end="url(#pl-flow)" />)}
+			<rect class="dg-band" x="456" y="228" width="128" height="136" />
+			{L.sci.map((t, i) => (
+				<g>
+					<rect class="dg-item" x="468" y={240 + 40 * i} width="104" height="32" />
+					<text x="520" y={261 + 40 * i} text-anchor="middle" class="dg-text">{t}</text>
+				</g>
+			))}
+			{[...chain, ...ring].map(({ t, n }) => (
+				<g>
+					<rect class="dg-phase" x={n.x} y={n.y} width={n.w} height={n.h} />
+					{label(n, t).map((l) => <text x={n.x + n.w / 2} y={l.y} text-anchor="middle" class="dg-text">{l.s}</text>)}
+				</g>
+			))}
+		</svg>
+	</div>
+	<Legend id="pl" keys={keys} />
+</div>

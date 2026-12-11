@@ -1,0 +1,139 @@
+---
+title: Os dados no centro
+description: O banco de dados compartilhado como nó de interoperabilidade e a ontologia da cidade que estrutura o que ele guarda.
+template: splash
+pagination: false
+sidebar:
+  order: 3
+---
+
+import Essay from '../../../../components/essay/Essay.astro';
+import Panel from '../../../../components/essay/Panel.astro';
+import Diagram from '../../../../components/diagrams/Diagram.astro';
+import Quote from '../../../../components/essay/Quote.astro';
+import Note from '../../../../components/essay/Note.astro';
+import Publication from '../../../../components/essay/Publication.astro';
+
+<Essay essay="abordagem" chapter="os-dados-no-centro" lede="Na abordagem que adotamos, o centro do CIM é um banco de dados relacional compartilhado. Ele é o nó de interoperabilidade entre as plataformas que leem, analisam e gravam a informação da cidade, e uma ontologia da cidade dá estrutura ao que ele guarda.">
+
+## O banco como nó de interoperabilidade
+
+Duas plataformas são interoperáveis quando uma consegue usar os dados produzidos pela outra. Há dois caminhos para isso. O primeiro, seguido pela leitura do CIM como BIM ampliado, padroniza o formato de troca, como fazem o IFC e o CityGML. O segundo dispensa a troca de arquivos: as plataformas leem e gravam no mesmo repositório. Nós seguimos o segundo e colocamos esse repositório num sistema gerenciador de banco de dados relacional (SGBDR) compartilhado, pelo qual passam o sistema de informação geográfica (SIG), o ambiente de projeto e as ferramentas de análise. O SGBDR é o programa, aqui o PostgreSQL; o banco de dados é o conjunto de dados que ele gerencia. Daqui em diante, "o banco" designa os dois.
+
+<Note>
+
+Lima et al. (2020, p. 518, legenda da Fig. 1) descrevem o SGBDR como o centro (*hub*) da interoperabilidade entre as aplicações do ambiente de CIM.
+
+</Note>
+
+A escolha de um SGBDR tem justificativa na literatura do projeto urbano. Gil, Almeida e Duarte (2011) partem das dificuldades do projeto urbano (muitos agentes, informação de fontes e formatos variados, grandes volumes de dados para usuários diferentes) e listam o que um banco de dados espacial oferece a esse trabalho. Ele gere perfis de usuário com níveis de acesso distintos e serve de plataforma a que se ligam as ferramentas de projeto e de análise. Guarda geometria e atributos juntos e importa muitos formatos de dados, de imagem, de SIG e de CAD. Por fim, dá acesso local ou remoto a um único repositório, que evita duplicações e mantém a versão mais recente ao alcance de todos. Lima et al. (2020) retomam essa lista ao adotar o SGBDR como base do modelo.
+
+<Note>
+
+Gil, Almeida e Duarte (2011, p. 143–144); Lima et al. (2020, p. 517).
+
+</Note>
+
+Os autores escolhem o PostgreSQL com o PostGIS, a extensão espacial do PostgreSQL. Um dos motivos é prático: tarefas de edição e fusão de tabelas que travavam ou falhavam em shapefiles, o formato de arquivo mais comum nos SIG, passaram a rodar no banco, e algumas operações caíram de quarenta para quatro minutos. Outro é de arquitetura: os cálculos de indicadores podem ficar em funções escritas em SQL, a linguagem de consulta dos bancos relacionais, dentro do banco e independentes de qualquer interface. Os autores implementam assim os seus, e a camada de projeto só envia as consultas.
+
+<Note>
+
+Gil, Almeida e Duarte (2011, p. 147–150).
+
+</Note>
+
+Na arquitetura de Beirão, Montenegro e Arrobas (2012), apresentada no capítulo anterior, o banco também recebe o que o projeto produz: os desenhos e os indicadores feitos no Rhino e no Grasshopper voltam a ele como novas tabelas, que o SIG lê em seguida. Montenegro (2015) dá ao banco o papel de ponte entre os três submodelos do projeto City Induction (formulação, geração e avaliação). Nessas fontes, a avaliação apoiada no banco é um plano ou uma prova de conceito; o capítulo 4 examina até onde ela chegou.
+
+<Note>
+
+Beirão, Montenegro e Arrobas (2012, p. 1127–1128, 1131); Montenegro (2015, p. 139); Gil, Almeida e Duarte (2011, p. 150).
+
+</Note>
+
+## Da ontologia ao esquema
+
+O capítulo anterior apresentou a ontologia da cidade do City Induction e os oito sistemas em que Beirão (2012) a detalha. Resta ver como uma ontologia vira estrutura de banco. Beirão (2012) lembra que ontologias são incompletas por definição e evoluem, e as fontes não trazem uma lista única de classes; nós não impomos uma.
+
+<Note>
+
+Beirão (2012, p. 77–78).
+
+</Note>
+
+Duarte et al. (2012) organizam o ambiente urbano em cinco classes principais: redes, blocos, zonas, paisagens e pontos focais. Beirão e Duarte (2018) falam também em cinco sistemas, com outra composição: vias, construído, propriedade, físico e pontos focais. Beirão (2012) chega aos oito sistemas mostrados no capítulo anterior. Gil, Almeida e Duarte (2011) agrupam o ambiente urbano em paisagem, construído, mobilidade, limites e sistemas de informação, e acrescentam um domínio separado para o processo de projeto. Parte da variação vem da cultura e da língua: os nomes de ruas e de componentes dependem do contexto local, e a ontologia precisa de adaptação a cada lugar.
+
+<Note>
+
+Duarte et al. (2012, p. 84); Beirão e Duarte (2018, p. 226–227); Beirão (2012, p. 171); Gil, Almeida e Duarte (2011, p. 145–146); Beirão et al. (2009, p. 133).
+
+</Note>
+
+As implementações também diferem. Em Gil, Almeida e Duarte (2011), a ontologia vira esquema relacional: um esquema para o ambiente urbano, outro para o processo de projeto, e um esquema por proposta, espelhando o do ambiente, com prefixos de grupo que nomeiam as tabelas. Em Beirão (2012), ela organiza classes e camadas de modo que o resultado do projeto continue compatível com o SIG. Montenegro (2015) critica a forma relacional: num SIG, as categorias são atributos sem semântica sobre as relações, e trocar de taxonomia, de uma classificação de uso do solo para outra, exige remodelar o banco. A tese propõe ontologias em OWL (*Web Ontology Language*, linguagem para descrever ontologias) fora do banco, com uma base fixa e ontologias do usuário que a estendem. Mesmo assim, o próprio trabalho de Montenegro usa o PostGIS como ponte de integração e conclui que a adaptação dos dados às ontologias custa esforço, mas aumenta a interoperabilidade e a flexibilidade. Nos três casos o banco segue como nó de interoperabilidade.
+
+<Note>
+
+Gil, Almeida e Duarte (2011, p. 145–146); Beirão (2012, p. 171, 173); Montenegro (2015, p. 25–26, 90–91, 139, 159).
+
+</Note>
+
+Ao lado da ontologia do ambiente, as fontes pedem uma do processo de projeto. Beirão (2012) prevê três tipos de banco, com os dados existentes, as metas e os requisitos, e os dados gerados, com o registro da sequência de projeto, e recomenda para o CIM uma ontologia do processo que traga as medidas de base dos indicadores. Como o capítulo 4 detalha, os números de uma análise só ganham sentido diante dessas referências (Gil e Duarte, 2008); por isso, concluímos, elas devem ficar no mesmo banco que os dados avaliados. No modelo de Duarte et al. (2012), os resultados da avaliação são guardados no banco do projeto e podem alimentar a geração.
+
+<Note>
+
+Beirão (2012, p. 125, 227–228); Gil e Duarte (2008, p. 261); Duarte et al. (2012, p. 97–98).
+
+</Note>
+
+<Panel wide eyebrow="Modelo de dados" title="Dois domínios e um esquema por proposta" alt="Banco de dados espacial com o esquema do ambiente urbano, com cinco grupos, o do processo de projeto, com sete, e um esquema por proposta com a estrutura do ambiente urbano. Fontes de dados externas entram pelo SIG, que lê e grava o ambiente urbano; o CAD com interface visual de programação (IVP) lê e grava as propostas; funções no banco calculam indicadores das propostas e os gravam no apoio ao projeto.">
+
+O banco separa o ambiente urbano, existente ou planejado, do processo de projeto. O processo reúne os elementos do plano (zonas, eixos e pontos focais) e o apoio ao projeto: a regulação e a análise do sítio e do projeto, as metas e os resultados da avaliação, isto é, as regras, as metas e a avaliação de cada proposta. Cada proposta fica num esquema próprio, com a mesma estrutura do ambiente urbano. Funções dentro do banco calculam indicadores de cada proposta e os gravam no apoio ao projeto. Na leitura atualizada que propomos, fontes de dados externas entram pelo SIG, que lê e grava o ambiente urbano, e o CAD com interface visual de programação (IVP) lê e grava as propostas; nas fontes, o módulo de geração não chegou a ser integrado.
+
+<div slot="diagram"><Diagram slug="datamodel" source="Fonte: esquemas, grupos, importação e indicadores adaptados de Gil, Almeida e Duarte (2011, p. 144–149); as plataformas em torno do banco são atualização nossa." /></div>
+</Panel>
+
+## Dados e informação
+
+Reunir dados num banco não basta para saber algo sobre a cidade. Harris e Batty (1993) observam que o SIG cria informação ao sobrepor e combinar dados geográficos, mas que suas operações raramente se apoiam num modelo substantivo do sistema em estudo. Para marcar a diferença entre dados e informação, retomam uma observação de Shubik (1979 apud Harris e Batty, 1993, p. 187).
+
+<Quote cite="Harris e Batty (1993, p. 187, tradução nossa)" original="A decade or more ago Martin Shubik (1979) cogently remarked, “...ours is a data-rich but information-poor society.” In fact, it is the functions to which information systems are put that transform data into information, and thus the extent to which such systems inform relates to the functions which they enable.">
+
+Há uma década ou mais, Martin Shubik (1979) observou com acerto: “[…] a nossa é uma sociedade rica em dados, mas pobre em informação”. De fato, são as funções a que os sistemas de informação se prestam que transformam dados em informação, e assim o quanto esses sistemas informam depende das funções que eles possibilitam.
+
+</Quote>
+
+Para os autores, o planejamento pede quatro corpos de teoria: a da computação, a do funcionamento social e funcional do que se planeja, a do próprio planejamento e a da representação espacial. No primeiro capítulo, os dados serviam à descrição e os modelos de processo, à predição condicional; a prescrição podia apoiar-se em modelos, mas a escolha dos objetivos continuava a depender de critérios negociados entre os atores. O CIM centrado em dados é, assim, um apoio ao projeto: torna visíveis algumas consequências mensuráveis de cada decisão, e a escolha continua com quem projeta e negocia o plano.
+
+<Note>
+
+Harris e Batty (1993, p. 185, 187).
+
+</Note>
+
+Há ainda limites práticos, que as próprias fontes registram. Usar um banco espacial no projeto exige conhecimento de SIG e de bancos de dados, e por isso as interfaces precisam ser amigáveis. Preparar os dados dá trabalho. Ligar conjuntos de dados exige chaves comuns, que em geral não existem (Batty, 2013), e um esquema compartilhado não cria as chaves que faltam nas fontes. É preciso mapear atributos e geometrias de cada fonte para o modelo e reclassificar valores, e atributos ausentes têm de ser derivados, levantados ou abandonados, o que restringe as análises possíveis. E as bases disponíveis podem estar incompletas, a ponto de a informação necessária ter de ser produzida no próprio modelo de projeto.
+
+<Note>
+
+Gil, Almeida e Duarte (2011, p. 148, 150); Batty (2013, p. 276); Beirão, Mendes e Celani (2015, p. 106).
+
+</Note>
+
+O capítulo seguinte trata do processo de projeto que se apoia nesse nó e das plataformas que chegam a ele: o SIG e o CAD com interface visual de programação.
+
+<Publication>
+
+- BATTY, M. Big data, smart cities and city planning. *Dialogues in Human Geography*, v. 3, n. 3, p. 274–279, 2013. DOI 10.1177/2043820613513390.
+- BEIRÃO, J. N. *CItyMaker: designing grammars for urban design*. Tese (Doutorado), Delft University of Technology, Delft, 2012.
+- BEIRÃO, J.; MENDES, L. T.; CELANI, G. O uso do CIM (City Information Modeling) para geração de implantação em conjuntos de habitação de interesse social: uma experiência de ensino. *Gestão e Tecnologia de Projetos*, v. 10, n. 2, p. 101–112, 2015. DOI 10.11606/gtp.v10i2.102564.
+- BEIRÃO, J.; MONTENEGRO, N.; ARROBAS, P. City information modelling: parametric urban models including design support data. In: PNUM 2012, PORTUGUESE NETWORK OF URBAN MORPHOLOGY, 2012, Lisboa. *Actas* [...]. Lisboa: ISCTE-IUL, 2012. p. 1122–1134.
+- BEIRÃO, J.; MONTENEGRO, N.; GIL, J.; DUARTE, J. P.; STOUFFS, R. The city as a street system: a street description for a city ontology. In: SIGRADI, 13., 2009, São Paulo. *Anais* [...]. São Paulo, 2009. p. 132–134.
+- BEIRÃO, J. N.; DUARTE, J. P. Generic grammars for design domains. *Artificial Intelligence for Engineering Design, Analysis and Manufacturing*, v. 32, n. 2, p. 225–239, 2018. DOI 10.1017/S0890060417000452.
+- DUARTE, J. P.; BEIRÃO, J. N.; MONTENEGRO, N.; GIL, J. City Induction: a model for formulating, generating, and evaluating urban designs. In: ARISONA, S. M. et al. (ed.). *Digital urban modeling and simulation*. Berlin: Springer, 2012. p. 79–104. (Communications in Computer and Information Science, 242).
+- GIL, J.; ALMEIDA, J.; DUARTE, J. P. The backbone of a City Information Model (CIM): implementing a spatial data model for urban design. In: eCAADe CONFERENCE, 29., 2011, Ljubljana. *Respecting fragile places*. Ljubljana: University of Ljubljana, Faculty of Architecture, 2011. p. 143–150.
+- GIL, J.; DUARTE, J. P. Towards an urban design evaluation framework: integrating spatial analysis techniques in the parametric urban design process. In: eCAADe CONFERENCE, 26., 2008, Antwerp. *Architecture in computro*. Antwerp, 2008. p. 257–264.
+- HARRIS, B.; BATTY, M. Locational models, geographic information and planning support systems. *Journal of Planning Education and Research*, v. 12, n. 3, p. 184–198, 1993. DOI 10.1177/0739456X9301200302.
+- LIMA, M. Q. C.; MOREIRA, E.; FARIAS, S.; FREITAS, C. F. S. A data-driven approach to inform planning process in informal settlements. In: CONGRESO DE LA SOCIEDAD IBEROAMERICANA DE GRÁFICA DIGITAL (SIGRADI), 24., 2020, Medellín. *Blucher Design Proceedings*, v. 8, n. 4. São Paulo: Blucher, 2021. p. 516–521. DOI 10.5151/sigradi2020-71.
+- MONTENEGRO, N. F. S. C. *CityPlan: contributo para o desenvolvimento de uma metodologia e ferramenta computacional para apoio ao desenho urbano*. Tese (Doutorado em Urbanismo), Faculdade de Arquitetura, Universidade de Lisboa, Lisboa, 2015.
+
+</Publication>
+
+</Essay>

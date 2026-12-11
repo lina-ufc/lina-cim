@@ -1,10 +1,10 @@
 ---
-const { eyebrow, title, alt, wide = false } = Astro.props as { eyebrow: string; title: string; alt?: string; wide?: boolean };
+const { eyebrow, title, alt, wide = false, id } = Astro.props as { eyebrow: string; title: string; alt?: string; wide?: boolean; id?: string };
 const t = Astro.locals.t;
 const label = t('cim.essay.placeholder');
 ---
 
-<section class:list={['panel', { wide }]} aria-label={title}>
+<section id={id} class:list={['panel', { wide }]} aria-label={title}>
 	<div class="text">
 		<p class="cim-eyebrow">{eyebrow}</p>
 		<h3>{title}</h3>

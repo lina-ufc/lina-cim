@@ -1,0 +1,108 @@
+---
+// Two readings of CIM compared row by row: BIM scaled up to the city vs. support to the urban design
+// process. Synthesis of this essay (chapter "Dois sentidos de CIM"), not a redraw of one source.
+import Defs from './Defs.astro';
+import Legend from './Legend.astro';
+import { hex, port, link } from './shapes.mjs';
+
+const locale = Astro.locals.starlightRoute.locale as 'pt-br' | 'en';
+const L = {
+	'pt-br': {
+		aria: 'Comparação em cinco linhas entre duas colunas. À esquerda, o CIM como BIM ampliado: parte do edifício, a unidade é o elemento físico com nível de detalhe, camadas somadas (edifício, cidade em 3D, sensores, gêmeo digital), guarda ativos físicos e serve à gestão e à operação. À direita, o CIM como apoio ao projeto: parte do domínio do planejamento, a unidade é a classe da ontologia da cidade, um banco compartilhado é lido e gravado por SIG e modelador visual, guarda a cidade e os dados de projeto e serve ao projeto urbano.',
+		a: 'CIM como BIM ampliado', b: 'CIM como apoio ao projeto',
+		rows: [['PONTO DE', 'PARTIDA'], ['UNIDADE DO', 'MODELO'], ['ESTRUTURA'], ['CONTEÚDO'], ['FINALIDADE']],
+		cells: [
+			[['Edifício', 'BIM estendido à cidade'], ['Domínio do planejamento', 'problemas, metas, regras']],
+			[['Elemento físico', 'nível de detalhe (LoD)'], ['Classe da ontologia', 'eixos, ruas, quadras, lotes']],
+			null,
+			[['Ativos físicos', 'descritos por níveis de detalhe'], ['Cidade e projeto', 'regras, metas, alternativas']],
+			[['Gestão e operação', 'dos ativos'], ['Projeto urbano', 'avaliação de alternativas']],
+		],
+		left: [['Edifício', 'BIM, IFC'], ['+ cidade em 3D', 'SIG, CityGML'], ['+ sensores', 'IoT'], ['gêmeo digital', 'gestão de ativos']],
+		onto: 'Ontologia da cidade',
+		db: 'banco', gis: 'SIG', vpi: 'modelador', foot: ['camadas somadas ao modelo do edifício', 'ferramentas em torno de um banco'],
+		k: ['modelo, estrutura de dados', 'banco de dados', 'ferramenta', 'fluxo contínuo de informação', 'relação de estrutura'],
+	},
+	en: {
+		aria: 'Five-row comparison between two columns. Left, CIM as BIM scaled up: starts from the building, the unit is the physical element with a level of detail, stacked layers (building, 3D city, sensors, digital twin), stores physical assets and serves management and operation. Right, CIM as design support: starts from the planning domain, the unit is a class of the city ontology, a shared database is read and written by GIS and visual modeller, stores the city and design data and serves urban design.',
+		a: 'CIM as BIM scaled up', b: 'CIM as design support',
+		rows: [['STARTING', 'POINT'], ['MODEL', 'UNIT'], ['STRUCTURE'], ['CONTENT'], ['PURPOSE']],
+		cells: [
+			[['Building', 'BIM extended to the city'], ['Planning domain', 'problems, goals, rules']],
+			[['Physical element', 'level of detail (LoD)'], ['Ontology class', 'axes, streets, blocks, plots']],
+			null,
+			[['Physical assets', 'described by levels of detail'], ['City and design', 'rules, goals, alternatives']],
+			[['Management and operation', 'of the assets'], ['Urban design', 'evaluating alternatives']],
+		],
+		left: [['Building', 'BIM, IFC'], ['+ 3D city', 'GIS, CityGML'], ['+ sensors', 'IoT'], ['digital twin', 'asset management']],
+		onto: 'City ontology',
+		db: 'DB', gis: 'GIS', vpi: 'modeller', foot: ['layers added to the building model', 'tools around one database'],
+		k: ['model, data structure', 'database', 'tool', 'continuous information flow', 'structural relation'],
+	},
+}[locale];
+const keys = ['item', 'server', 'tool', 'flow', 'rel'].map((g, i) => [g, L.k[i]] as [string, string]);
+
+// Wide canvas, 768 x 584. Gutter x 8-128 holds the row labels; columns centred on x = 288 and x = 608;
+// rows are 56 tall from y = 56, except row 3 (168-464) which holds the two structures.
+const bounds = [56, 112, 168, 464, 520, 576];
+const row = (i: number) => ({ y: bounds[i], cy: (bounds[i] + bounds[i + 1]) / 2 });
+
+// Row 3 left: stack of layers (items x 144-432, step 64). Right: ontology -> database <-> GIS, modeller.
+const layers = L.left.map((_, i) => ({ kind: 'rect' as const, x: 144, y: 184 + i * 64, w: 288, h: 32 }));
+const onto = { kind: 'rect' as const, x: 512, y: 184, w: 192, h: 32 };
+const db = { kind: 'hex' as const, cx: 608, cy: 288, r: 33 };
+const gis = { kind: 'circle' as const, cx: 512, cy: 384, r: 40 };
+const vpi = { kind: 'circle' as const, cx: 704, cy: 384, r: 40 };
+const stack = layers.slice(1).map((n, i) => link(port(layers[i], 'S'), port(n, 'N')));
+const dOnto = link(port(onto, 'S'), port(db, 'N'));
+const dGis = link(port(db, 'W'), port(gis, 'N'));
+const dVpi = link(port(db, 'E'), port(vpi, 'N'));
+---
+
+<div class="dg-figure not-content">
+	<div class="dg-scroll">
+		<svg class="dg dg--wide" viewBox="0 0 768 584" role="img" aria-label={L.aria}>
+			<Defs id="tm" />
+			<text x="288" y="32" text-anchor="middle" class="dg-title">{L.a}</text>
+			<text x="608" y="32" text-anchor="middle" class="dg-title">{L.b}</text>
+			<line class="dg-rule" x1="448" y1="16" x2="448" y2="576" />
+			{bounds.map((y) => <line class="dg-rule" x1="8" y1={y} x2="760" y2={y} />)}
+			{L.rows.map((lines, i) => {
+				const { y, cy } = row(i);
+				const top = i === 2 ? y + 24 : cy + 5 - (lines.length - 1) * 8;
+				return lines.map((t, j) => <text x="8" y={top + j * 16} class="dg-caps">{t}</text>);
+			})}
+			{L.cells.map((c, i) => c && [288, 608].map((x, k) => (
+				<g>
+					<text x={x} y={row(i).cy - 1} text-anchor="middle">{c[k][0]}</text>
+					<text x={x} y={row(i).cy + 16} text-anchor="middle" class="dg-sub">{c[k][1]}</text>
+				</g>
+			)))}
+
+			<!-- row 3, left: layers added one to the next -->
+			{stack.map((d) => <path class="dg-rel" d={d} marker-end="url(#tm-rel)" />)}
+			{layers.map((n, i) => (
+				<g>
+					<rect class="dg-item" x={n.x} y={n.y} width={n.w} height={n.h} />
+					<text x={n.x + 12} y={n.y + 21}>{L.left[i][0]}</text>
+					<text x={n.x + n.w - 12} y={n.y + 21} text-anchor="end" class="dg-sub">{L.left[i][1]}</text>
+				</g>
+			))}
+			<!-- row 3, right: one database, tools around it -->
+			<path class="dg-rel" d={dOnto} marker-end="url(#tm-rel)" />
+			<path class="dg-flow" d={dGis} marker-start="url(#tm-flow)" marker-end="url(#tm-flow)" />
+			<path class="dg-flow" d={dVpi} marker-start="url(#tm-flow)" marker-end="url(#tm-flow)" />
+			<rect class="dg-item" x={onto.x} y={onto.y} width={onto.w} height={onto.h} />
+			<text x={onto.x + onto.w / 2} y={onto.y + 21} text-anchor="middle">{L.onto}</text>
+			<polygon class="dg-server" points={hex(db.cx, db.cy, db.r)} />
+			<text x={db.cx} y={db.cy + 4.5} text-anchor="middle" class="dg-sub dg-on-dark">{L.db}</text>
+			<circle class="dg-tool" cx={gis.cx} cy={gis.cy} r={gis.r} />
+			<text x={gis.cx} y={gis.cy + 5} text-anchor="middle">{L.gis}</text>
+			<circle class="dg-tool" cx={vpi.cx} cy={vpi.cy} r={vpi.r} />
+			<text x={vpi.cx} y={vpi.cy + 5} text-anchor="middle">{L.vpi}</text>
+			<text x="288" y="452" text-anchor="middle" class="dg-sub">{L.foot[0]}</text>
+			<text x="608" y="452" text-anchor="middle" class="dg-sub">{L.foot[1]}</text>
+		</svg>
+	</div>
+	<Legend keys={keys} />
+</div>
