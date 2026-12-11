@@ -37,3 +37,26 @@ test('hero data: xy is decoded to absolute coordinates, rings CCW', () => {
     assert.ok(a > 0, `ring ${r} not CCW`);
   }
 });
+
+test('hero data: square outlines and names', () => {
+  const file = gunzipSync(readFileSync(new URL('../../assets/hero/fortaleza.bin.gz', import.meta.url)));
+  const d = parseHeroData(file.buffer.slice(file.byteOffset, file.byteOffset + file.length));
+  const nS = d.squareXY.length / 2, nR = d.sqRingOwner.length;
+  assert.equal(d.squareNames.length, nS);
+  assert.equal(d.sqRingStart.length, nR + 1);
+  assert.equal(d.sqRingStart[nR], d.sqXY.length / 2);
+  const owned = new Set(d.sqRingOwner);
+  for (const o of d.sqRingOwner) assert.ok(o < nS);
+  assert.equal(owned.size, nS);                              // every square owns at least one ring
+  for (const v of d.sqXY) assert.ok(Math.abs(v) <= 40000);
+  for (let r = 0; r < nR; r++) {
+    const s = d.sqRingStart[r], e = d.sqRingStart[r + 1];
+    assert.ok(e - s >= 3);
+    let a = 0;
+    for (let i = s; i < e; i++) {
+      const j = i + 1 < e ? i + 1 : s;
+      a += d.sqXY[2 * i] * d.sqXY[2 * j + 1] - d.sqXY[2 * j] * d.sqXY[2 * i + 1];
+    }
+    assert.ok(a > 0, `square ring ${r} not CCW`);
+  }
+});

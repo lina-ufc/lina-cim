@@ -10,17 +10,22 @@ import psycopg2
 assert sys.byteorder == "little"
 
 # Camera rectangle: fixed origin (metres, SRID 31984) and size; W/H keep the canvas aspect (1.93).
-OX, OY, W, H = 556951, 9588462, 6000, 3108
+OX, OY, W, H = 556951, 9588462, 5800, 3004
 
-# Square fragments within 15 m are merged into one square (992 city-wide); its point is ST_PointOnSurface.
+# Square fragments within 15 m are merged into one square (992 city-wide); its point is ST_PointOnSurface
+# (x, y in dm from the origin) and its name the distinct fragment names, largest fragment first.
 AREA = f"""
 WITH area AS (SELECT ST_MakeEnvelope({OX - W // 2}, {OY - H // 2}, {OX + W // 2}, {OY + H // 2}, 31984) g),
-sq AS MATERIALIZED (SELECT m.geom, ST_PointOnSurface(m.geom) pt
-       FROM (SELECT ST_CollectionExtract(ST_Union(ST_MakeValid(geom)), 3) geom
-             FROM (SELECT geom, ST_ClusterDBSCAN(geom, eps := 15, minpoints := 1) OVER () cid
-                   FROM fortaleza.pracas) f GROUP BY cid) m)
+cl AS MATERIALIZED (SELECT geom, nome, ST_Area(geom) a, ST_ClusterDBSCAN(geom, eps := 15, minpoints := 1) OVER () cid
+                    FROM fortaleza.pracas),
+sq AS MATERIALIZED (
+  SELECT m.geom, ST_PointOnSurface(m.geom) pt,
+         round((ST_X(ST_PointOnSurface(m.geom))-{OX})*10)::int x, round((ST_Y(ST_PointOnSurface(m.geom))-{OY})*10)::int y,
+         (SELECT string_agg(t.nome, ' / ' ORDER BY t.a DESC, t.nome)
+          FROM (SELECT nullif(trim(f.nome), '') nome, max(f.a) a FROM cl f WHERE f.cid = m.cid GROUP BY 1) t
+          WHERE t.nome IS NOT NULL) names
+  FROM (SELECT cid, ST_CollectionExtract(ST_Union(ST_MakeValid(geom)), 3) geom FROM cl GROUP BY cid) m)
 """
-PT = f"round((ST_X(pt)-{OX})*10)::int x, round((ST_Y(pt)-{OY})*10)::int y"
 
 # Rings with fewer than 4 points after snapping are dropped before ST_MakePolygon (it errors on them).
 BUILDINGS = AREA + f""",
@@ -36,15 +41,29 @@ res AS (SELECT c.gid, round(c.altura*10)::int h, n.x, n.y, n.d,
                                  ORDER BY p.path[1], k)
                 FROM ST_DumpPoints(c.ring) p, generate_series(1, 2) k
                 WHERE p.path[1] < ST_NPoints(c.ring)) xy
-        FROM c CROSS JOIN LATERAL (SELECT {PT}, ST_Distance(c.geom, sq.geom) d
+        FROM c CROSS JOIN LATERAL (SELECT sq.x, sq.y, ST_Distance(c.geom, sq.geom) d
                                    FROM sq ORDER BY ST_Distance(c.geom, sq.geom) LIMIT 1) n)
 SELECT gid, h, x, y, round(d)::int, xy, (SELECT percentile_cont(0.95) WITHIN GROUP (ORDER BY d) FROM res)
 FROM res ORDER BY gid
 """
 
-# Merged squares whose point is inside the rectangle (the nearest squares of buildings are added in Python).
-SQUARES = AREA + f"""
-SELECT {PT} FROM sq, area WHERE ST_Intersects(area.g, pt)
+# Kept squares: point inside the rectangle, or nearest of some building (%s = their points). One row per
+# exterior ring (CCW, snapped 0.1 m, 3+ distinct vertices, closing vertex dropped); xy is NULL if none is left.
+SQUARES = AREA + f""",
+p AS (SELECT k.x, k.y, k.names, t.ring
+      FROM (SELECT sq.x, sq.y, sq.names, sq.geom FROM sq, area
+            WHERE ST_Intersects(area.g, sq.pt) OR (sq.x, sq.y) IN %s) k
+      LEFT JOIN LATERAL (
+        SELECT ST_ExteriorRing(ST_ForcePolygonCCW(ST_MakePolygon(r))) ring
+        FROM (SELECT ST_RemoveRepeatedPoints(ST_SnapToGrid(ST_ExteriorRing(d.geom), 0.1)) r
+              FROM ST_Dump(k.geom) d) s
+        WHERE ST_NPoints(r) >= 4 AND ST_IsClosed(r)) t ON true)
+SELECT x, y, names,
+       (SELECT array_agg(round((CASE k WHEN 1 THEN ST_X(q.geom)-{OX} ELSE ST_Y(q.geom)-{OY} END)*10)::int
+                         ORDER BY q.path[1], k)
+        FROM ST_DumpPoints(p.ring) q, generate_series(1, 2) k
+        WHERE q.path[1] < ST_NPoints(p.ring))
+FROM p ORDER BY x, y
 """
 
 ap = argparse.ArgumentParser()
@@ -56,16 +75,28 @@ with psycopg2.connect(a.target + " options='-c jit=off'") as con, con.cursor() a
     con.set_session(readonly=True)
     cur.execute(BUILDINGS)
     rows = cur.fetchall()
-    cur.execute(SQUARES)
-    squares = sorted(set(cur.fetchall()) | {(r[2], r[3]) for r in rows})   # in-rectangle plus nearest of any building
+    cur.execute(SQUARES, (tuple({(r[2], r[3]) for r in rows}),))
+    srows = cur.fetchall()
+
+def delta(ring):  # first vertex absolute, the rest relative to the previous vertex of the ring
+    return ring[:2] + [ring[i] - ring[i - 2] for i in range(2, len(ring))]
+
+squares, names = [], []
+sqRingStart, sqRingOwner, sqXY = array.array("I", [0]), array.array("H"), array.array("i")
+for x, y, nm, ring in srows:
+    if not squares or squares[-1] != (x, y):
+        squares.append((x, y)); names.append(nm or "")
+    if ring:
+        sqXY.extend(delta(ring))
+        sqRingStart.append(len(sqXY) // 2)
+        sqRingOwner.append(len(squares) - 1)
 
 index = {s: i for i, s in enumerate(squares)}
 ringStart, xy = array.array("I", [0]), array.array("i")
 height, nearest, dist = array.array("H"), array.array("H"), array.array("H")
 for _, h, sx, sy, d, ring, _p95 in rows:
     assert h > 0, "building with zero height"
-    # delta-encode: first vertex absolute, the rest relative to the previous vertex of the ring
-    xy.extend(ring[:2] + [ring[i] - ring[i - 2] for i in range(2, len(ring))])
+    xy.extend(delta(ring))
     ringStart.append(len(xy) // 2)
     height.append(h)
     nearest.append(index[sx, sy])
@@ -74,8 +105,9 @@ squareXY = array.array("i", [v for s in squares for v in s])
 origin = [OX, OY]
 
 arrays = [("ringStart", "Uint32", ringStart), ("xy", "Int32", xy), ("height", "Uint16", height),
-          ("nearest", "Uint16", nearest), ("dist", "Uint16", dist), ("squareXY", "Int32", squareXY)]
-head = json.dumps({"version": 2, "srid": 31984, "origin": origin, "unit": "dm", "distP95": float(rows[0][6]),
+          ("nearest", "Uint16", nearest), ("dist", "Uint16", dist), ("squareXY", "Int32", squareXY),
+          ("sqRingStart", "Uint32", sqRingStart), ("sqRingOwner", "Uint16", sqRingOwner), ("sqXY", "Int32", sqXY)]
+head = json.dumps({"version": 3, "srid": 31984, "origin": origin, "unit": "dm", "distP95": float(rows[0][6]), "squareNames": names,
                    "arrays": [{"name": n, "type": t, "length": len(v)} for n, t, v in arrays]}).encode()
 head += b" " * (-(4 + len(head)) % 4)
 out = bytearray(len(head).to_bytes(4, "little") + head)
@@ -85,5 +117,5 @@ for _, _, v in arrays:
 packed = gzip.compress(bytes(out), mtime=0)  # shipped pre-gzipped: Pages does not compress octet-stream
 with open(a.out, "wb") as f:
     f.write(packed)
-print(f"buildings {len(rows)}\nsquares {len(squares)}\nvertices {len(xy) // 2}\n"
+print(f"buildings {len(rows)}\nsquares {len(squares)}\nsquare rings {len(sqRingOwner)}\nvertices {len(xy) // 2}\n"
       f"raw {len(out)} bytes\ngzip {len(packed)} bytes")
