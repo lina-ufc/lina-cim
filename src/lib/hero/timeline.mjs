@@ -22,3 +22,9 @@ export function stageValues(t) {
   }
   return out;
 }
+
+// The steps named in the hero's phase list, in order (fade runs with the rise and is not named).
+export const PHASES = ['outlines', 'labels', 'dots', 'footprints', 'links', 'colour', 'rise'];
+
+// Index in PHASES of the latest step that has started at time t.
+export const phaseAt = (t) => PHASES.findLastIndex((k) => t >= STAGES[k].start);

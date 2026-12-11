@@ -13,6 +13,7 @@ const href = (path: string) => localeHref(import.meta.env.BASE_URL, locale, path
 const delay = (s: number) => `animation-delay:${s}s`;
 ---
 
+<div class="hero-pin">
 <section class="cim-hero not-content">
 	<div class="render">
 		<script is:inline>
@@ -32,7 +33,13 @@ const delay = (s: number) => `animation-delay:${s}s`;
 			alt=""
 		/>
 	</div>
-	<div class="hero3d" aria-hidden="true"><canvas></canvas><svg></svg></div>
+	<div class="hero3d" aria-hidden="true">
+		<canvas></canvas><svg></svg>
+		<div class="phases">
+			<p>{t('cim.hero.phaseHint')} ↓</p>
+			<ol>{[1, 2, 3, 4, 5, 6, 7].map((i) => <li>{t(`cim.hero.phase${i}`)}</li>)}</ol>
+		</div>
+	</div>
 	<div class="halo"></div>
 	<div class="cim-wrap">
 		<div class="copy">
@@ -54,11 +61,15 @@ const delay = (s: number) => `animation-delay:${s}s`;
 		<span>{t('cim.hero.credit')}</span><span class="ramp"></span><span>{t('cim.hero.creditColor')}</span>
 	</p>
 </section>
+</div>
 
 <script>
-	// Parallax: the render scrolls at 55% of page speed, the title drifts up at 25% and fades.
+	// Parallax: the render scrolls at 55% of page speed, the title drifts up at 25% and fades, once the pin (if any) is over.
 	// Off under reduced motion and below 860 px (--py/--ty/--op stay unset).
 	const hero = document.querySelector<HTMLElement>('.cim-hero')!;
+	const pin = hero.parentElement!;
+	// Scroll distance during which the hero stays pinned (0 when it is not: no 3D, or a narrow screen).
+	const pinned = () => pin.offsetHeight - hero.offsetHeight;
 	const off = matchMedia('(prefers-reduced-motion: reduce), (max-width: 859px)');
 	let queued = false;
 	const go = () => {
@@ -67,7 +78,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 			['--py', '--ty', '--op'].forEach((p) => hero.style.removeProperty(p));
 			return;
 		}
-		const y = Math.min(scrollY, innerHeight);
+		const y = Math.min(Math.max(scrollY - pinned(), 0), innerHeight);
 		hero.style.setProperty('--py', (y * 0.45).toFixed(1));
 		hero.style.setProperty('--ty', (-y * 0.25).toFixed(1));
 		hero.style.setProperty('--op', (1 - (y / innerHeight) * 0.9).toFixed(3));
@@ -83,7 +94,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 		addEventListener('load', async () => {
 			try {
-				const [{ createHero }, { parseHeroData }, { stageValues, TOTAL }, { layoutLabels }, { default: dataUrl }] = await Promise.all([
+				const [{ createHero }, { parseHeroData }, { stageValues, phaseAt, STAGES, TOTAL }, { layoutLabels }, { default: dataUrl }] = await Promise.all([
 					import('../../lib/hero/scene.mjs'),
 					import('../../lib/hero/data.mjs'),
 					import('../../lib/hero/timeline.mjs'),
@@ -107,17 +118,37 @@ const delay = (s: number) => `animation-delay:${s}s`;
 						.map((l) => `<line x1="${l.x}" y1="${l.y}" x2="${l.lx}" y2="${l.ly}"/><text x="${l.tx}" y="${l.ty}">${esc(l.text)}</text>`)
 						.join('');
 				};
-				new ResizeObserver(() => (scene.resize(), place())).observe(canvas);
-				let t0 = 0;
+				// Wide screens: the outlines draw by themselves, then the scroll through the pin drives the rest of the
+				// timeline, forward and back. Narrow screens (no pin): the whole timeline plays once.
+				const narrow = matchMedia('(max-width: 859px)');
+				const phases = stage.querySelector<HTMLElement>('.phases')!;
+				const steps = [...phases.querySelectorAll('li')];
+				const T0 = STAGES.labels.start - 0.01; // rest: outlines drawn, phase 1 lit, names not started
+				const t0 = performance.now();
+				const target = (now: number) => {
+					if (narrow.matches || pinned() <= 0) return Math.min((now - t0) / 1000, TOTAL);
+					const p = Math.min(Math.max(-pin.getBoundingClientRect().top / pinned(), 0), 1);
+					return T0 + p * (TOTAL - T0);
+				};
+				let shown = 0, last = 0, running = false;
 				const frame = (now: number) => {
-					t0 ||= now;
-					const elapsed = (now - t0) / 1000;
-					const v = stageValues(Math.min(elapsed, TOTAL));
+					const goal = target(now);
+					shown += (goal - shown) * Math.min(1, ((now - (last || now)) / 1000) * 4); // ease toward the scroll
+					last = now;
+					if (Math.abs(goal - shown) < 0.002) shown = goal;
+					const v = stageValues(shown);
 					scene.update(v);
 					labels.style.opacity = String(v.labels * (1 - v.fade));
-					if (elapsed <= TOTAL) requestAnimationFrame(frame);
+					const k = phaseAt(shown);
+					steps.forEach((li, i) => (li.classList.toggle('done', i < k), li.classList.toggle('now', i === k)));
+					phases.classList.toggle('moved', shown > T0 + 0.05);
+					if (shown !== goal || goal < TOTAL && (narrow.matches || pinned() <= 0)) requestAnimationFrame(frame);
+					else (running = false), (last = 0);
 				};
-				requestAnimationFrame(frame);
+				const kick = () => running || ((running = true), requestAnimationFrame(frame));
+				new ResizeObserver(() => (scene.resize(), place(), kick())).observe(canvas);
+				addEventListener('scroll', kick, { passive: true });
+				kick();
 			} catch {
 				stage.remove();
 				hero.classList.remove('hero-3d');
@@ -133,8 +164,15 @@ const delay = (s: number) => `animation-delay:${s}s`;
 		   (padding + ~178px + 3 title lines) plus 30px above the rooftops (0.327 of the width below the render top, render
 		   top = height + 9vh - 0.487 of the width). */
 		min-height: max(100dvh, calc(clamp(5.5rem, 11vh, 7.5rem) + 178px + 3.06 * clamp(2.3rem, 3.9vw, 3.5rem) + 30px + 32.7vw - 9vh));
-		/* full bleed, pulled up under the fixed header and the content panel's padding */
-		margin: calc(-1 * (var(--sl-nav-height) + 1.5rem)) calc(50% - 50vw) -1.5rem;
+	}
+	/* full bleed, pulled up under the fixed header and the content panel's padding */
+	.hero-pin { margin: calc(-1 * (var(--sl-nav-height) + 1.5rem)) calc(50% - 50vw) -1.5rem; }
+	/* With the 3D on a wide screen the hero is one screen tall and stays pinned for two screens of scroll, which run the
+	   animation (the script removes .hero-3d on failure, which releases the pin). */
+	@media (min-width: 861px) {
+		/* a spacer, not padding: a sticky box cannot move into its parent's padding */
+		.hero-pin:has(.hero-3d)::after { content: ''; display: block; height: 200vh; }
+		.hero-pin:has(.hero-3d) .cim-hero { position: sticky; top: 0; min-height: max(100dvh, 32rem); }
 	}
 	/* Anchored 9vh below the fold edge so the title block clears the rooftops at common viewport heights. */
 	.render { position: absolute; left: 0; bottom: -9vh; width: 94%; transform: translateY(calc(var(--py, 0) * 1px)); }
@@ -148,6 +186,18 @@ const delay = (s: number) => `animation-delay:${s}s`;
 		font: 11px/1 var(--font-mono); fill: var(--cim-ink); paint-order: stroke; stroke: var(--cim-panel); stroke-width: 3px; stroke-linejoin: round;
 	}
 	.cim-hero.hero-3d .render { display: none; }
+	.phases {
+		position: absolute; left: clamp(1.25rem, 4vw, 2.5rem); bottom: 1.4rem; pointer-events: none;
+		font: 0.7rem/1.55 var(--font-mono); color: var(--cim-gray);
+		background: color-mix(in srgb, var(--cim-panel) 80%, transparent); padding: 0.6rem 0.9rem; border-radius: 12px;
+	}
+	.phases p { margin: 0 0 0.3rem; color: var(--cim-magenta); transition: opacity 0.4s; }
+	.phases.moved p { opacity: 0; }
+	.phases ol { margin: 0; padding: 0; list-style: none; counter-reset: ph; }
+	.phases li { margin: 0; counter-increment: ph; transition: color 0.3s; }
+	.phases li::before { content: counter(ph) '  '; white-space: pre; }
+	.phases li.done { color: var(--cim-ink); }
+	.phases li.now { color: var(--cim-magenta); font-weight: 600; }
 	.halo {
 		position: absolute; inset: 0; pointer-events: none;
 		background: radial-gradient(ellipse 52% 50% at 80% 20%, var(--cim-panel) 50%, color-mix(in srgb, var(--cim-panel) 0%, transparent) 100%);
@@ -203,5 +253,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 		.halo { display: none; }
 		.copy { grid-column: 1; }
 		.credit { left: 1rem; right: auto; }
+		.phases { left: 1rem; bottom: auto; top: 1rem; }
+		.phases p { display: none; }
 	}
 </style>

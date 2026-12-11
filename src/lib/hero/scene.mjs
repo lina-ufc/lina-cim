@@ -110,7 +110,7 @@ export function createHero(canvas, data, background) {
   ground.userData.treatAsOpaque = true; // shadow-only mesh: N8AO must still give it contact AO
   scene.add(ground);
 
-  // Square outlines: ink lines plus a faint tint on the ground.
+  // Square outlines: ink lines plus a hatch on the ground (screen-space diagonals, 2 px every 6 px, crisp at any zoom).
   const ol = [], fill = [];
   for (let r = 0; r + 1 < sqRingStart.length; r++) {
     const s0 = sqRingStart[r], n = sqRingStart[r + 1] - s0;
@@ -121,7 +121,14 @@ export function createHero(canvas, data, background) {
   }
   const geom = (a) => new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(a, 3));
   const outlineLines = new THREE.LineSegments(geom(ol), new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0, depthWrite: false }));
-  const outlineFill = new THREE.Mesh(geom(fill), new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  const uHatch = { value: 0 };
+  const outlineFill = new THREE.Mesh(geom(fill), new THREE.ShaderMaterial({
+    uniforms: { uHatch, uColor: { value: new THREE.Color(INK) } },
+    vertexShader: 'void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform vec3 uColor; uniform float uHatch;
+      void main() { if (mod(gl_FragCoord.x + gl_FragCoord.y, 6.0) >= 2.0) discard; gl_FragColor = vec4(uColor, uHatch); }`,
+    transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  }));
   scene.add(outlineLines, outlineFill);
 
   // Footprints.
@@ -261,7 +268,7 @@ export function createHero(canvas, data, background) {
   };
   const update = (v) => {
     outlineLines.material.opacity = 0.9 * v.outlines;
-    outlineFill.material.opacity = 0.1 * v.outlines;
+    uHatch.value = 0.55 * v.outlines;
     footprints.material.opacity = 0.85 * v.footprints;
     buildings.visible = v.footprints > 0;
     uRise.value = v.rise;
