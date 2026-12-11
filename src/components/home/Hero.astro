@@ -25,6 +25,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 			fetchpriority="high"
 			alt=""
 		/>
+		<canvas class="hero3d" aria-hidden="true"></canvas>
 	</div>
 	<div class="halo"></div>
 	<div class="cim-wrap">
@@ -67,6 +68,35 @@ const delay = (s: number) => `animation-delay:${s}s`;
 	};
 	addEventListener('scroll', () => queued || ((queued = true), requestAnimationFrame(go)), { passive: true });
 	go();
+
+	// Animated 3D hero over the static render. Any failure removes the canvas and leaves the render alone.
+	const canvas = hero.querySelector<HTMLCanvasElement>('.hero3d')!;
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		addEventListener('load', async () => {
+			try {
+				const [{ createHero }, { parseHeroData }, { stageValues, TOTAL }, { default: dataUrl }] = await Promise.all([
+					import('../../lib/hero/scene.mjs'),
+					import('../../lib/hero/data.mjs'),
+					import('../../lib/hero/timeline.mjs'),
+					import('../../assets/hero/fortaleza.bin?url'),
+				]);
+				const data = parseHeroData(await (await fetch(dataUrl)).arrayBuffer());
+				const scene = createHero(canvas, data, getComputedStyle(hero).getPropertyValue('--cim-panel').trim());
+				canvas.classList.add('on');
+				new ResizeObserver(() => scene.resize()).observe(canvas.parentElement!);
+				let t0 = 0;
+				const frame = (now: number) => {
+					t0 ||= now;
+					const elapsed = (now - t0) / 1000;
+					scene.update(stageValues(Math.min(elapsed, TOTAL)));
+					if (elapsed <= TOTAL) requestAnimationFrame(frame);
+				};
+				requestAnimationFrame(frame);
+			} catch {
+				canvas.remove();
+			}
+		});
+	}
 </script>
 
 <style>
@@ -82,6 +112,8 @@ const delay = (s: number) => `animation-delay:${s}s`;
 	/* Anchored 9vh below the fold edge so the title block clears the rooftops at common viewport heights. */
 	.render { position: absolute; left: 0; bottom: -9vh; width: 94%; transform: translateY(calc(var(--py, 0) * 1px)); }
 	.render :global(img) { display: block; width: 100%; height: auto; }
+	.hero3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+	.hero3d.on { opacity: 1; }
 	.halo {
 		position: absolute; inset: 0; pointer-events: none;
 		background: radial-gradient(ellipse 52% 50% at 80% 20%, var(--cim-panel) 50%, color-mix(in srgb, var(--cim-panel) 0%, transparent) 100%);
@@ -131,7 +163,7 @@ const delay = (s: number) => `animation-delay:${s}s`;
 		/* Text first, render after it in normal flow: nothing overlaps. */
 		.cim-hero { min-height: auto; display: flex; flex-direction: column; }
 		.cim-wrap { order: 1; grid-template-columns: 1fr; padding-bottom: 2rem; }
-		.render { order: 2; position: static; width: 180%; height: auto; transform: none; }
+		.render { order: 2; position: relative; width: 180%; height: auto; transform: none; }
 		.render :global(img) { height: auto; }
 		.halo { display: none; }
 		.copy { grid-column: 1; }
