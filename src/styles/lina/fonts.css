@@ -1,6 +1,6 @@
 /* Outfit and JetBrains Mono, hand-adapted from lina-design-system tokens/fonts.css; font files vendored by scripts/sync-lina.mjs (SIL OFL 1.1, see ./fonts/OFL*.txt). */
-@font-face { font-family: "Outfit"; font-weight: 300; font-style: normal; font-display: swap; src: url('./fonts/Outfit-Light.ttf') format("truetype"); }
-@font-face { font-family: "Outfit"; font-weight: 400; font-style: normal; font-display: swap; src: url('./fonts/Outfit-Regular.ttf') format("truetype"); }
-@font-face { font-family: "Outfit"; font-weight: 500; font-style: normal; font-display: swap; src: url('./fonts/Outfit-Medium.ttf') format("truetype"); }
-@font-face { font-family: "Outfit"; font-weight: 800; font-style: normal; font-display: swap; src: url('./fonts/Outfit-ExtraBold.ttf') format("truetype"); }
-@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url('./fonts/JetBrainsMono-Regular.ttf') format("truetype"); }
+@font-face { font-family: "Outfit"; font-weight: 300; font-style: normal; font-display: swap; src: url('./fonts/Outfit-Light.woff2') format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 400; font-style: normal; font-display: swap; src: url('./fonts/Outfit-Regular.woff2') format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 500; font-style: normal; font-display: swap; src: url('./fonts/Outfit-Medium.woff2') format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 800; font-style: normal; font-display: swap; src: url('./fonts/Outfit-ExtraBold.woff2') format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url('./fonts/JetBrainsMono-Regular.woff2') format("woff2"); }

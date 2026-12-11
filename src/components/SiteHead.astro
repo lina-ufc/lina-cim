@@ -1,0 +1,11 @@
+---
+// Starlight's head plus early fetches for the two Outfit weights every page shows first: Light (body text)
+// and ExtraBold (headings). The other weights load when the CSS asks for them.
+import Default from '@astrojs/starlight/components/Head.astro';
+import light from '../styles/lina/fonts/Outfit-Light.woff2?url';
+import bold from '../styles/lina/fonts/Outfit-ExtraBold.woff2?url';
+---
+
+<Default><slot /></Default>
+<link rel="preload" href={light} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={bold} as="font" type="font/woff2" crossorigin />

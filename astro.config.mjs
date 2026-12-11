@@ -28,6 +28,7 @@ export default defineConfig({
 				'./src/styles/lina-theme.css',
 			],
 			components: {
+				Head: './src/components/SiteHead.astro',
 				Header: './src/components/SiteHeader.astro',
 				Footer: './src/components/SiteFooter.astro',
 				Hero: './src/components/home/Hero.astro',
